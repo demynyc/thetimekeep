@@ -231,6 +231,10 @@
     .paynow{margin-top:10px;padding:7px 14px;font-size:13.5px}
   .paynote{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px}.paynote b{color:var(--warn)}.paynote span{color:var(--muted)}
   .paybtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.paybtns .btn{padding:11px;font-weight:600}
+    .st-line{border-left:4px solid var(--lc);padding:2px 0 4px 16px;margin-bottom:22px}
+  .st-line-h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:12px;color:var(--ink)}
+  .st-line-h .dot{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+  .st-line-h .cnt{background:var(--soft);color:var(--muted);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #3b82f666}70%{box-shadow:0 0 0 10px #3b82f600}100%{box-shadow:0 0 0 0 #3b82f600}}
@@ -744,14 +748,14 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
   return `<div class="row"><div><h1>Service</h1><p class="sub">${inShop} watch${inShop==1?"":"es"} in the shop right now. Tap a status to see just those watches.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
   <div class="st-row">${S.stages.map((st,i)=>{const n=S.svc.filter(w=>w.stage==i).length;return `<a href="#" class="st-sq ${sel===i?"on":""} ${n?"":"zero"}" style="--lc:${col[i]}" data-go="service:${sel===i?"":i}"><span class="st-n">${n}</span><span class="st-l">${st}</span></a>`}).join("")}</div>
   <div class="row" style="margin:22px 0 12px"><h2 style="margin:0">${label} <span class="muted" style="font-weight:normal;font-size:15px">· ${ws.length}</span></h2>${sel!==null?`<a class="right" href="#" data-go="service:" style="flex:0;white-space:nowrap">Show all ×</a>`:""}</div>
-  ${ws.length?`<div class="sq-grid">${ws.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
+  ${ws.length?S.stages.map((stn,si)=>{const rw=ws.filter(w=>w.stage==si);if(!rw.length)return "";return `<div class="st-line" style="--lc:${col[si]}"><div class="st-line-h"><span class="dot"></span>${stn}<span class="cnt">${rw.length}</span></div><div class="sq-grid">${rw.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
     return `<a href="#" class="sq" style="--lc:${col[w.stage]}" data-go="watch:${w.id}">
       <div class="sq-top">${S.stages[w.stage]}</div>
       <div class="sq-body"><span class="sq-id">${w.id}</span>
         <div class="sq-name">${w.brand} ${w.model}</div>
         <div class="sq-client">${c.name}</div>
         <div class="sq-note">${waiting?`Waiting on ${waiting}`:w.stage==6?`${w.carrier} · shipped`:w.work}</div>
-        <div class="sq-foot"><b>${money(t.due)}</b>${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div>`
+        <div class="sq-foot"><b>${money(t.due)}</b>${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div></div>`}).join("")
   :`<div class="card" style="text-align:center;padding:36px"><p class="muted" style="margin:0">No watches in ${label.toLowerCase()} right now.</p></div>`}`},
 
 newticket:()=>`<h1>Log an arrived watch</h1><p class="sub">Saving this creates watch TK0006 and emails the client their login.</p>
