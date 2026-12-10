@@ -55,7 +55,7 @@ Clients see their own client ID, store credit and balance due when they log in.
 
 Every client watch that comes in for service gets its own record and ID, starting at TK0001. An "All watches" page lists every one, with search and filters. Watches the shop owns or sells are out of scope for now; the database can add them later without changes.
 
-A service watch's page shows, each in its own box: watch ID, date received, client, brand, model, type (automatic, quartz or mechanical), caliber, reference, lug size, serial, promised date and how it came in. Below that:
+A service watch's page shows, each in its own box: watch ID, date received, client, brand, model, type (automatic, quartz or mechanical), caliber, reference, lug size, serial and how it came in. There is no promised or estimated ready date anywhere; the client only sees dates once the watch ships. Below that:
 
 - Cost: labor, parts (added up from the parts assigned to the watch), total, a discount field, and the final amount due, marked paid or unpaid.
 - Shipping: carrier, shipping service, tracking number, date shipped.
@@ -92,7 +92,7 @@ What the ticket records:
 - Work: services requested (battery, full service, crystal, strap, polish, pressure test), technician notes, parts used (pulled from inventory automatically), labor hours.
 - Shipping: how it arrived (carrier, inbound tracking), return address, return carrier and service, return tracking number, shipping charge, insured value, shipped and delivered dates.
 - Money: diagnostic fee, shipping charge, estimate, approved amount, deposit, final price, paid or unpaid, payment method.
-- Dates: received, promised, completed, shipped, delivered, warranty end (6 months after delivery).
+- Dates: received, completed, shipped, delivered, warranty end (6 months after delivery).
 - Messages: a running thread between the client and the shop, plus an email when the stage changes.
 - History: every stage change with time and who made it.
 
@@ -150,7 +150,7 @@ The database has 25 tables in five groups; every table also carries created and 
 | store_credit_entries | People | Store credit given and used | client, amount (+ given, − used), reason (trade-in, goodwill, refund as credit, used), ticket, traded watch, note |
 | client_payments | People | Money from clients | client, ticket, amount, date, method, reference |
 | sellers | People | Band sellers | profile id, display name, phone, payment method, start date, status, notes |
-| service_tickets | Service | One visit or repair job | ticket number, client, watch, labor cost, discount, service summary, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
+| service_tickets | Service | One visit or repair job | ticket number, client, watch, labor cost, discount, service summary, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
 | ticket_events | Service | Stage history and messages | ticket, kind (stage change, note, message, photo), from stage, to stage, text, visible to client, author |
 | ticket_parts | Service | Parts used on a job | ticket, part variant, quantity, unit cost, price charged |
 | ticket_photos | Service | Photos | ticket, file, caption, taken on arrival or before shipping back |

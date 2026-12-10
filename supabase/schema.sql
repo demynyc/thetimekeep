@@ -213,7 +213,6 @@ create table service_tickets (
   paid               boolean not null default false,
   payment_method     text,
   received_at        timestamptz not null default now(),
-  promised_date      date,
   completed_at       timestamptz,
   shipped_at         timestamptz,
   delivered_at       timestamptz,       -- warranty starts here
