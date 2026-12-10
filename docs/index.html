@@ -94,6 +94,11 @@
   .hero{background:linear-gradient(135deg,#1f1c18,#3a3127);color:#f4ecdc;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
   .hero h1{color:#fff}.hero .sub{color:#d9ccb2;margin:0}
   .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid #e2c78d55;box-shadow:0 0 0 18px #e2c78d14,0 0 0 40px #e2c78d0d}
+  .sec{margin-top:26px;background:rgba(255,255,255,.55);border:1px solid #ece5d8;border-radius:20px;padding:18px;scroll-margin-top:90px}
+  .sec-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .sec-ico{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#e2c78d;display:grid;place-items:center;font-size:18px;flex:none}
+  a.jump{text-decoration:none;color:inherit;cursor:pointer}a.jump:hover{border-color:var(--gold)}
+  .wface{width:56px;height:56px;border-radius:50%;margin:0 auto 4px;position:absolute;left:50%;top:15px;margin-left:-28px;background:radial-gradient(circle,#f4ecdc 0 55%,#c9a55c 56% 64%,#3a3127 65%);box-shadow:0 4px 10px #0006}
   @media(max-width:640px){main{padding:16px}header{padding:12px 16px}.who{display:none}}
 </style>
 </head>
@@ -220,9 +225,29 @@ newticket:()=>`<h1>Log a watch that arrived</h1><p class="sub">Saving this creat
    <label>Arrival photos</label><input type="file"></div></div>
   <p style="margin-top:16px"><button class="btn gold" onclick="toast('Ticket #1043 created. Client emailed their login.');nav('service')">Create ticket</button></p>`,
 
-inventory:()=>{setTimeout(()=>invTab(window._inv||"bands"));return `<div class="row"><div><h1>Inventory</h1><p class="sub">Only you can see this. Stock is kept at home; bands with sellers are counted separately.</p></div>
+inventory:()=>{const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
+  const bandsHome=S.bands.reduce((a,b)=>a+b.home,0),bandsOut=S.bands.reduce((a,b)=>a+b.out,0),partsQty=S.parts.reduce((a,p)=>a+p.qty,0),forSale=S.watches.filter(w=>w.status!="Sold").length;
+  const value=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.watches.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
+  const head=(id,ico,title,sub)=>`<div class="sec-head" id="${id}"><div class="sec-ico">${ico}</div><div><h2 style="margin:0">${title}</h2><span class="muted" style="font-size:13px">${sub}</span></div></div>`;
+  const sc=w=>w=="Sold"?"p-good":w=="In repair"?"p-warn":"p-gold";
+  return `<div class="row"><div><h1>Inventory</h1><p class="sub">Only you can see this. Everything you own, on one page.</p></div>
   <div class="right" style="flex:0;white-space:nowrap"><button class="btn ghost" onclick="toast('Spreadsheet import would open here')">Import spreadsheet</button></div></div>
-  <div class="tabs"><button data-inv="bands">Bands</button><button data-inv="parts">Parts</button><button data-inv="watches">Watches</button></div><div id="inv"></div>`},
+  <div class="grid g4" style="margin-bottom:12px">
+    <a class="card stat jump" href="#" data-jump="sec-bands"><div class="ico">◎</div><div class="n">${bandsHome}</div><div class="l">Bands at home · ${bandsOut} with sellers</div></a>
+    <a class="card stat jump" href="#" data-jump="sec-parts"><div class="ico">⚙</div><div class="n">${partsQty}</div><div class="l">Parts on hand</div></a>
+    <a class="card stat jump" href="#" data-jump="sec-watches"><div class="ico">⌚</div><div class="n">${forSale}</div><div class="l">Watches for sale</div></a>
+    <div class="card stat"><div class="ico">$</div><div class="n">${money(Math.round(value))}</div><div class="l">Stock value at cost</div></div>
+  </div>
+  <input placeholder="Search everything: color, brand, part, SKU" style="margin:8px 0 4px">
+
+  <section class="sec">${head("sec-bands","◎","Bands",`${S.bands.length} styles · ${bandsHome} at home · ${bandsOut} out with sellers`)}
+  <div class="tiles">${S.bands.map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div></div></div>`).join("")}</div></section>
+
+  <section class="sec">${head("sec-parts","⚙","Parts",`${S.parts.length} items · ${S.parts.filter(p=>p.qty<=p.reorder).length} running low`)}
+  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;return `<div class="tile"><div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">Fits ${p.fits} · ${p.sku}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div></div></div>`}).join("")}</div></section>
+
+  <section class="sec">${head("sec-watches","⌚","Watches",`${S.watches.length} watches · ${forSale} for sale`)}
+  <div class="tiles">${S.watches.map(w=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="pill ${sc(w.status)}" style="position:absolute;top:10px;right:10px">${w.status}</span></div><div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.year} · ${w.cond} · ${w.bp}</div><div class="counts"><div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div></div></div></div>`).join("")}</div></section>`},
 
 sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed price per band sold. Sales count as soon as they're reported. Settle up monthly.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="nav('consign')">+ Give bands to a seller</button></div></div>
   <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100);return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${o} bands on hand · ${s.returned} returned</span></div>${ring(p)}</div><div class="row" style="margin-top:14px;text-align:center"><div><div style="font-family:Georgia,serif;font-size:22px">${s.sold}</div><div class="muted" style="font-size:12px">sold of ${s.given}</div></div><div><div style="font-family:Georgia,serif;font-size:22px">${s.month}</div><div class="muted" style="font-size:12px">sold in Dec</div></div><div><div style="font-family:Georgia,serif;font-size:22px;color:var(--gold)">${money(s.month*s.price)}</div><div class="muted" style="font-size:12px">due Jan 1</div></div></div></div>`}).join("")}</div>
@@ -284,18 +309,11 @@ statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep on
   <p style="margin-top:14px"><button class="btn ghost" onclick="toast('A PDF statement would download here')">Download PDF</button></p></div>`,
 };
 
-function invTab(k){window._inv=k;document.querySelectorAll("[data-inv]").forEach(b=>b.classList.toggle("on",b.dataset.inv==k));const e=$("#inv");if(!e)return;
-  const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
-  if(k=="bands")e.innerHTML=`<div class="row" style="margin-bottom:14px"><input placeholder="Search color, width, style" style="max-width:280px"><select style="max-width:160px"><option>All widths</option><option>18mm</option><option>20mm</option><option>22mm</option></select><select style="max-width:180px"><option>All materials</option><option>Italian leather</option><option>Rubber</option><option>NATO</option></select></div>`;
-    e.innerHTML+=`<div class="tiles">${S.bands.map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div></div></div>`).join("")}</div>`;
-  if(k=="parts")e.innerHTML=`<div class="card"><table><tr><th>Part</th><th>Type</th><th>Fits</th><th>SKU</th><th class="num">On hand</th><th class="num">Unit cost</th><th></th></tr>${S.parts.map(p=>`<tr><td>${p.name}</td><td>${p.type}</td><td class="muted">${p.fits}</td><td class="muted">${p.sku}</td><td class="num">${p.qty}</td><td class="num">${money(p.cost)}</td><td>${lowP(p.qty,p.reorder)}</td></tr>`).join("")}</table></div>`;
-  if(k=="watches")e.innerHTML=`<div class="card"><table><tr><th>Watch</th><th class="num">Year</th><th>Condition</th><th>Box and papers</th><th class="num">Paid</th><th class="num">Asking</th><th>Status</th></tr>${S.watches.map(w=>`<tr><td>${w.brand} ${w.model}<br><span class="muted">${w.sku}</span></td><td class="num">${w.year}</td><td>${w.cond}</td><td>${w.bp}</td><td class="num">${money(w.cost)}</td><td class="num">${money(w.ask)}</td><td><span class="pill ${w.status=="Sold"?"p-good":w.status=="In repair"?"p-warn":"p-gold"}">${w.status}</span></td></tr>`).join("")}</table></div>`;
-}
 function go(r){role=r;page="";render()}
 function nav(p){page=p;render()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-inv]");if(!t)return;e.preventDefault();
-  if(t.dataset.role)go(t.dataset.role);else if(t.dataset.roleLink)go(t.dataset.roleLink);else if(t.dataset.page)nav(t.dataset.page);else if(t.dataset.inv)invTab(t.dataset.inv);
+  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-jump]");if(!t)return;e.preventDefault();if(t.dataset.jump){document.getElementById(t.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(t.dataset.role)go(t.dataset.role);else if(t.dataset.roleLink)go(t.dataset.roleLink);else if(t.dataset.page)nav(t.dataset.page);
 });
 render();
 </script>
