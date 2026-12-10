@@ -375,9 +375,9 @@ const REQS=[
   {seller:"Chris M.",date:"Dec 4",status:"Shipped Dec 5",note:"",items:[{style:"Italian leather",color:"Green",hex:"#3c4a44",w:"20mm",qty:10,b:"B-005"}]},
 ];
 
-const IN_STEPS=["Details sent","Shipped to the shop","Arrived, checked in"];
+const IN_STEPS=["Inquiry sent","Approved by the shop","Shipped to the shop","Arrived, checked in"];
 const INCOMING=[
-  {id:"IN-0008",client:"CL-1004",date:"Dec 9",brand:"Tissot",model:"PRX Powermatic 80",type:"Automatic",caliber:"",ref:"T137.407",lug:"Not sure",work:["Full service"],notes:"Stopped after two days off the wrist. Was my dad's.",carrier:"UPS",trk:"1Z 999 AA1 01 2345 6784",addr:"88 Pacific St, Brooklyn, NY 11201",stage:1,photos:2},
+  {id:"IN-0008",client:"CL-1004",date:"Dec 9",brand:"Tissot",model:"PRX Powermatic 80",type:"Automatic",caliber:"",ref:"T137.407",lug:"Not sure",work:["Full service"],notes:"Stopped after two days off the wrist. Was my dad's.",carrier:"UPS",trk:"1Z 999 AA1 01 2345 6784",addr:"88 Pacific St, Brooklyn, NY 11201",stage:2,approved:"Dec 9",photos:2},
   {id:"IN-0007",client:"CL-1003",date:"Dec 8",brand:"Seiko",model:"Presage Cocktail Time",type:"Automatic",caliber:"4R35",ref:"SRPB43",lug:"20mm",work:["Crystal","Pressure test"],notes:"Small chip in the crystal near 3 o'clock.",carrier:"",trk:"",addr:"240 Court St, Brooklyn, NY 11231",stage:0,photos:1},
 ];
 const INC=id=>INCOMING.find(x=>x.id==id);
@@ -530,19 +530,25 @@ function ntSearch(q){const d=$("#nt-dd");if(!d)return;q=q.trim().toLowerCase();c
   d.style.display=d.innerHTML?"block":"none";if(!q)$("#nt-who").textContent=""}
 function ntPick(id){const c=C(id);window._ntCli=id;$("#nt-cli").value=c.name;$("#nt-email").value=c.email;$("#nt-phone").value=c.phone;const a=$("#nt-addr");if(a)a.value=c.addr||"";$("#nt-who").textContent=`Existing client ${c.id} · since ${c.since}. Email, phone and address filled in.`;$("#nt-dd").style.display="none"}
 function ntNew(){window._ntCli="";["#nt-email","#nt-phone","#nt-addr"].forEach(s=>{const e=$(s);if(e)e.value=""});$("#nt-who").textContent="New client. They'll get a client ID when you save.";$("#nt-dd").style.display="none"}
-function incomingTable(){const l=INCOMING.filter(x=>x.stage<2);if(!l.length)return "";
-  return `<div class="card" style="margin:0 0 18px"><div class="row"><div><h2 style="margin:0">Coming in from clients <span class="muted" style="font-weight:normal;font-size:15px">· ${l.length}</span></h2><span class="muted" style="font-size:13px">Clients filled these in from their portal. Check one in when the box arrives.</span></div></div>
+function incomingTable(){const l=INCOMING.filter(x=>x.stage==1||x.stage==2);if(!l.length)return "";
+  return `<div class="card" style="margin:0 0 18px"><div class="row"><div><h2 style="margin:0">Coming in from clients <span class="muted" style="font-weight:normal;font-size:15px">· ${l.length}</span></h2><span class="muted" style="font-size:13px">Inquiries you approved. Check one in when the box arrives.</span></div></div>
   <table style="margin-top:10px"><tr><th>ID</th><th>Client</th><th>Watch</th><th>Work asked for</th><th>Shipping</th><th>Sent</th><th></th></tr>
-  ${l.map(x=>{const c=C(x.client);return `<tr><td><a href="#" data-go="incoming:${x.id}">${x.id}</a></td><td><a href="#" data-go="client:${c.id}">${c.name}</a></td><td><a href="#" data-go="incoming:${x.id}" style="color:inherit"><b>${x.brand} ${x.model}</b></a></td><td>${x.work.join(", ")}</td><td>${x.trk?`${x.carrier} · <span class="muted">${x.trk}</span>`:`<span class="muted">Not shipped yet</span>`}</td><td>${x.date}</td><td class="right"><button class="btn ghost" style="padding:5px 10px;font-size:13px" data-go="newticket:${x.id}">Check in</button></td></tr>`}).join("")}</table></div>`}
+  ${l.map(x=>{const c=C(x.client);return `<tr><td><a href="#" data-go="incoming:${x.id}">${x.id}</a></td><td><a href="#" data-go="client:${c.id}">${c.name}</a></td><td><a href="#" data-go="incoming:${x.id}" style="color:inherit"><b>${x.brand} ${x.model}</b></a></td><td>${x.work.join(", ")}</td><td>${x.trk?`${x.carrier} · <span class="muted">${x.trk}</span>`:`<span class="muted">Approved, not shipped yet</span>`}</td><td>${x.date}</td><td class="right"><button class="btn ghost" style="padding:5px 10px;font-size:13px" data-go="newticket:${x.id}">Check in</button></td></tr>`}).join("")}</table></div>`}
 function sendSave(){const g=id=>(document.getElementById(id)||{}).value||"";const me=window._me||"CL-1001";
   if(!g("sd-brand").trim()){toast("Add the brand so we know what's coming");document.getElementById("sd-brand").focus();return}
   const work=[...document.querySelectorAll(".sd-work:checked")].map(e=>e.value);if(!work.length){toast("Pick what the watch needs, or \"Not sure\"");return}
-  const n=Math.max(...INCOMING.map(x=>+x.id.slice(3)))+1;const id="IN-"+String(n).padStart(4,"0");const t=g("sd-trk").trim();
-  INCOMING.unshift({id,client:me,date:"Dec 10",brand:g("sd-brand").trim(),model:g("sd-model").trim(),type:g("sd-type"),caliber:g("sd-cal").trim(),ref:g("sd-ref").trim(),lug:g("sd-lug"),work,notes:g("sd-notes").trim(),carrier:t?g("sd-car"):"",trk:t,addr:g("sd-addr").trim(),stage:t?1:0,photos:0});
-  saveData();toast(`Sent! Your send-in number is ${id}. Write it on a note in the box.`);render();setTimeout(()=>{const e=document.getElementById("sd-"+id);if(e)e.scrollIntoView({block:"center"})},100)}
-function sendTrk(id){const v=document.getElementById("trk-"+id).value.trim();if(!v){toast("Paste the tracking number first");return}const x=INC(id);x.trk=v;x.carrier=document.getElementById("car-"+id).value;x.stage=1;saveData();toast("Thanks! The shop can now see it's on the way.");render()}
-function inSteps(x){return `<div class="stages" style="margin-top:12px">${IN_STEPS.map((s,i)=>`<div class="stage ${i<x.stage||x.stage==2?"done":i==x.stage?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
-const SAVE_KEY="tk-demo-data-v1";
+  const n=Math.max(...INCOMING.map(x=>+x.id.slice(3)))+1;const id="IN-"+String(n).padStart(4,"0");
+  INCOMING.unshift({id,client:me,date:"Dec 10",brand:g("sd-brand").trim(),model:g("sd-model").trim(),type:g("sd-type"),caliber:g("sd-cal").trim(),ref:g("sd-ref").trim(),lug:g("sd-lug"),work,notes:g("sd-notes").trim(),carrier:"",trk:"",addr:g("sd-addr").trim(),stage:0,photos:0});
+  saveData();toast(`Inquiry ${id} sent. We'll email you once the shop approves it.`);render();setTimeout(()=>{const e=document.getElementById("sd-"+id);if(e)e.scrollIntoView({block:"center"})},100)}
+function sendTrk(id){const v=document.getElementById("trk-"+id).value.trim();if(!v){toast("Paste the tracking number first");return}const x=INC(id);x.trk=v;x.carrier=document.getElementById("car-"+id).value;x.stage=2;saveData();toast("Thanks! The shop can now see it's on the way.");render()}
+function inqApprove(id){const x=INC(id);x.stage=1;x.approved="Dec 10";x.reply=(document.getElementById("rep-"+id)||{}).value||"";saveData();toast(`Approved. ${C(x.client).name.split(" ")[0]} gets an email with the shipping address.`);const y=scrollY;render();scrollTo(0,y)}
+function inqDecline(id){const x=INC(id);const r=(document.getElementById("rep-"+id)||{}).value||"";if(!r.trim()){toast("Add a short note so the client knows why");const e=document.getElementById("rep-"+id);if(e)e.focus();return}x.declined=true;x.reply=r;saveData();toast(`Declined. ${C(x.client).name.split(" ")[0]} gets an email with your note.`);const y=scrollY;render();scrollTo(0,y)}
+function inquiryBlock(){const l=INCOMING.filter(x=>x.stage==0&&!x.declined);if(!l.length)return "";
+  return `<div class="card" style="margin:0 0 16px;border-color:var(--gold)"><div class="row"><div><h2 style="margin:0">Watch inquiries to approve <span class="pill p-warn">${l.length} new</span></h2><span class="muted" style="font-size:13px">Clients asked to send these in. Approve one and they get the shipping address. Decline with a note if you can't take it.</span></div></div>
+  ${l.map(x=>{const c=C(x.client);return `<div style="border-top:1px solid var(--line);padding:12px 0;margin-top:10px"><div class="row" style="align-items:flex-start"><div><a href="#" data-go="incoming:${x.id}"><b>${x.id}</b></a> · <b>${x.brand} ${x.model}</b> <span class="muted">from <a href="#" data-go="client:${c.id}">${c.name}</a> · ${x.date}</span><br><span style="font-size:14px">Wants: ${x.work.join(", ")}${x.lug&&x.lug!="Not sure"?` · ${x.lug}`:""}${x.type?` · ${x.type}`:""}</span>${x.notes?`<br><span class="muted" style="font-size:13px">"${x.notes}"</span>`:""}</div></div>
+   <div class="row" style="margin-top:8px;align-items:center"><div><input id="rep-${x.id}" placeholder="Note to the client (optional to approve, needed to decline)"></div><div style="flex:0;white-space:nowrap"><button class="btn gold" onclick="inqApprove('${x.id}')">Approve</button> <button class="btn ghost" onclick="inqDecline('${x.id}')">Decline</button></div></div></div>`}).join("")}</div>`}
+function inSteps(x){return `<div class="stages" style="margin-top:12px">${IN_STEPS.map((s,i)=>`<div class="stage ${i<x.stage||x.stage==3?"done":i==x.stage?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
+const SAVE_KEY="tk-demo-data-v2";
 function saveData(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({clients:S.clients,svc:S.svc,incoming:INCOMING}))}catch(e){}}
 (function loadData(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!d)return;S.clients.splice(0,S.clients.length,...d.clients);S.svc.splice(0,S.svc.length,...d.svc);INCOMING.splice(0,INCOMING.length,...d.incoming)}catch(e){}})();
 function resetData(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.reload()}
@@ -561,7 +567,7 @@ function ntCreate(incId){const g=id=>(document.getElementById(id)||{}).value?.tr
   const work=[...document.querySelectorAll(".nt-work:checked")].map(e=>e.value);const id=nextTK();const car=g("nt-car"),trk=g("nt-trk");
   S.svc.unshift({id,photos:[],msgs:[{d:"Dec 10",t:"Your watch arrived and is checked in. We'll send photos and an estimate soon."}],client:c.id,brand:g("nt-brand"),model:g("nt-model"),type:g("nt-type"),caliber:g("nt-cal")||"—",ref:g("nt-ref")||"—",serial:"—",lug:g("nt-lug"),
     recv:g("nt-date")||"Dec 10, 2026",stage:0,work:work.join(", ")||"Inspection",labor:0,shipFee:0,discount:0,paid:false,summary:g("nt-notes"),inbound:car=="Dropped off"?"Dropped off at the shop":`${car}${trk?" · "+trk:""}`,parts:[]});
-  if(incId){const x=INC(incId);if(x){x.stage=2;x.tk=id}}
+  if(incId){const x=INC(incId);if(x){x.stage=3;x.tk=id}}
   saveData();toast(`${id} created for ${c.name}${isNew?` (new client ${c.id})`:""}. Client emailed their login.`);hist=[];page="watch";arg=id;render()}
 function setW(id,k,v){const w=W(id);if(!w)return;w[k]=v;saveData();const y=scrollY;render();scrollTo(0,y)}
 function go(r){role=r;page="";arg="";hist=[];render()}
@@ -589,7 +595,7 @@ dash:()=>{
     {lvl:0,txt:"Seiko TK0004 is waiting on its crystal, which hasn't arrived (PO-2043, expected Dec 12)",go:"order:PO-2043"},
     {lvl:0,txt:"Hamilton TK0002 needs a crown and stem: none in stock and none ordered",go:"watch:TK0002"},
     {lvl:0,txt:"Navy Italian leather 18mm is down to 9 (reorder at 15)",go:"inventory:"},
-    {lvl:1,txt:`${INCOMING.filter(x=>x.stage<2).length} watches are coming in from clients (${INCOMING.filter(x=>x.stage<2).map(x=>C(x.client).name.split(" ")[0]+"'s "+x.brand).join(", ")})`,go:"service:"},
+    {lvl:1,txt:`${INCOMING.filter(x=>x.stage==1||x.stage==2).length} approved watches are on their way or about to ship (${INCOMING.filter(x=>x.stage==1||x.stage==2).map(x=>C(x.client).name.split(" ")[0]+"'s "+x.brand).join(", ")})`,go:"service:"},
     {lvl:1,txt:"James Carter sent photos of 3 watches to give for parts (SI-103)",go:"buyins"},
     {lvl:1,txt:"Tasha R. and Kim L. requested 42 more bands (Navy 18mm is short at home)",go:"sellers"},
     {lvl:1,txt:"David Kim hasn't answered the $240 estimate for TK0002 (5 days)",go:"client:CL-1004"},
@@ -600,6 +606,7 @@ dash:()=>{
   ];
   const lv=[["Urgent","lv-urgent"],["This week","lv-week"],["Good to know","lv-fyi"]];
   return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
+  ${inquiryBlock()}
   <div class="zone z-svc"><h3 class="sec-label">Service</h3>
   <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service:active")}${box("✉",diag.length,"Estimates waiting on clients","service:2")}${box("⧗",wait.length,"Waiting for parts","service:4")}${box("✈",shipped.length,"Shipped this month","service:6")}</div></div>
   <div class="zone z-money"><div class="row"><h3 class="sec-label">Money</h3><a href="#" data-page="moneyp" class="right" style="font-size:13px;color:#2f7a4b">Open Money page ›</a></div>
@@ -829,7 +836,7 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
   const inShop=S.svc.filter(w=>w.stage<6).length;
   const label=sel===null?"All watches":sel==="active"?"In the shop":S.stages[sel];
   return `<div class="row"><div><h1>Service</h1><p class="sub">${inShop} watch${inShop==1?"":"es"} in the shop right now. Tap a status to see just those watches.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Add a watch</button></div></div>
-  ${incomingTable()}
+  ${inquiryBlock()}${incomingTable()}
   <div class="st-row">${S.stages.map((st,i)=>{const n=S.svc.filter(w=>w.stage==i).length;return `<a href="#" class="st-sq ${sel===i?"on":""} ${n?"":"zero"}" style="--lc:${col[i]}" data-go="service:${sel===i?"":i}"><span class="st-n">${n}</span><span class="st-l">${st}</span></a>`}).join("")}</div>
   <div class="row" style="margin:22px 0 12px"><h2 style="margin:0">${label} <span class="muted" style="font-weight:normal;font-size:15px">· ${ws.length}</span></h2>${sel!==null?`<a class="right" href="#" data-go="service:" style="flex:0;white-space:nowrap">Show all ×</a>`:""}</div>
   ${ws.length?S.stages.map((stn,si)=>{const rw=ws.filter(w=>w.stage==si);if(!rw.length)return "";return `<div class="st-line" style="--lc:${col[si]}"><div class="st-line-h"><span class="dot"></span>${stn}<span class="cnt">${rw.length}</span></div><div class="sq-grid">${rw.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
@@ -843,38 +850,39 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
   :`<div class="card" style="text-align:center;padding:36px"><p class="muted" style="margin:0">No watches in ${label.toLowerCase()} right now.</p></div>`}`},
 
 sendin:()=>{const me=C(window._me||"CL-1001");const mine=INCOMING.filter(x=>x.client==me.id);
-  return `<div class="hero"><h1>Send us a watch</h1><p class="sub">Tell us about your watch, then ship it to the shop. When it arrives we check it in, send you photos and an estimate, and you follow every step from My account.</p></div>
-  <div class="steps4" style="margin-bottom:16px">${["Fill this in. It takes about a minute.","Pack the watch and ship it to us.","Paste your tracking number so we know it's coming.","We check it in and email you."].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join("")}</div>
+  const shipTo=`<div style="background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin-top:6px"><b>Ship it to:</b><br>The Time Keep<br>Brooklyn, NY<br><span class="muted" style="font-size:12.5px">The shop's full mailing address goes here.</span></div><p class="muted" style="font-size:13px;margin:8px 0 0">Wrap the watch in soft cloth, put it in a small padded box, and write your inquiry number on a note inside. We recommend insured shipping with tracking.</p>`;
+  return `<div class="hero"><h1>Send us a watch</h1><p class="sub">Tell us about your watch first. The shop looks at your inquiry and lets you know if they can take it. Once it's approved, you'll get the address to ship it.</p></div>
+  <div class="steps4" style="margin-bottom:16px">${["Send an inquiry about your watch.","The shop approves it, usually within a day.","Ship it to us and paste your tracking number.","We check it in, send photos and an estimate."].map((s,i)=>`<div><span>${i+1}</span>${s}</div>`).join("")}</div>
   <div class="grid g2x">
    <div class="card"><h2>Your watch</h2>
     <div class="row"><div><label>Brand *</label><input id="sd-brand" placeholder="e.g. Omega, Seiko, Rolex"></div><div><label>Model (if you know it)</label><input id="sd-model" placeholder="e.g. Seamaster"></div></div>
     <div class="row"><div><label>Type</label><select id="sd-type"><option>Automatic</option><option>Quartz</option><option>Mechanical</option><option>Not sure</option></select></div><div><label>Band width (lug size)</label><select id="sd-lug"><option>Not sure</option><option>16mm</option><option>18mm</option><option>20mm</option><option>22mm</option><option>24mm</option></select></div></div>
     <details style="margin-top:10px"><summary class="muted" style="cursor:pointer;font-size:13px">I know the caliber or reference number (optional)</summary><div class="row"><div><label>Caliber</label><input id="sd-cal" placeholder="e.g. 7S26"></div><div><label>Reference</label><input id="sd-ref" placeholder="Usually on the case back"></div></div></details>
-    <h2 style="margin-top:18px">What does it need? *</h2>
+    <label>Photos (optional, they help us say yes faster)</label><div class="gallery" style="grid-template-columns:repeat(3,1fr)">${["Front","Back","Anything wrong"].map(x=>`<div class="g-up" onclick="toast('Opens your camera or photo library')"><b>+</b><span>${x}</span></div>`).join("")}</div>
+   </div>
+   <div class="card"><h2>What does it need? *</h2>
     ${["Battery","Full service","Crystal","Strap or band","Polish","Pressure test","Not sure, please take a look"].map(s=>`<label style="color:var(--ink);display:flex;gap:8px;align-items:center"><input type="checkbox" class="sd-work" value="${s}" style="width:auto;margin:0"> ${s}</label>`).join("")}
     <label>What's going on with it?</label><textarea id="sd-notes" rows="3" placeholder="e.g. Stopped running, loses 5 minutes a day, fogged up after swimming"></textarea>
-    <label>Photos (optional, they help us prepare)</label><div class="gallery" style="grid-template-columns:repeat(3,1fr)">${["Front","Back","Anything wrong"].map(x=>`<div class="g-up" onclick="toast('Opens your camera or photo library')"><b>+</b><span>${x}</span></div>`).join("")}</div>
-   </div>
-   <div><div class="card"><h2>Shipping</h2>
-    <p style="margin:0 0 6px"><b>Ship it to:</b></p><div style="background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5">The Time Keep<br>Brooklyn, NY<br><span class="muted" style="font-size:12.5px">The shop's full mailing address goes here.</span></div>
-    <p class="muted" style="font-size:13px">Wrap the watch in soft cloth, put it in a small padded box, and write your send-in number on a note inside. We recommend insured shipping with tracking.</p>
-    <label>Send it back to me at</label><textarea id="sd-addr" rows="2">${me.addr||""}</textarea>
-    <div class="row"><div style="flex:0 0 110px"><label>Carrier</label><select id="sd-car"><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Tracking number (you can add it later)</label><input id="sd-trk" placeholder="Paste it here once you ship"></div></div>
-    <p style="margin:16px 0 0"><button class="btn gold" style="width:100%;padding:12px" onclick="sendSave()">Send to The Time Keep</button></p>
-    <p class="muted" style="font-size:12.5px;margin:8px 0 0">Nothing is charged now. You'll approve an estimate before we do any work.</p></div></div>
+    <label>Where we'd send it back</label><textarea id="sd-addr" rows="2">${me.addr||""}</textarea>
+    <p style="margin:16px 0 0"><button class="btn gold" style="width:100%;padding:12px" onclick="sendSave()">Send inquiry</button></p>
+    <p class="muted" style="font-size:12.5px;margin:8px 0 0">Don't ship anything yet. Nothing is charged now, and you'll approve an estimate before we do any work.</p></div>
   </div>
-  <h3 class="sec-label">Your send-ins</h3>
+  <h3 class="sec-label">Your inquiries</h3>
   ${mine.length?mine.map(x=>`<div class="card" id="sd-${x.id}" style="margin-bottom:12px"><div class="row"><div><span class="idtag big">${x.id}</span> <b style="font-size:16px">${x.brand} ${x.model}</b><br><span class="muted" style="font-size:13px">${x.work.join(", ")} · sent ${x.date}${x.trk?` · ${x.carrier} ${x.trk}`:""}</span></div>${x.tk?`<div class="right" style="flex:0;white-space:nowrap"><a href="#" data-page="mywatch">Now ${x.tk} in My account ›</a></div>`:""}</div>
-    ${inSteps(x)}
-    ${x.stage==0?`<div class="row" style="margin-top:10px;align-items:flex-end"><div style="flex:0 0 110px"><label>Carrier</label><select id="car-${x.id}"><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Shipped it? Paste the tracking number</label><input id="trk-${x.id}" placeholder="Tracking number"></div><div style="flex:0"><button class="btn" onclick="sendTrk('${x.id}')">Save</button></div></div>`:""}</div>`).join(""):`<p class="muted">Nothing sent yet. Fill in the form above and it will show up here.</p>`}`},
+    ${x.declined?`<div class="paynote" style="margin:12px 0 0"><b>The shop can't take this one.</b> ${x.reply}</div>`:inSteps(x)}
+    ${x.stage==0&&!x.declined?`<p class="muted" style="margin:6px 0 0;font-size:13.5px">Waiting for the shop to look at it. Please don't ship the watch yet.</p>`:""}
+    ${x.stage==1?`<div style="margin-top:10px"><p style="margin:0;font-size:14px"><b>Approved!</b> You can ship your watch now.${x.reply?` The shop says: "${x.reply}"`:""}</p>${shipTo}
+      <div class="row" style="margin-top:10px;align-items:flex-end"><div style="flex:0 0 110px"><label>Carrier</label><select id="car-${x.id}"><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Shipped it? Paste the tracking number</label><input id="trk-${x.id}" placeholder="Tracking number"></div><div style="flex:0"><button class="btn" onclick="sendTrk('${x.id}')">Save</button></div></div></div>`:""}
+    ${x.stage==2?`<p class="muted" style="margin:6px 0 0;font-size:13.5px">On its way to the shop. We'll email you when it arrives.</p>`:""}</div>`).join(""):`<p class="muted">No inquiries yet. Fill in the form above and it will show up here.</p>`}`},
 incoming:()=>{const x=INC(arg);if(!x)return `<p>Not found.</p>`;const c=C(x.client);
-  return `<div class="hero" style="padding:22px 26px"><div class="row"><div><span class="idtag big">${x.id}</span><h1 style="margin:6px 0 0">${x.brand} ${x.model}</h1><p class="sub">Sent in by <a href="#" data-go="client:${c.id}" style="color:var(--hero-accent)">${c.name}</a> (${c.id}) from their portal on ${x.date}</p></div><div class="right" style="flex:0;white-space:nowrap">${x.stage<2?`<button class="btn gold" data-go="newticket:${x.id}">Check it in</button>`:`<a href="#" data-go="watch:${x.tk}" style="color:var(--hero-accent)">Checked in as ${x.tk} ›</a>`}</div></div></div>
+  return `<div class="hero" style="padding:22px 26px"><div class="row"><div><span class="idtag big">${x.id}</span><h1 style="margin:6px 0 0">${x.brand} ${x.model}</h1><p class="sub">Inquiry from <a href="#" data-go="client:${c.id}" style="color:var(--hero-accent)">${c.name}</a> (${c.id}) on ${x.date}</p></div><div class="right" style="flex:0;white-space:nowrap">${x.declined?`<span class="pill p-bad">Declined</span>`:x.stage==0?`<button class="btn gold" onclick="inqApprove('${x.id}')">Approve</button> <button class="btn ghost" style="color:#fff;border-color:#fff6" onclick="inqDecline('${x.id}')">Decline</button>`:x.stage<3?`<button class="btn gold" data-go="newticket:${x.id}">Check it in</button>`:`<a href="#" data-go="watch:${x.tk}" style="color:var(--hero-accent)">Checked in as ${x.tk} ›</a>`}</div></div></div>
   ${inSteps(x)}
+  ${x.stage==0&&!x.declined?`<div class="row" style="margin-top:10px"><div><label>Note to the client (needed if you decline)</label><input id="rep-${x.id}" placeholder="e.g. Yes, send it in! / Sorry, we don't service this brand"></div></div>`:x.reply?`<p class="muted">Your note to them: "${x.reply}"</p>`:""}
   <h3 class="sec-label">What the client told you</h3>
   <div class="grid g4">${[["Brand",x.brand],["Model",x.model||"—"],["Type",x.type],["Lug size",x.lug],["Caliber",x.caliber||"—"],["Reference",x.ref||"—"],["Work asked for",x.work.join(", ")],["Photos",x.photos?x.photos+" sent":"None"]].map(([k,v])=>`<div class="card field"><span>${k}</span>${v}</div>`).join("")}</div>
   ${x.notes?`<div class="card" style="margin-top:12px"><h2>Their note</h2><p style="margin:0">"${x.notes}"</p></div>`:""}
   <h3 class="sec-label">Client and shipping</h3>
-  <div class="grid g4">${[["Client",`${c.name} · ${c.id}`],["Email",c.email],["Phone",c.phone],["Ship it back to",x.addr],["Coming by",x.carrier||"Not shipped yet"],["Tracking",x.trk||"—"]].map(([k,v])=>`<div class="card field"><span>${k}</span>${v}</div>`).join("")}</div>`},
+  <div class="grid g4">${[["Client",`${c.name} · ${c.id}`],["Email",c.email],["Phone",c.phone],["Ship it back to",x.addr],["Coming by",x.carrier||(x.stage==0?"Not approved yet":"Not shipped yet")],["Tracking",x.trk||"—"]].map(([k,v])=>`<div class="card field"><span>${k}</span>${v}</div>`).join("")}</div>`},
 newticket:()=>{const i=INC(arg)||null,ic=i?C(i.client):(C(arg)||null),v=x=>x?` value="${String(x).replace(/"/g,"&quot;")}"`:"",nid=nextTK();window._ntCli=ic?ic.id:"";
   return `<h1>Add a watch</h1><p class="sub">Saving this creates watch ${nid}, puts it in Service at Intake, and emails the client their login.</p>${i?`<div class="paynote" style="background:var(--gold-soft);border-color:var(--line)"><b style="color:var(--accent-text)">Checking in ${i.id}</b> ${ic.name} sent this in on ${i.date}. Their details are filled in below. Check them against the watch in the box.</div>`:""}
   <div class="grid g2"><div class="card"><h2>Client</h2>
