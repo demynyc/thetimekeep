@@ -211,6 +211,11 @@
   .stepper button{border:1px solid #e3dccd;background:#fff;border-radius:10px;min-width:40px;height:38px;font:inherit;cursor:pointer}
   .stepper b{min-width:56px;text-align:center;font-family:Georgia,serif;font-size:24px;font-weight:normal}
   .req-preview{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:12px 14px}
+    .req{border:1px solid #ece5d8;border-radius:16px;padding:14px;margin-top:12px;background:#fffdf9}
+  .req.done{opacity:.65;background:#fff}
+  .req-h{display:flex;gap:12px;align-items:center}
+  .req-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
+  .req-it{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -328,6 +333,12 @@ const SELLER={
   recent:[{d:"Dec 9",b:"Black Italian leather · 20mm",where:"Instagram",sale:40},{d:"Dec 8",b:"Olive rubber · 22mm",where:"In person",sale:30},{d:"Dec 7",b:"Brown Italian leather · 20mm",where:"Whatnot",sale:40},{d:"Dec 6",b:"Tan Italian leather · 22mm",where:"In person",sale:40},{d:"Dec 5",b:"Black Italian leather · 20mm",where:"eBay",sale:40}],
 };
 
+const REQS=[
+  {seller:"Tasha R.",date:"Dec 9",status:"New",note:"The tan ones sell fastest at weekend markets.",items:[{style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",qty:15,b:"B-003"},{style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",qty:10,b:"B-001"}]},
+  {seller:"Kim L.",date:"Dec 8",status:"New",note:"",items:[{style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",qty:12,b:"B-004"},{style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",qty:5,b:"B-006"}]},
+  {seller:"Chris M.",date:"Dec 4",status:"Shipped Dec 5",note:"",items:[{style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",qty:10,b:"B-005"}]},
+];
+
 /* ================= Helpers ================= */
 let role="login", page="", arg="", hist=[];
 const $=s=>document.querySelector(s);
@@ -418,6 +429,7 @@ dash:()=>{
     {lvl:0,txt:"Seiko TK0004 is waiting on its crystal, which hasn't arrived (PO-2043, expected Dec 12)",go:"order:PO-2043"},
     {lvl:0,txt:"Hamilton TK0002 needs a crown and stem: none in stock and none ordered",go:"watch:TK0002"},
     {lvl:0,txt:"Navy Italian leather 18mm is down to 9 (reorder at 15)",go:"inventory:"},
+    {lvl:1,txt:"Tasha R. and Kim L. requested 42 more bands (Navy 18mm is short at home)",go:"sellers"},
     {lvl:1,txt:"David Kim hasn't answered the $240 estimate for TK0002 (5 days)",go:"client:CL-1004"},
     {lvl:1,txt:"Maria Lopez's estimate for Omega TK0005 is waiting for approval",go:"watch:TK0005"},
     {lvl:1,txt:"Mineral crystals 31.5mm and CR2016 batteries are below their reorder level",go:"inventory:"},
@@ -679,6 +691,13 @@ sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed pri
     <div class="card stat"><div class="ico">$</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price,0))}</div><div class="l">Owed to you, all time</div></div>
     <div class="card stat"><div class="ico" style="background:var(--good-soft)">✓</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.paid,0))}</div><div class="l">Paid to you, all time</div></div>
     <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0))}</div><div class="l">Outstanding balance due</div></div></div>
+  ${(()=>{const open=REQS.filter(r=>r.status=="New");const n=open.reduce((a,r)=>a+r.items.reduce((b,x)=>b+x.qty,0),0);
+  return `<div class="card req-card" style="margin-bottom:16px"><div class="row"><h2 style="margin:0">Band requests from sellers</h2><span class="pill p-warn right" style="flex:0;white-space:nowrap">${open.length} new · ${n} bands</span></div>
+    <p class="muted" style="font-size:13px;margin:4px 0 4px">What sellers asked you to send. "At home" is how many of that band you have in stock right now.</p>
+    ${REQS.map(r=>{const tot=r.items.reduce((a,x)=>a+x.qty,0);const isNew=r.status=="New";return `<div class="req ${isNew?"":"done"}">
+      <div class="req-h"><div class="avatar" style="background:${AV.at(S.sellers.findIndex(s=>s.name==r.seller))};flex:0 0 38px;width:38px;height:38px;font-size:14px">${r.seller.at(0)}</div><div style="flex:1"><b>${r.seller}</b> <span class="muted" style="font-size:13px">· requested ${r.date} · ${tot} bands</span>${r.note?`<div class="muted" style="font-size:13px;font-style:italic">"${r.note}"</div>`:""}</div><span class="pill ${isNew?"p-warn":"p-good"}" style="flex:0;white-space:nowrap">${r.status}</span></div>
+      <div class="req-items">${r.items.map(x=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const ok=home>=x.qty;return `<div class="req-it"><span class="sw big" style="background:${x.hex}"></span><div style="flex:1"><b>${x.qty} × ${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w}</span></div><span class="pill ${ok?"p-good":"p-bad"}" style="flex:0;white-space:nowrap">${home} at home${ok?"":" · short"}</span></div>`}).join("")}</div>
+      ${isNew?`<div class="actions" style="margin-top:10px"><button class="btn gold" onclick="toast('Marked shipped to ${r.seller}. Their bands on hand and your home stock were updated.')">Ship all</button><button class="btn ghost" onclick="toast('Pick how many of each band to send')">Send part</button><button class="btn ghost" onclick="toast('Request declined. ${r.seller} gets an email.')">Decline</button></div>`:""}</div>`}).join("")}</div>`})()}
   <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100),owed=s.sold*s.price,due=owed-s.paid;return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${money(s.price)} per band · settles monthly</span></div>${ring(p)}</div>
     <div class="boxes"><div><b>${s.given}</b>bands given</div><div><b>${o}</b>on hand</div><div><b>${s.sold}</b>sold</div><div><b>${s.returned}</b>returned</div></div>
     <div class="boxes"><div><b>${money(owed)}</b>owed all time</div><div><b style="color:var(--good)">${money(s.paid)}</b>paid</div><div class="hl"><b>${money(due)}</b>balance due</div><div><b>${s.month}</b>sold in Dec</div></div></div>`}).join("")}</div>
