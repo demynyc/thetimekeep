@@ -156,6 +156,18 @@
   .lightbox{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50;animation:rise .25s both;padding:20px}
   .lb-in{background:#fff;border-radius:18px;padding:12px;max-width:680px;width:100%;overflow:hidden}.lb-in svg{border-radius:12px}
   .who-sel{width:auto;padding:4px 8px;font-size:13px}
+  .lanes{display:flex;flex-direction:column;gap:12px}
+  .lane{border-radius:18px;background:#fff;border:1px solid #ece5d8;border-left:5px solid var(--lc);padding:12px 16px 16px}
+  .lane.empty{padding-bottom:10px;opacity:.75}
+  .lane-h{display:flex;align-items:center;gap:10px;font-size:15px}
+  .lane-n{width:24px;height:24px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .lane-c{margin-left:auto;background:var(--bg);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted)}
+  .lane-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+  .lane-card{display:block;text-decoration:none;color:inherit;padding:14px;box-shadow:none;background:var(--bg);border-color:transparent}
+  .lane-card:hover{background:#fff;border-color:var(--lc)}
+  .lane-trk{margin-top:8px;font-size:12.5px;background:var(--good-soft);color:var(--good);border-radius:8px;padding:5px 8px}
+  .lane-none{margin:6px 0 0 34px;font-size:13px}
+  .filterbar{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#f2ead9;border-radius:12px;padding:10px 16px;margin-bottom:14px;font-size:14px}.filterbar a{color:#e2c78d}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -352,7 +364,7 @@ dash:()=>{
   const sDue=S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0), sOwed=S.sellers.reduce((a,s)=>a+s.sold*s.price,0), sPaid=S.sellers.reduce((a,s)=>a+s.paid,0);
   const cOut=S.clients.reduce((a,c)=>a+outstanding(c),0), cCred=S.clients.reduce((a,c)=>a+credit(c),0);
   const stock=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.stock.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
-  const box=(ico,n,l,go)=>`<a class="card stat jump" href="#" ${go?`data-page="${go}"`:""}><div class="ico">${ico}</div><div class="n">${n}</div><div class="l">${l}</div></a>`;
+  const box=(ico,n,l,go)=>`<a class="card stat jump" href="#" ${go?(go.includes(":")?`data-go="${go}"`:`data-page="${go}"`):""}><div class="ico">${ico}</div><div class="n">${n}</div><div class="l">${l}</div></a>`;
   const att=[
     {lvl:0,txt:"Seiko TK0004 is promised Dec 16 and its crystal hasn't arrived (PO-2043, expected Dec 12)",go:"order:PO-2043"},
     {lvl:0,txt:"Hamilton TK0002 needs a crown and stem: none in stock and none ordered",go:"watch:TK0002"},
@@ -366,7 +378,7 @@ dash:()=>{
   const lv=[["Urgent","lv-urgent"],["This week","lv-week"],["Good to know","lv-fyi"]];
   return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
   <div class="zone z-svc"><h3 class="sec-label">Service</h3>
-  <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service")}${box("✉",diag.length,"Estimates waiting on clients","service")}${box("⧗",wait.length,"Waiting for parts","service")}${box("✈",shipped.length,"Shipped this month","service")}</div></div>
+  <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service:active")}${box("✉",diag.length,"Estimates waiting on clients","service:2")}${box("⧗",wait.length,"Waiting for parts","service:4")}${box("✈",shipped.length,"Shipped this month","service:6")}</div></div>
   <div class="zone z-money"><h3 class="sec-label">Money</h3>
   <div class="grid g4">${box("$",money(1840),"Repair revenue this month")}${box("◷",money(cOut),"Clients owe you (outstanding)","clients")}${box("◎",money(sDue),"Sellers owe you (balance due)","sellers")}${box("★",money(cCred),"Store credit you owe clients","clients")}</div></div>
   <div class="zone z-stock"><h3 class="sec-label">Stock and sellers</h3>
@@ -489,12 +501,15 @@ order:()=>{const o=O(arg)||S.orders.at(0);const p=P(o.part);const w=W(o.watch);r
   ${w?`<div class="card" style="margin-top:16px"><h2>Linked watch</h2>${isSvc(w)?wcard(w):""}</div>`:""}`},
 
 /* ---------- Owner: service ---------- */
-service:()=>`<div class="row"><div><h1>Service</h1><p class="sub">Every client watch in the shop. Clients see the same status on their phone.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
-  <div class="tabs"><button class="on">All ${S.svc.length}</button><button>Diagnosed ${S.svc.filter(w=>w.stage==2).length}</button><button>Waiting for parts ${S.svc.filter(w=>w.stage==4).length}</button><button>Shipped ${S.svc.filter(w=>w.stage==6).length}</button></div>
-  <div class="grid g2">${S.svc.map(w=>{const c=C(w.client),t=totals(w);return `<a class="card" href="#" data-go="watch:${w.id}" style="display:block;text-decoration:none;color:inherit"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1;background:none"><div class="w"></div><div><b>${w.brand} ${w.model}</b><br><span class="muted" style="font-size:13px">${w.id} · ${c.name}</span></div></div><div style="flex:0">${stagePill(w.stage)}</div></div>
-    <div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=w.stage?"on":""}" style="height:6px"></span>`).join("")}</div>
-    ${w.trk?`<div class="tcard" style="background:var(--good-soft);border-color:#cfe5d7;margin:0 0 10px;padding:10px 12px;font-size:13px"><div style="flex:1"><b>${w.carrier}</b> · ${w.trk}</div><span style="flex:0;white-space:nowrap;color:var(--good)">Track ›</span></div>`:""}
-    <div class="row muted" style="font-size:13px"><div>${w.type} · ${w.caliber}</div><div class="right">${money(t.due)} ${w.paid?"paid":"due"}</div></div></a>`}).join("")}</div>`,
+service:()=>{const F={active:{name:"Watches in service",ok:i=>i<6},"2":{name:"Estimates waiting on clients",ok:i=>i==2},"4":{name:"Waiting for parts",ok:i=>i==4},"6":{name:"Shipped this month",ok:i=>i==6}}[arg];const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a4b","#1f6b52"];
+  return `<div class="row"><div><h1>Service</h1><p class="sub">Client watches grouped by status, in the order the work happens. Clients see the same status on their phone.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
+  ${F?`<div class="filterbar"><span>Showing only: <b>${F.name}</b> · ${S.svc.filter(w=>F.ok(w.stage)).length} watch${S.svc.filter(w=>F.ok(w.stage)).length==1?"":"es"}</span><a href="#" data-go="service:">Show all statuses ×</a></div>`:""}
+  <div class="lanes">${S.stages.map((st,i)=>{const ws=S.svc.filter(w=>w.stage==i);if(F&&(!F.ok(i)||(!ws.length&&arg=="active")))return "";return `<section class="lane ${ws.length?"":"empty"}" style="--lc:${col.at(i)}"><div class="lane-h"><span class="lane-n">${i+1}</span><b>${st}</b><span class="lane-c">${ws.length}</span></div>
+    ${ws.length?`<div class="lane-row">${ws.map(w=>{const c=C(w.client),t=totals(w);return `<a class="card lane-card" href="#" data-go="watch:${w.id}"><div class="row" style="gap:10px"><div class="w" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:radial-gradient(circle,#fff 0 46%,var(--gold) 47% 52%,#f3ead7 53%)"></div><div><b>${w.brand} ${w.model}</b><br><span class="muted" style="font-size:12.5px">${w.id} · ${c.name}</span></div></div>
+      <div class="muted" style="font-size:13px;margin-top:10px">${w.work}</div>
+      ${w.trk?`<div class="lane-trk">${w.carrier} · ${w.trk}</div>`:""}
+      ${i==4?`<div class="lane-trk" style="background:var(--bad-soft);color:var(--bad)">Waiting on ${ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", ")||"parts"}</div>`:""}
+      <div class="row" style="margin-top:10px;font-size:13px"><div class="muted">Due ${w.promised.replace(/, \d{4}/,"")}</div><div class="right"><b>${money(t.due)}</b> ${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div>`:`<p class="muted lane-none">No watches here right now.</p>`}</section>`}).join("")}</div>`},
 
 newticket:()=>`<h1>Log an arrived watch</h1><p class="sub">Saving this creates watch TK0006 and emails the client their login.</p>
   <div class="grid g2"><div class="card"><h2>Client</h2>
