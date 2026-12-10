@@ -216,6 +216,8 @@
   .req-h{display:flex;gap:12px;align-items:center}
   .req-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
   .req-it{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px}
+    .modal{background:#fff;border-radius:20px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal input.qn{width:56px;height:38px;text-align:center;font-size:17px;margin:0;padding:0;border:1px solid #e3dccd;border-radius:10px}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -373,6 +375,30 @@ function gallery(w,owner){const ph=w.photos||[];return `<div class="gallery">${p
 function openPhoto(id,k){const w=W(id),p=w.photos.at(k);const m=document.createElement("div");m.className="lightbox";m.innerHTML=`<div class="lb-in">${photoSvg(p.k,w,true)}<div class="row" style="padding:12px 4px 0"><div><b>${p.cap}</b><br><span class="muted" style="font-size:13px">${w.id} · ${w.brand} ${w.model} · ${p.d}</span></div><div class="right" style="flex:0"><button class="btn ghost">Close</button></div></div></div>`;m.onclick=()=>m.remove();document.body.appendChild(m)}
 const outstanding=c=>S.svc.filter(w=>w.client==c.id&&!w.paid).reduce((a,w)=>a+totals(w).due,0);
 const watchesOf=c=>[...S.svc.filter(w=>w.client==c.id),...S.stock.filter(w=>(w.where||"").includes(c.name))];
+function shipReq(i,part){const r=REQS[i];const m=document.createElement("div");m.className="lightbox";m.id="shipm";
+  m.innerHTML=`<div class="modal" onclick="event.stopPropagation()">
+    <div class="row"><h2 style="margin:0">${part?"Send part of":"Ship"} ${r.seller.split(" ")[0]}'s request</h2><a href="#" class="right" style="flex:0" onclick="document.getElementById('shipm').remove();return false">✕</a></div>
+    <p class="muted" style="font-size:13px;margin:4px 0 12px">${part?"Choose how many of each band to send. Anything you don't send stays on the request as still owed.":"Everything on the request ships. Your home stock goes down and the seller's bands on hand go up."}</p>
+    ${r.items.map((x,j)=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const def=Math.min(x.qty,home);return `<div class="req-it" style="margin-top:8px"><span class="sw big" style="background:${x.hex}"></span><div style="flex:1"><b>${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w} · asked for ${x.qty} · ${home} at home</span></div>
+      ${part?`<div class="stepper" style="margin:0"><button onclick="stepQ(${j},-1,${Math.min(x.qty,home)})">−</button><input class="qn" id="q${j}" type="number" min="0" max="${Math.min(x.qty,home)}" value="${def}" oninput="sumQ()"><button onclick="stepQ(${j},1,${Math.min(x.qty,home)})">+</button></div>`:`<b style="font-size:17px">× ${x.qty}</b><input type="hidden" class="qn" id="q${j}" value="${x.qty}">`}</div>`}).join("")}
+    ${!part&&r.items.some(x=>{const b=S.bands.find(y=>y.id==x.b);return (b?b.home:0)<x.qty})?`<p style="color:var(--bad);font-size:13px;margin:10px 0 0">You don't have enough of every band at home. Use "Send part" to send what you have.</p>`:""}
+    <div class="cost due" style="margin-top:12px"><span>Bands in this shipment</span><b id="qsum">0</b></div>
+    <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px">Shipping</h3>
+    <div class="row"><div><label>Carrier</label><select id="carr"><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Service</label><select><option>Ground Advantage</option><option>Priority Mail</option></select></div></div>
+    <label>Tracking number</label><div class="row" style="gap:8px"><input id="trk" placeholder="Paste a tracking number or generate one"><button class="btn ghost" style="flex:0;white-space:nowrap" onclick="genTrk()">Generate label</button></div>
+    <p style="margin:16px 0 0;display:flex;gap:8px"><button class="btn gold" onclick="confirmShip(${i},${part})">Mark shipped</button><button class="btn ghost" onclick="document.getElementById('shipm').remove()">Cancel</button></p></div>`;
+  m.onclick=()=>m.remove();document.body.appendChild(m);sumQ()}
+function stepQ(j,d,mx){const e=document.getElementById("q"+j);e.value=Math.max(0,Math.min(mx,(+e.value||0)+d));sumQ()}
+function sumQ(){const s=[...document.querySelectorAll("#shipm .qn")].reduce((a,e)=>a+(+e.value||0),0);const el=document.getElementById("qsum");if(el)el.textContent=s}
+function genTrk(){const c=document.getElementById("carr").value;const r=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join("");
+  document.getElementById("trk").value=c=="USPS"?`9400 ${r(4)} ${r(4)} ${r(4)} ${r(4)} ${r(2)}`:c=="UPS"?`1Z${r(3)}E${r(2)}${r(10)}`:r(12);toast("Label created. Print it from the label printer.")}
+function confirmShip(i,part){const r=REQS[i];const t=document.getElementById("trk").value.trim();if(!t){toast("Add a tracking number first, or tap Generate label");return}
+  const c=document.getElementById("carr").value;const sent=r.items.map((x,j)=>Math.min(x.qty,+document.getElementById("q"+j).value||0));const n=sent.reduce((a,b)=>a+b,0);if(!n){toast("Pick at least one band to send");return}
+  if(!part){const short=r.items.some(x=>{const b=S.bands.find(y=>y.id==x.b);return (b?b.home:0)<x.qty});if(short){toast("Not enough at home for everything. Use Send part.");return}}
+  r.orig=r.orig||r.items.reduce((a,x)=>a+x.qty,0);r.items.forEach((x,j)=>{const b=S.bands.find(y=>y.id==x.b);if(b){b.home-=sent[j];b.out+=sent[j]}x.qty-=sent[j]});
+  const s=S.sellers.find(y=>y.name==r.seller);if(s)s.given+=n;
+  r.ship={n,c,t,d:"Dec 10"};r.items=r.items.filter(x=>x.qty>0);r.status=r.items.length?"Partly shipped":"Shipped Dec 10";
+  document.getElementById("shipm").remove();render();toast(`${n} bands marked shipped to ${r.seller} · ${c} ${t}. Stock updated and ${r.seller.split(" ")[0]} was emailed.`)}
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";e.classList.remove("show");void e.offsetWidth;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
 function stagePill(i){const c=i>=6?"p-good":i==5?"p-good":i==4?"p-bad":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages.at(i)}</span>`}
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
@@ -691,13 +717,14 @@ sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed pri
     <div class="card stat"><div class="ico">$</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price,0))}</div><div class="l">Owed to you, all time</div></div>
     <div class="card stat"><div class="ico" style="background:var(--good-soft)">✓</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.paid,0))}</div><div class="l">Paid to you, all time</div></div>
     <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0))}</div><div class="l">Outstanding balance due</div></div></div>
-  ${(()=>{const open=REQS.filter(r=>r.status=="New");const n=open.reduce((a,r)=>a+r.items.reduce((b,x)=>b+x.qty,0),0);
+  ${(()=>{const open=REQS.filter(r=>r.status=="New"||r.status=="Partly shipped");const n=open.reduce((a,r)=>a+r.items.reduce((b,x)=>b+x.qty,0),0);
   return `<div class="card req-card" style="margin-bottom:16px"><div class="row"><h2 style="margin:0">Band requests from sellers</h2><span class="pill p-warn right" style="flex:0;white-space:nowrap">${open.length} new · ${n} bands</span></div>
     <p class="muted" style="font-size:13px;margin:4px 0 4px">What sellers asked you to send. "At home" is how many of that band you have in stock right now.</p>
-    ${REQS.map(r=>{const tot=r.items.reduce((a,x)=>a+x.qty,0);const isNew=r.status=="New";return `<div class="req ${isNew?"":"done"}">
-      <div class="req-h"><div class="avatar" style="background:${AV.at(S.sellers.findIndex(s=>s.name==r.seller))};flex:0 0 38px;width:38px;height:38px;font-size:14px">${r.seller.at(0)}</div><div style="flex:1"><b>${r.seller}</b> <span class="muted" style="font-size:13px">· requested ${r.date} · ${tot} bands</span>${r.note?`<div class="muted" style="font-size:13px;font-style:italic">"${r.note}"</div>`:""}</div><span class="pill ${isNew?"p-warn":"p-good"}" style="flex:0;white-space:nowrap">${r.status}</span></div>
+    ${REQS.map((r,i)=>{const tot=r.orig||r.items.reduce((a,x)=>a+x.qty,0);const isNew=r.status=="New"||r.status=="Partly shipped";return `<div class="req ${isNew?"":"done"}">
+      <div class="req-h"><div class="avatar" style="background:${AV.at(S.sellers.findIndex(s=>s.name==r.seller))};flex:0 0 38px;width:38px;height:38px;font-size:14px">${r.seller.at(0)}</div><div style="flex:1"><b>${r.seller}</b> <span class="muted" style="font-size:13px">· requested ${r.date} · ${tot} bands</span>${r.note?`<div class="muted" style="font-size:13px;font-style:italic">"${r.note}"</div>`:""}</div><span class="pill ${r.status=="New"?"p-warn":r.status=="Partly shipped"?"p-gold":"p-good"}" style="flex:0;white-space:nowrap">${r.status}</span></div>
+      ${r.ship?`<div class="lane-trk" style="margin-top:10px">${r.ship.n} bands sent ${r.ship.d} · ${r.ship.c} ${r.ship.t}${r.items.length?" · the rest below is still to send":""}</div>`:""}
       <div class="req-items">${r.items.map(x=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const ok=home>=x.qty;return `<div class="req-it"><span class="sw big" style="background:${x.hex}"></span><div style="flex:1"><b>${x.qty} × ${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w}</span></div><span class="pill ${ok?"p-good":"p-bad"}" style="flex:0;white-space:nowrap">${home} at home${ok?"":" · short"}</span></div>`}).join("")}</div>
-      ${isNew?`<div class="actions" style="margin-top:10px"><button class="btn gold" onclick="toast('Marked shipped to ${r.seller}. Their bands on hand and your home stock were updated.')">Ship all</button><button class="btn ghost" onclick="toast('Pick how many of each band to send')">Send part</button><button class="btn ghost" onclick="toast('Request declined. ${r.seller} gets an email.')">Decline</button></div>`:""}</div>`}).join("")}</div>`})()}
+      ${isNew&&r.items.length?`<div class="actions" style="margin-top:10px"><button class="btn gold" onclick="shipReq(${i},false)">Ship all</button><button class="btn ghost" onclick="shipReq(${i},true)">Send part</button><button class="btn ghost" onclick="toast('Request declined. ${r.seller} gets an email.')">Decline</button></div>`:""}</div>`}).join("")}</div>`})()}
   <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100),owed=s.sold*s.price,due=owed-s.paid;return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${money(s.price)} per band · settles monthly</span></div>${ring(p)}</div>
     <div class="boxes"><div><b>${s.given}</b>bands given</div><div><b>${o}</b>on hand</div><div><b>${s.sold}</b>sold</div><div><b>${s.returned}</b>returned</div></div>
     <div class="boxes"><div><b>${money(owed)}</b>owed all time</div><div><b style="color:var(--good)">${money(s.paid)}</b>paid</div><div class="hl"><b>${money(due)}</b>balance due</div><div><b>${s.month}</b>sold in Dec</div></div></div>`}).join("")}</div>
@@ -750,6 +777,7 @@ sdash:()=>{const s=S.sellers.at(1);const o=s.given-s.sold-s.returned;const D=SEL
   const allRev=D.months.reduce((a,m)=>a+m.rev,0),allOwe=D.months.reduce((a,m)=>a+m.sold*s.price,0);
   const mx=Math.max(...D.months.map(m=>m.rev));
   return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: ${decSold} sold for ${money(decRev)}.</p></div>
+  ${REQS.filter(r=>r.seller=="Tasha R."&&r.ship).map(r=>`<div class="card" style="margin-bottom:16px;border-left:5px solid var(--good)"><div class="row"><div><b>📦 ${r.ship.n} bands are on the way</b><br><span class="muted" style="font-size:13px">Shipped ${r.ship.d} · ${r.ship.c} ${r.ship.t}${r.items.length?` · the rest of your request is still coming`:""}</span></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn" style="background:var(--good)" onclick="toast('Opens the ${r.ship.c} tracking page')">Track package</button></div></div></div>`).join("")}
   <div class="grid g4">
     <div class="card stat"><div class="ico" style="background:var(--good-soft)">$</div><div class="n">${money(decRev)}</div><div class="l">Your revenue in December</div></div>
     <div class="card stat"><div class="ico">Σ</div><div class="n">${money(allRev)}</div><div class="l">Your revenue all time</div></div>
@@ -807,6 +835,7 @@ supply:()=>{const R=window._req||(window._req=[]);const f=window._rf||(window._r
       <p style="margin:14px 0 0"><button class="btn gold" ${R.length?"":"disabled style='opacity:.5'"} onclick="toast('Request sent. The Time Keep will email you when it ships.');_req.length=0;render()">Send request</button></p>
       <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 6px">Past requests</h3>
       <table><tr><th>Date</th><th>Bands</th><th>Status</th></tr>
+      ${REQS.filter(r=>r.seller=="Tasha R.").map(r=>`<tr><td>${r.date}</td><td>${r.ship?`${r.ship.n} sent${r.items.length?`, still to come: ${r.items.map(x=>`${x.qty} × ${x.color} ${x.style} ${x.w}`).join(", ")}`:""}`:r.items.map(x=>`${x.qty} × ${x.color} ${x.style} ${x.w}`).join(", ")}</td><td>${r.ship?`<span class="pill p-good">Shipped ${r.ship.d}</span><br><span class="muted" style="font-size:12px">${r.ship.c} ${r.ship.t}</span>`:`<span class="pill p-warn">Waiting</span>`}</td></tr>`).join("")}
       <tr><td>Nov 20</td><td>20 × Black Italian leather 20mm, 10 × Tan 22mm</td><td><span class="pill p-good">Shipped Nov 22</span></td></tr>
       <tr><td>Oct 3</td><td>100 starter bands</td><td><span class="pill p-good">Shipped Oct 4</span></td></tr></table>
     </div>
