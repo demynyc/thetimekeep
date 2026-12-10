@@ -199,6 +199,18 @@
   .sq-note{font-size:13px;color:var(--muted);margin-top:6px;flex:1}
   .sq-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #f0ebe1;font-size:16px}
   @media(max-width:800px){.st-row{grid-template-columns:repeat(4,1fr)}}
+    table.owe td,table.owe th{padding:8px 6px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,0,0,.12)}
+  .sw.big{width:34px;height:34px;border-radius:10px;margin:0;flex:0 0 34px}
+  .pick-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .pick{border:1px solid #e3dccd;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;transition:all .15s}
+  .pick:hover{border-color:var(--gold)}
+  .pick.on{background:var(--ink,#1f1b16);color:#fff;border-color:var(--ink,#1f1b16)}
+  .pick.on .sw{border-color:#fff}.sw-opt{display:inline-flex;align-items:center}.sw-opt .sw{margin-right:6px}
+  .stepper{display:inline-flex;align-items:center;gap:6px;margin:6px 0 16px}
+  .stepper button{border:1px solid #e3dccd;background:#fff;border-radius:10px;min-width:40px;height:38px;font:inherit;cursor:pointer}
+  .stepper b{min-width:56px;text-align:center;font-family:Georgia,serif;font-size:24px;font-weight:normal}
+  .req-preview{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:12px 14px}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -310,6 +322,12 @@ const S = {
   ],
 };
 
+const SELLER={
+  months:[{m:"October",sold:12,rev:450},{m:"November",sold:19,rev:720},{m:"December",sold:21,rev:800}],
+  dec:[{color:"Black",style:"Italian leather",w:"20mm",hex:"#1b1b1b",qty:8,sale:40},{color:"Brown",style:"Italian leather",w:"20mm",hex:"#6b4226",qty:6,sale:40},{color:"Tan",style:"Italian leather",w:"22mm",hex:"#c19a6b",qty:3,sale:40},{color:"Olive",style:"Rubber",w:"22mm",hex:"#5b6236",qty:4,sale:30}],
+  recent:[{d:"Dec 9",b:"Black Italian leather · 20mm",where:"Instagram",sale:40},{d:"Dec 8",b:"Olive rubber · 22mm",where:"In person",sale:30},{d:"Dec 7",b:"Brown Italian leather · 20mm",where:"Whatnot",sale:40},{d:"Dec 6",b:"Tan Italian leather · 22mm",where:"In person",sale:40},{d:"Dec 5",b:"Black Italian leather · 20mm",where:"eBay",sale:40}],
+};
+
 /* ================= Helpers ================= */
 let role="login", page="", arg="", hist=[];
 const $=s=>document.querySelector(s);
@@ -359,7 +377,7 @@ const back=()=>hist.length?`<button class="back" data-back>‹ Back</button>`:""
 const NAV={
   owner:[["dash","Dashboard"],["moneyp","Money"],["clients","Clients"],["watches","Watches"],["service","Service"],["inventory","Inventory"],["sellers","Band sellers"]],
   client:[["mywatch","My account"]],
-  seller:[["sdash","My bands"],["report","Report a sale"],["statement","Monthly statement"]],
+  seller:[["sdash","My bands"],["report","Report a sale"],["supply","Request bands"],["statement","Monthly statement"]],
 };
 const WHO={owner:"Owner",client:"",seller:"Tasha R."};
 
@@ -708,11 +726,72 @@ mywatch:()=>{const me=C(window._me||"CL-1001");const ws=S.svc.filter(w=>w.client
   <p class="muted" style="font-size:13px;margin-top:16px">You'll get an email each time a watch moves to a new status, including its tracking number when it ships.</p>`},
 
 /* ---------- Seller ---------- */
-sdash:()=>{const s=S.sellers.at(1);const o=s.given-s.sold-s.returned;return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: ${s.month} sold.</p></div>
-  <div class="grid g4"><div class="card stat"><div class="n">${o}</div><div class="l">Bands on hand</div></div><div class="card stat"><div class="n">${s.sold}</div><div class="l">Sold all time</div></div>
-  <div class="card stat"><div class="n">${s.month}</div><div class="l">Sold in December</div></div><div class="card stat"><div class="n">${money(s.month*s.price)}</div><div class="l">Due Jan 1 ($${s.price} per band)</div></div></div>
-  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right"><button class="btn gold" data-page="report">Report a sale</button></div></div>
-  <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","22mm",9,11,40],["Olive","Rubber","#5b6236","22mm",14,6,30]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.at(2)}"></div></div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div></div></div>`).join("")}</div></div>`},
+sdash:()=>{const s=S.sellers.at(1);const o=s.given-s.sold-s.returned;const D=SELLER;
+  const decSold=D.dec.reduce((a,x)=>a+x.qty,0),decRev=D.dec.reduce((a,x)=>a+x.qty*x.sale,0),decOwe=decSold*s.price;
+  const allRev=D.months.reduce((a,m)=>a+m.rev,0),allOwe=D.months.reduce((a,m)=>a+m.sold*s.price,0);
+  const mx=Math.max(...D.months.map(m=>m.rev));
+  return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: ${decSold} sold for ${money(decRev)}.</p></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="ico" style="background:var(--good-soft)">$</div><div class="n">${money(decRev)}</div><div class="l">Your revenue in December</div></div>
+    <div class="card stat"><div class="ico">Σ</div><div class="n">${money(allRev)}</div><div class="l">Your revenue all time</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(decOwe)}</div><div class="l">You owe The Time Keep · due Jan 1</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--gold-soft)">◎</div><div class="n">${o}</div><div class="l">Bands on hand</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="row"><h2 style="margin:0">Your revenue by month</h2><div class="legend right" style="flex:0;white-space:nowrap"><span><i style="background:var(--s2)"></i>You keep</span><span><i style="background:var(--s1)"></i>Owed to The Time Keep</span></div></div>
+      <p class="muted" style="font-size:13px;margin:4px 0 10px">What you sold the bands for, split into what you keep and the $${s.price} per band you owe.</p>
+      ${D.months.map(m=>{const owe=m.sold*s.price,keep=m.rev-owe;return `<a class="hb" href="#" data-page="statement" data-tip="<b>${m.m}</b><br>${m.sold} bands sold for ${money(m.rev)}<br>You keep <b>${money(keep)}</b><br>Owed to The Time Keep ${money(owe)}"><div class="hb-l"><b>${m.m}</b><span>${m.sold} bands sold</span></div><div class="hb-t" style="gap:2px;background:transparent"><div class="hb-f" style="width:${keep/mx*100}%;background:var(--s2)"></div><div class="hb-f" style="width:${owe/mx*100}%;background:var(--s1)"></div></div><div class="hb-v">${money(m.rev)}</div></a>`}).join("")}
+      <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:20px 0 4px">December revenue by band</h3>
+      ${D.dec.map(x=>`<div class="cost"><span><span class="sw" style="background:${x.hex}"></span>${x.color} ${x.style} · ${x.qty} × ${money(x.sale)}</span><b>${money(x.qty*x.sale)}</b></div>`).join("")}
+      <div class="cost due"><span>December revenue</span><b>${money(decRev)}</b></div>
+      <div class="mini-grid" style="margin-top:14px"><div><span>Sold for, all time</span>${money(allRev)}</div><div><span>You kept, all time</span>${money(allRev-allOwe)}</div></div>
+    </div>
+
+    <div class="card"><div class="row"><h2 style="margin:0">What you owe The Time Keep</h2><b class="right" style="font-family:Georgia,serif;font-size:22px;font-weight:normal">${money(decOwe)}</b></div>
+      <p class="muted" style="font-size:13px;margin:4px 0 10px">December, by band. You pay $${s.price} for each band you sell. Due Jan 1.</p>
+      <table class="owe"><tr><th>Band</th><th class="num">Sold</th><th class="num">Per band</th><th class="num">Owed</th></tr>
+      ${D.dec.map(x=>`<tr><td><span class="sw" style="background:${x.hex}"></span>${x.color} ${x.style} · ${x.w}</td><td class="num">${x.qty}</td><td class="num">$${s.price}</td><td class="num"><b>${money(x.qty*s.price)}</b></td></tr>`).join("")}</table>
+      <div class="cost" style="margin-top:6px"><span>December bands (${decSold} × $${s.price})</span><b>${money(decOwe)}</b></div>
+      <div class="cost"><span>Left over from November</span><b>$0</b></div>
+      <div class="cost"><span>Paid so far this month</span><b>$0</b></div>
+      <div class="cost due"><span>Balance due Jan 1</span><b>${money(decOwe)}</b></div>
+      <div class="mini-grid" style="margin-top:12px"><div><span>Owed all time</span>${money(allOwe)}</div><div><span>Paid all time</span>${money(s.paid)}</div><div><span>Last payment</span>$380 · Dec 1 · Zelle</div><div><span>Pay by</span>Zelle, cash or card</div></div>
+      <p style="margin:12px 0 0"><a href="#" data-page="statement">See monthly statements ›</a></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Recent sales</h2><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="report">Report a sale</button></div></div>
+    <table style="margin-top:10px"><tr><th>Date</th><th>Band</th><th>Where</th><th class="num">Sold for</th><th class="num">You owe</th><th class="num">You keep</th></tr>
+    ${D.recent.map(r=>`<tr><td>${r.d}</td><td>${r.b}</td><td>${r.where}</td><td class="num">${money(r.sale)}</td><td class="num">${money(s.price)}</td><td class="num"><b style="color:var(--good)">${money(r.sale-s.price)}</b></td></tr>`).join("")}</table></div>
+
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right" style="flex:0;white-space:nowrap"><button class="btn" data-page="supply">+ Request more bands</button></div></div>
+  <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","22mm",9,11,40],["Olive","Rubber","#5b6236","22mm",14,6,30]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.at(2)}"></div></div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div>${b.at(4)<10?`<p style="margin:10px 0 0"><a href="#" data-page="supply" style="font-size:13px">Running low · request more ›</a></p>`:""}</div></div>`).join("")}</div></div>`},
+
+supply:()=>{const R=window._req||(window._req=[]);const f=window._rf||(window._rf={mat:"Italian leather",color:"Black",size:"20mm",qty:10});
+  const mats=["Italian leather","Rubber","NATO","Suede","Steel mesh"];
+  const cols=[["Black","#1b1b1b"],["Brown","#6b4226"],["Tan","#c19a6b"],["Navy","#1f2c4d"],["Olive","#5b6236"],["Grey","#8b8d90"],["Burgundy","#6d1f2a"],["White","#f4f1ea"]];
+  const sizes=["18mm","19mm","20mm","21mm","22mm","24mm"];
+  const total=R.reduce((a,x)=>a+x.qty,0);
+  return `<h1>Request more bands</h1><p class="sub">Pick what you need. The Time Keep gets your request and ships the bands to you. You only pay for bands once you sell them.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Build your request</h2>
+      <label>Material</label><div class="pick-row">${mats.map(m=>`<button class="pick ${f.mat==m?"on":""}" onclick="_rf.mat='${m}';render()">${m}</button>`).join("")}</div>
+      <label>Color</label><div class="pick-row">${cols.map(([c,x])=>`<button class="pick sw-opt ${f.color==c?"on":""}" onclick="_rf.color='${c}';render()"><span class="sw" style="background:${x}"></span>${c}</button>`).join("")}</div>
+      <label>Band size (lug width)</label><div class="pick-row">${sizes.map(z=>`<button class="pick ${f.size==z?"on":""}" onclick="_rf.size='${z}';render()">${z}</button>`).join("")}</div>
+      <label>Quantity</label><div class="stepper"><button onclick="_rf.qty=Math.max(1,_rf.qty-5);render()">−5</button><button onclick="_rf.qty=Math.max(1,_rf.qty-1);render()">−</button><b>${f.qty}</b><button onclick="_rf.qty++;render()">+</button><button onclick="_rf.qty+=5;render()">+5</button></div>
+      <div class="req-preview"><span class="sw big" style="background:${(cols.find(c=>c[0]==f.color)||cols[0])[1]}"></span><div><b>${f.qty} × ${f.color} ${f.mat}</b><br><span class="muted" style="font-size:13px">${f.size}</span></div><button class="btn gold right" style="flex:0;white-space:nowrap" onclick="_req.push({..._rf});render()">Add to request</button></div>
+    </div>
+    <div class="card"><div class="row"><h2 style="margin:0">Your request</h2><span class="pill p-gold right" style="flex:0;white-space:nowrap">${total} band${total==1?"":"s"}</span></div>
+      ${R.length?R.map((x,i)=>`<div class="tcard" style="margin-top:10px"><span class="sw big" style="background:${(cols.find(c=>c[0]==x.color)||cols[0])[1]}"></span><div style="flex:1"><b>${x.color} ${x.mat}</b><br><span class="muted" style="font-size:13px">${x.size}</span></div><b>× ${x.qty}</b><a href="#" onclick="_req.splice(${i},1);render();return false" style="margin-left:10px;font-size:13px">Remove</a></div>`).join(""):`<p class="muted" style="margin-top:12px">Nothing added yet. Pick a material, color, size and quantity, then tap "Add to request".</p>`}
+      <label style="margin-top:16px">Note for The Time Keep (optional)</label><textarea rows="2" placeholder="For example: the tan ones sell fastest at weekend markets"></textarea>
+      <p style="margin:14px 0 0"><button class="btn gold" ${R.length?"":"disabled style='opacity:.5'"} onclick="toast('Request sent. The Time Keep will email you when it ships.');_req.length=0;render()">Send request</button></p>
+      <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 6px">Past requests</h3>
+      <table><tr><th>Date</th><th>Bands</th><th>Status</th></tr>
+      <tr><td>Nov 20</td><td>20 × Black Italian leather 20mm, 10 × Tan 22mm</td><td><span class="pill p-good">Shipped Nov 22</span></td></tr>
+      <tr><td>Oct 3</td><td>100 starter bands</td><td><span class="pill p-good">Shipped Oct 4</span></td></tr></table>
+    </div>
+  </div>`},
 
 report:()=>`<h1>Report a sale</h1><p class="sub">It counts as soon as you submit it.</p>
   <div class="card" style="max-width:520px"><label>Band</label><select><option>Italian leather, Black, 20mm (12 on hand)</option><option>Italian leather, Brown, 20mm (13 on hand)</option><option>Italian leather, Tan, 22mm (9 on hand)</option><option>Rubber, Olive, 22mm (14 on hand)</option></select>
