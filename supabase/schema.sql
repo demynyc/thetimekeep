@@ -11,7 +11,7 @@ create type ticket_stage     as enum ('received','diagnosing','estimate_sent','w
 create type event_kind       as enum ('stage_change','note','message','photo');
 create type watch_status     as enum ('in_stock','in_repair','listed','on_hold','sold','consigned');
 create type movement_reason  as enum ('received','used_in_repair','sold','consigned','returned','adjusted','damaged');
-create type sale_status      as enum ('reported','confirmed','disputed');
+create type sale_status      as enum ('counted','disputed');  -- sales count right away
 create type po_status        as enum ('draft','ordered','partially_received','received','cancelled');
 
 -- ---------- People ----------
@@ -47,8 +47,7 @@ create table sellers (
   profile_id             uuid references profiles(id),
   display_name           text not null,
   phone                  text,
-  payout_method          text,          -- cash, Zelle, Venmo...
-  default_commission_pct numeric(5,2),
+  payment_method         text,          -- cash, Zelle, Venmo...
   start_date             date default current_date,
   status                 text not null default 'active' check (status in ('active','paused','ended')),
   notes                  text,
@@ -184,7 +183,7 @@ create table service_tickets (
   accessories_left   text,        -- box, papers, extra links
   technician_notes   text,        -- internal only
   labor_hours        numeric(5,2),
-  diagnostic_fee     numeric(10,2),
+  diagnostic_fee     numeric(10,2) not null default 0,  -- charged on every ticket
   estimate_amount    numeric(10,2),
   estimate_approved_at timestamptz,
   approved_amount    numeric(10,2),
@@ -196,7 +195,7 @@ create table service_tickets (
   promised_date      date,
   completed_at       timestamptz,
   picked_up_at       timestamptz,
-  warranty_months    integer,
+  warranty_months    integer not null default 6,
   shipping_tracking  text,
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
@@ -248,9 +247,8 @@ create table consignment_items (
   consignment_id     uuid not null references consignments(id) on delete cascade,
   variant_id         uuid not null references product_variants(id),
   quantity_given     integer not null check (quantity_given > 0),
-  consignment_price  numeric(10,2),   -- what the seller owes per band
+  consignment_price  numeric(10,2) not null,   -- fixed price the seller owes per band sold
   suggested_retail   numeric(10,2),
-  commission_pct     numeric(5,2),    -- alternative to a fixed consignment price
   quantity_sold      integer not null default 0,
   quantity_returned  integer not null default 0,
   check (quantity_sold + quantity_returned <= quantity_given)
@@ -265,8 +263,20 @@ create table seller_sales (
   sale_date           date not null default current_date,
   channel             text,           -- in person, Instagram, Whatnot, eBay...
   buyer_name          text,
-  status              sale_status not null default 'reported',
+  status              sale_status not null default 'counted',
   created_at          timestamptz not null default now()
+);
+
+create table seller_statements (
+  id           uuid primary key default gen_random_uuid(),
+  seller_id    uuid not null references sellers(id),
+  month        date not null,                 -- first day of the month covered
+  bands_sold   integer not null default 0,
+  amount_due   numeric(10,2) not null default 0,
+  amount_paid  numeric(10,2) not null default 0,
+  status       text not null default 'open' check (status in ('open','paid')),
+  created_at   timestamptz not null default now(),
+  unique (seller_id, month)
 );
 
 create table seller_payments (
@@ -274,6 +284,7 @@ create table seller_payments (
   seller_id  uuid not null references sellers(id),
   amount     numeric(10,2) not null,
   paid_on    date not null default current_date,
+  statement_id uuid references seller_statements(id),
   method     text,
   reference  text,
   note       text,
@@ -326,8 +337,7 @@ create view seller_balances as
     coalesce((select sum(ci.quantity_given - ci.quantity_sold - ci.quantity_returned)
               from consignment_items ci join consignments c on c.id = ci.consignment_id
               where c.seller_id = s.id),0) as bands_out,
-    coalesce((select sum(ss.quantity * coalesce(ci.consignment_price,
-                     ss.sale_price * (1 - coalesce(ci.commission_pct,0)/100)))
+    coalesce((select sum(ss.quantity * ci.consignment_price)
               from seller_sales ss join consignment_items ci on ci.id = ss.consignment_item_id
               where ss.seller_id = s.id and ss.status <> 'disputed'),0) as owed_total,
     coalesce((select sum(amount) from seller_payments sp where sp.seller_id = s.id),0) as paid_total

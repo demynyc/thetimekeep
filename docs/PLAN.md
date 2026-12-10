@@ -1,6 +1,6 @@
 # The Time Keep: client, seller and inventory system plan
 
-Draft for review, December 10, 2026.
+Draft for review, updated December 10, 2026 with the owner's first answers (see the end of this file).
 
 ## Summary and recommended stack
 
@@ -15,7 +15,7 @@ One web app with one database runs all three jobs: client service tracking, band
 
 Expected running cost: $0 while building, then about $25 to $45 a month. Nothing gets bought or signed up for without the owner's OK.
 
-Shopify link-up (later): when a watch or band sells on the Shopify store, inventory can drop by one automatically, and the store's customer accounts can be matched to service clients.
+Shopify and Whatnot sync (confirmed): Shopify is the hub for retail sales. Whatnot's official [Shopify integration](https://help.whatnot.com/hc/en-us/articles/44650692889997-Shopify-x-Whatnot-Integration) already syncs products, stock and orders between Whatnot and Shopify, so the portal only needs to sync with Shopify. A sale on Whatnot reaches Shopify, then lowers stock in the portal. Store customer accounts can also be matched to service clients.
 
 ## Roles and logins
 
@@ -24,14 +24,15 @@ Four roles share one login page; what a person sees after signing in depends on 
 | Role | Who | Can see and do |
 | --- | --- | --- |
 | Owner (admin) | The owner | Everything: all clients, all service tickets, all sellers and balances, full inventory with costs, reports, user management |
-| Staff | Any technician or helper added later | Service tickets and inventory counts; no costs, payouts or seller balances unless the owner allows it |
+| Staff | One staff person to start | Service tickets and inventory counts; no costs, payouts or seller balances unless the owner allows it |
 | Client | People who bring in a watch | Only their own watches and tickets: stage, estimate, photos, messages; approve or decline an estimate; update their contact details |
 | Band seller | People the owner gives bands to | Only their own consignments: what they hold, what they reported sold, what they owe or are owed; report new sales and returns |
 
 Login details:
 
 - Email and password, with "forgot password" by email.
-- The owner creates seller accounts by invitation. Clients get an invite when a ticket is opened, or sign up themselves and get matched by email or phone.
+- The owner creates seller accounts by invitation; sellers log in from a link on the website.
+- Clients get their login after check-in: opening a ticket emails them an invite. There is no online service request before drop-off.
 - One person can hold two roles (a seller who also brings in a watch).
 - Every change is logged with who did it and when, so disputes about counts can be settled.
 
@@ -48,27 +49,31 @@ Each watch that comes in gets a service ticket with a ticket number, and the cli
 7. Ready for pickup (or shipped, with a tracking number).
 8. Picked up: ticket closed, warranty period starts.
 
-Side exits: declined (returned to the client unrepaired, with any diagnostic fee) and on hold (waiting on the client).
+Side exits: declined (returned to the client unrepaired, after paying the diagnostic fee) and on hold (waiting on the client).
+
+Shop rules: all repairs are done in-house, a diagnostic fee is charged on every ticket, every repair carries a 6-month warranty from pickup, and clients get updates by email only (no text messages).
 
 What the ticket records:
 
 - Watch: brand, model, reference number, serial number, movement (quartz, automatic, manual), case material and size, dial and strap, photos at check-in, condition notes (scratches, cracked crystal, missing links), accessories left (box, papers, extra links).
 - Work: services requested (battery, full service, crystal, strap, polish, pressure test), technician notes, parts used (pulled from inventory automatically), labor hours.
-- Money: estimate, approved amount, deposit, final price, paid or unpaid, payment method.
-- Dates: received, promised, completed, picked up, warranty end.
+- Money: diagnostic fee, estimate, approved amount, deposit, final price, paid or unpaid, payment method.
+- Dates: received, promised, completed, picked up, warranty end (6 months after pickup).
 - Messages: a running thread between the client and the shop, plus an email when the stage changes.
 - History: every stage change with time and who made it.
 
 ## Band seller consignment
 
-Every band handed to a seller is recorded as a consignment, and the seller's balance is always: bands given, minus bands sold, minus bands returned, equals bands still out. Money works the same way: what they sold, minus their cut, minus what they already paid, equals what they owe.
+Only bands go to sellers. Each seller pays a fixed price per band sold, sales count as soon as they are reported, and sellers settle up once a month. Launch size: 4 sellers with about 100 bands each, so about 400 bands out at once.
+
+The seller's balance is always: bands given, minus bands sold, minus bands returned, equals bands still out. Money: bands sold times the fixed price, minus what they already paid, equals what they owe.
 
 How it works day to day:
 
-1. Owner hands out bands: picks the seller and the bands (model, color, width, material, quantity), and the system records the date, the wholesale or consignment price, the suggested retail price, and the seller's commission. Those bands leave band inventory and show as "out with seller".
+1. Owner hands out bands: picks the seller and the bands (model, color, width, material, quantity), and the system records the date, the fixed price the seller owes per band, and the suggested retail price. Those bands leave band inventory and show as "out with seller".
 2. Seller reports sales: logs in, picks the band from their list, enters quantity, sale price, sale date, and optionally the channel (in person, Instagram, Whatnot, eBay) and buyer name.
-3. Owner confirms: sales can be auto-accepted or wait for the owner's OK.
-4. Seller pays the owner: payments are logged (amount, date, method such as cash, Zelle, Venmo), and the balance updates.
+3. Sales count right away. The owner can flag a sale as disputed if something looks wrong.
+4. Monthly settle-up: on the 1st, each seller gets a statement for last month (bands sold, amount due). Their payment is logged (amount, date, method such as cash, Zelle, Venmo) and the statement is marked paid.
 5. Returns: unsold or damaged bands come back and go into inventory (or into a "damaged" bin).
 6. Monthly count: the owner can ask a seller to confirm what they still hold, to catch missing bands.
 
@@ -93,22 +98,22 @@ Inventory is owner-only and tracks three kinds of stock, each by product and the
 Common to all stock:
 
 - SKU and optional barcode or QR label, so items can be scanned with a phone.
-- Location (shop drawer, safe, bench, home).
+- Location: stock is kept at home for now, plus a location per seller for bands out with them. More places can be added later.
 - Low-stock alert level per variant, with a "needs reordering" list and optional email.
 - Movement log: received from supplier, used in a repair, sold, consigned to a seller, returned, adjusted after a count, damaged. Each entry has date, quantity, who, and why.
 - Suppliers and purchase orders: what was ordered, from whom, at what cost, and when it arrived.
 - Stock value report: quantity times cost, by kind and in total.
-- Import from a spreadsheet to load existing stock in one go, and export to CSV.
+- No stock list exists yet, so [inventory-template.csv](inventory-template.csv) gives a spreadsheet to fill in; it imports in one go. Export to CSV too.
 
 ## Database schema
 
-The database has 22 tables in five groups; every table also carries created and updated timestamps. The full SQL is in [supabase/schema.sql](../supabase/schema.sql).
+The database has 23 tables in five groups; every table also carries created and updated timestamps. The full SQL is in [supabase/schema.sql](../supabase/schema.sql).
 
 | Table | Group | Holds | Key fields |
 | --- | --- | --- | --- |
 | profiles | People | Every login | user id, full name, email, phone, roles (owner, staff, client, seller), address, notes, active |
 | clients | People | Service customers | profile id (optional), name, email, phone, preferred contact, address, Shopify customer id, notes |
-| sellers | People | Band sellers | profile id, display name, phone, payout method, default commission %, start date, status, notes |
+| sellers | People | Band sellers | profile id, display name, phone, payment method, start date, status, notes |
 | client_watches | Service | Watches a client owns | client id, brand, model, reference, serial, movement, case size and material, dial, year |
 | service_tickets | Service | One visit or repair job | ticket number, client, watch, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed and picked-up dates, warranty months, shipping tracking |
 | ticket_events | Service | Stage history and messages | ticket, kind (stage change, note, message, photo), from stage, to stage, text, visible to client, author |
@@ -123,8 +128,9 @@ The database has 22 tables in five groups; every table also carries created and 
 | suppliers | Inventory | Where stock comes from | name, contact, email, phone, website, notes |
 | purchase_orders, po_items | Inventory | Restock orders | supplier, order date, status, expected and received dates; per line: variant, quantity, unit cost |
 | consignments | Sellers | One handover of bands | seller, date given, given by, status, notes |
-| consignment_items | Sellers | Bands in that handover | consignment, variant, quantity given, consignment price, suggested retail, commission %, quantity sold, quantity returned |
-| seller_sales | Sellers | A reported sale | seller, consignment item, quantity, sale price, sale date, channel, buyer name, status (reported, confirmed, disputed) |
+| consignment_items | Sellers | Bands in that handover | consignment, variant, quantity given, fixed price per band, suggested retail, quantity sold, quantity returned |
+| seller_sales | Sellers | A reported sale | seller, consignment item, quantity, sale price, sale date, channel, buyer name, status (counted, disputed) |
+| seller_statements | Sellers | One monthly statement | seller, month, bands sold, amount due, amount paid, status (open, paid) |
 | seller_payments | Sellers | Money from seller to owner | seller, amount, date, method, reference, note |
 | audit_log | System | Who changed what | table, row, action, before, after, user, time |
 
@@ -141,35 +147,39 @@ The build runs in four phases, and each ends with something the owner can click 
 
 After that: go live on the paid database plan, then link to Shopify and the redesigned website. The timing assumes quick answers to the questions below and is an estimate, not a promise.
 
-## Questions for the owner
+## Owner's answers
 
-Service:
+| Topic | Answer |
+| --- | --- |
+| Diagnostic fee | Yes |
+| Warranty | 6 months |
+| Repairs | All in-house |
+| Online service requests | No; clients get access after check-in |
+| Client updates | Email only, no texts |
+| Seller pricing | Fixed price per band |
+| Seller payments | Monthly |
+| Reported sales | Count right away |
+| Sellers at launch | 4 people, about 100 bands each |
+| What sellers carry | Bands only for now |
+| Existing stock list | None yet; fill in the template |
+| Stock location | Home |
+| Shopify and Whatnot sync | Yes |
+| Logins | Owner, 1 staff, 4 sellers, plus clients |
+| Supabase account | On hold until the owner learns more |
+
+## Questions still open
 
 - [ ] Are the 8 service stages right, or do you use different steps or names?
-- [ ] Do you charge a diagnostic fee or take deposits? Do you offer a warranty, and for how long?
-- [ ] Do you do repairs in-house, or send some watches out to another watchmaker? (If so, we track "sent out" as a stage.)
-- [ ] Should clients be able to request a service online before dropping off, or only after check-in?
-- [ ] Email only for updates, or text messages too? (Texts cost a few cents each.)
+- [ ] Barcode or QR labels: a small sticker on each band, part bag or watch that a phone camera scans to pull it up, count it or mark it sold. Useful with 400+ bands out; can be added later. Want them?
+- [ ] Web address for the portal (options below).
 
-Band sellers:
+Web address options:
 
-- [ ] How are sellers paid: a fixed price per band you charge them, or a percentage of each sale?
-- [ ] Do sellers pay you per sale, or on a schedule (weekly, monthly)?
-- [ ] Should a reported sale count right away, or wait for your OK?
-- [ ] Roughly how many sellers, and how many bands each?
-- [ ] Do you only consign bands, or could watches go to sellers too?
-
-Inventory:
-
-- [ ] Do you have a current stock list (spreadsheet, notebook, Shopify) we can import?
-- [ ] Which places does stock sit in (shop, safe, home, a booth)?
-- [ ] Should stock sync with the Shopify store, and with Whatnot sales?
-- [ ] Do you want barcode or QR labels printed?
-
-Setup:
-
-- [ ] Who besides the owner needs an owner or staff login?
-- [ ] OK to create a free Supabase account for building, with the $25/month plan only at go-live?
-- [ ] Should the portal live at a web address like portal.thetimekeep.com?
+| Option | Example | Cost | Notes |
+| --- | --- | --- | --- |
+| Subdomain (recommended) | portal.thetimekeep.com | Free | One DNS setting in Shopify's domain settings; looks like part of the business |
+| Free host address | thetimekeep.vercel.app | Free | Fine for testing; looks less professional for clients |
+| Separate domain | timekeepportal.com | About $10 to $20 a year | Works, but splits the brand |
+| Path on the main site | thetimekeep.com/account | Free | Only possible if the redesigned website moves off Shopify; revisit then |
 
 Feedback welcome: comment on this file, open an issue, or reply to demy directly.

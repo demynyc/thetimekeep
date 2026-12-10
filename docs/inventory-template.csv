@@ -1,0 +1,4 @@
+kind,brand,model_or_style,name,color,size_or_lug_width,length,material,buckle_color,part_type,compatible_with,serial_number,condition,quantity,unit_cost,retail_price,reorder_level,location,supplier,notes
+band,Time Keep,Classic,Italian leather band,Black,20mm,Regular,Italian leather,Silver,,,,New,25,12.00,40.00,5,Home,,
+part,Renata,371,Battery 371,,,,,,battery,SR920SW,,New,50,0.80,,10,Home,,
+watch,Seiko,SKX007,Seiko diver,Black,42mm,,Steel,,,,123456,Very good,1,180.00,325.00,0,Home,,Box and papers
