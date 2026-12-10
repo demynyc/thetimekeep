@@ -1,5 +1,7 @@
 # Photo credits (mockup only)
 
+**Band photos** (`docs/img/bands/`) are The Time Keep's own product photos of the Handcrafted Fine Tanned Italian Leather Band, cropped from the shop's product page.
+
 The mockup at https://demynyc.github.io/thetimekeep/ shows sample photos so it looks closer to the real thing. Each one is a freely licensed file on Wikimedia Commons, loaded straight from Commons. Every file page lists its author and license (Creative Commons or public domain); follow that page's attribution terms if a photo is reused anywhere else.
 
 In the real portal these get replaced by the shop's own photos: the owner uploads them, and clients see them.

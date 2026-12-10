@@ -202,7 +202,7 @@
   @media(max-width:800px){.st-row{grid-template-columns:repeat(4,1fr)}}
     table.owe td,table.owe th{padding:8px 6px}
   .sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid #8886}
-  .sw.big{width:34px;height:34px;border-radius:10px;margin:0;flex:0 0 34px}
+  .sw.big{width:34px;height:34px;border-radius:10px;margin:0;flex:0 0 34px;position:relative;overflow:hidden}.sw.big img.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.6)}
   .pick-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
   .pick{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;transition:all .15s}
   .pick:hover{border-color:var(--gold)}
@@ -242,6 +242,11 @@
   .sq-body .sq-name,.sq-body .sq-client{padding-right:62px}
   .ptop{height:110px;position:relative;overflow:hidden;background:var(--soft)}.ptop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .photo-credit{font-size:11.5px;color:var(--muted);text-align:center;margin:28px 0 8px}.photo-credit a{color:var(--muted)}
+    .tile .top img.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .tile .top:has(img.bimg){height:150px;background:#f4f5f2!important}
+  .tile .top:has(img.real){height:150px}
+    .tile .top>.pill,.tile .top>span{position:relative;z-index:1}.tile .top>span.idtag{position:absolute}.tile .top>span[style*="absolute"]{position:absolute!important}
+  .tile .top img.wtop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #3b82f666}70%{box-shadow:0 0 0 10px #3b82f600}100%{box-shadow:0 0 0 0 #3b82f600}}
@@ -280,7 +285,7 @@
 </div>
 <header id="hdr"></header>
 <main id="app"></main>
-<p class="photo-credit">Sample watch and part photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, used under their free licenses. <a href="https://github.com/demynyc/thetimekeep/blob/main/docs/PHOTO-CREDITS.md" target="_blank" rel="noopener">Photo credits</a>. The real portal will use the shop's own photos.</p>
+<p class="photo-credit">Band photos are The Time Keep's own. Sample watch and part photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, used under their free licenses. <a href="https://github.com/demynyc/thetimekeep/blob/main/docs/PHOTO-CREDITS.md" target="_blank" rel="noopener">Photo credits</a>. The real portal will use the shop's own photos.</p>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -341,10 +346,11 @@ const S = {
   bands:[
     {id:"B-001",sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:70,cost:12,price:40,reorder:20},
     {id:"B-002",sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:60,cost:12,price:40,reorder:20},
-    {id:"B-003",sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:40,cost:12,price:40,reorder:15},
+    {id:"B-003",sku:"BND-IL-20-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"20mm",home:35,out:40,cost:12,price:40,reorder:15},
     {id:"B-004",sku:"BND-IL-18-NVY",style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",home:9,out:25,cost:12,price:40,reorder:15},
-    {id:"B-005",sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:26,cost:8,price:30,reorder:10},
-    {id:"B-006",sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:18,cost:5,price:22,reorder:10},
+    {id:"B-005",sku:"BND-IL-20-GRN",style:"Italian leather",color:"Green",hex:"#3c4a44",w:"20mm",home:27,out:26,cost:12,price:40,reorder:10},
+    {id:"B-006",sku:"BND-IL-18-LBL",style:"Italian leather",color:"Light Blue",hex:"#7f9cc0",w:"18mm",home:14,out:18,cost:12,price:40,reorder:10},
+    {id:"B-007",sku:"BND-IL-18-DBR",style:"Italian leather",color:"Dark Brown",hex:"#3b2a22",w:"18mm",home:22,out:0,cost:12,price:40,reorder:10},
   ],
   sellers:[
     {name:"Chris M.",given:100,sold:38,returned:2,price:20,paid:480,month:14},
@@ -355,15 +361,15 @@ const S = {
 };
 
 const SELLER={
-  months:[{m:"October",sold:12,rev:450},{m:"November",sold:19,rev:720},{m:"December",sold:21,rev:800}],
-  dec:[{color:"Black",style:"Italian leather",w:"20mm",hex:"#1b1b1b",qty:8,sale:40},{color:"Brown",style:"Italian leather",w:"20mm",hex:"#6b4226",qty:6,sale:40},{color:"Tan",style:"Italian leather",w:"22mm",hex:"#c19a6b",qty:3,sale:40},{color:"Olive",style:"Rubber",w:"22mm",hex:"#5b6236",qty:4,sale:30}],
-  recent:[{d:"Dec 9",b:"Black Italian leather · 20mm",where:"Instagram",sale:40},{d:"Dec 8",b:"Olive rubber · 22mm",where:"In person",sale:30},{d:"Dec 7",b:"Brown Italian leather · 20mm",where:"Whatnot",sale:40},{d:"Dec 6",b:"Tan Italian leather · 22mm",where:"In person",sale:40},{d:"Dec 5",b:"Black Italian leather · 20mm",where:"eBay",sale:40}],
+  months:[{m:"October",sold:12,rev:450},{m:"November",sold:19,rev:720},{m:"December",sold:21,rev:840}],
+  dec:[{color:"Black",style:"Italian leather",w:"20mm",hex:"#1b1b1b",qty:8,sale:40},{color:"Brown",style:"Italian leather",w:"20mm",hex:"#6b4226",qty:6,sale:40},{color:"Tan",style:"Italian leather",w:"20mm",hex:"#c19a6b",qty:3,sale:40},{color:"Green",style:"Italian leather",w:"20mm",hex:"#3c4a44",qty:4,sale:40}],
+  recent:[{d:"Dec 9",b:"Black Italian leather · 20mm",where:"Instagram",sale:40},{d:"Dec 8",b:"Green Italian leather · 20mm",where:"In person",sale:40},{d:"Dec 7",b:"Brown Italian leather · 20mm",where:"Whatnot",sale:40},{d:"Dec 6",b:"Tan Italian leather · 20mm",where:"In person",sale:40},{d:"Dec 5",b:"Black Italian leather · 20mm",where:"eBay",sale:40}],
 };
 
 const REQS=[
-  {seller:"Tasha R.",date:"Dec 9",status:"New",note:"The tan ones sell fastest at weekend markets.",items:[{style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",qty:15,b:"B-003"},{style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",qty:10,b:"B-001"}]},
-  {seller:"Kim L.",date:"Dec 8",status:"New",note:"",items:[{style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",qty:12,b:"B-004"},{style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",qty:5,b:"B-006"}]},
-  {seller:"Chris M.",date:"Dec 4",status:"Shipped Dec 5",note:"",items:[{style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",qty:10,b:"B-005"}]},
+  {seller:"Tasha R.",date:"Dec 9",status:"New",note:"The tan ones sell fastest at weekend markets.",items:[{style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"20mm",qty:15,b:"B-003"},{style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",qty:10,b:"B-001"}]},
+  {seller:"Kim L.",date:"Dec 8",status:"New",note:"",items:[{style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",qty:12,b:"B-004"},{style:"Italian leather",color:"Light Blue",hex:"#7f9cc0",w:"18mm",qty:5,b:"B-006"}]},
+  {seller:"Chris M.",date:"Dec 4",status:"Shipped Dec 5",note:"",items:[{style:"Italian leather",color:"Green",hex:"#3c4a44",w:"20mm",qty:10,b:"B-005"}]},
 ];
 
 const SELLIN=[
@@ -437,7 +443,7 @@ function shipReq(i,part){const r=REQS[i];const m=document.createElement("div");m
   m.innerHTML=`<div class="modal" onclick="event.stopPropagation()">
     <div class="row"><h2 style="margin:0">${part?"Send part of":"Ship"} ${r.seller.split(" ")[0]}'s request</h2><a href="#" class="right" style="flex:0" onclick="document.getElementById('shipm').remove();return false">✕</a></div>
     <p class="muted" style="font-size:13px;margin:4px 0 12px">${part?"Choose how many of each band to send. Anything you don't send stays on the request as still owed.":"Everything on the request ships. Your home stock goes down and the seller's bands on hand go up."}</p>
-    ${r.items.map((x,j)=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const def=Math.min(x.qty,home);return `<div class="req-it" style="margin-top:8px"><span class="sw big" style="background:${x.hex}"></span><div style="flex:1"><b>${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w} · asked for ${x.qty} · ${home} at home</span></div>
+    ${r.items.map((x,j)=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const def=Math.min(x.qty,home);return `<div class="req-it" style="margin-top:8px"><span class="sw big" style="background:${x.hex}">${bandImg(x.color)}</span><div style="flex:1"><b>${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w} · asked for ${x.qty} · ${home} at home</span></div>
       ${part?`<div class="stepper" style="margin:0"><button onclick="stepQ(${j},-1,${Math.min(x.qty,home)})">−</button><input class="qn" id="q${j}" type="number" min="0" max="${Math.min(x.qty,home)}" value="${def}" oninput="sumQ()"><button onclick="stepQ(${j},1,${Math.min(x.qty,home)})">+</button></div>`:`<b style="font-size:17px">× ${x.qty}</b><input type="hidden" class="qn" id="q${j}" value="${x.qty}">`}</div>`}).join("")}
     ${!part&&r.items.some(x=>{const b=S.bands.find(y=>y.id==x.b);return (b?b.home:0)<x.qty})?`<p style="color:var(--bad);font-size:13px;margin:10px 0 0">You don't have enough of every band at home. Use "Send part" to send what you have.</p>`:""}
     <div class="cost due" style="margin-top:12px"><span>Bands in this shipment</span><b id="qsum">0</b></div>
@@ -472,6 +478,13 @@ function payNow(cid){const me=C(cid);const ws=S.svc.filter(w=>w.client==cid&&!w.
   m.onclick=()=>m.remove();document.body.appendChild(m)}
 function payTot(tot,cr){const u=document.getElementById("usecr").checked;const v=u?Math.max(0,tot-cr):tot;document.getElementById("paytot").textContent=money(v);document.getElementById("paytot2").textContent=money(v)}
 function paid(cid){S.svc.filter(w=>w.client==cid&&!w.paid).forEach(w=>w.paid=true);document.getElementById("shipm").remove();render();toast("Payment received. Thank you! Your watch will ship as soon as it's ready.")}
+const BIMG={"Black":"black","Brown":"brown","Tan":"tan","Navy":"navy","Green":"green","Light Blue":"lightblue","Dark Brown":"darkbrown"};
+const bandImg=c=>BIMG[c]?`<img class="bimg" src="img/bands/${BIMG[c]}.jpg" alt="${c} band" loading="lazy" onerror="this.remove()">`:"";
+function partArt(t){const s=(b)=>`<svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs><radialGradient id="pg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a3140"/><stop offset="1" stop-color="#0e1116"/></radialGradient></defs><rect width="240" height="110" fill="url(#pg)"/>${b}</svg>`;
+  if(t=="Crystal")return s(`<ellipse cx="120" cy="55" rx="40" ry="40" fill="#cfe3ff" fill-opacity=".25" stroke="#e8f1ff" stroke-width="2"/><path d="M98 38 Q110 30 124 32" stroke="#fff" stroke-opacity=".8" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="120" cy="55" rx="30" ry="30" fill="none" stroke="#fff" stroke-opacity=".15"/>`);
+  if(t=="Gasket")return s(`<circle cx="95" cy="55" r="34" fill="none" stroke="#1b1b1b" stroke-width="7"/><circle cx="95" cy="55" r="34" fill="none" stroke="#4a4f57" stroke-width="1.5"/><circle cx="150" cy="58" r="24" fill="none" stroke="#1b1b1b" stroke-width="6"/><circle cx="150" cy="58" r="24" fill="none" stroke="#4a4f57" stroke-width="1.5"/>`);
+  if(t=="Spring bar")return s(`${[40,58,76].map(y=>`<rect x="55" y="${y}" width="130" height="7" rx="3.5" fill="#c9ced6"/><rect x="50" y="${y+1.5}" width="10" height="4" rx="2" fill="#9aa1ab"/><rect x="180" y="${y+1.5}" width="10" height="4" rx="2" fill="#9aa1ab"/><rect x="70" y="${y-1}" width="6" height="9" rx="2" fill="#aeb4bd"/><rect x="164" y="${y-1}" width="6" height="9" rx="2" fill="#aeb4bd"/>`).join("")}`);
+  return ""}
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";e.classList.remove("show");void e.offsetWidth;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
 function stagePill(i){const c=i>=6?"p-good":i==5?"p-good":i==4?"p-bad":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages.at(i)}</span>`}
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
@@ -702,7 +715,7 @@ watches:()=>{const all=[...S.svc,...S.stock].sort((a,b)=>a.id<b.id?-1:1);
   <div class="tabs">${chips.map(([k,l,n],i)=>`<button class="${i?"":"on"}" data-cat="${k}">${l} <span class="muted">${n}</span></button>`).join("")}</div>
   <p class="muted none" style="display:none">No watches match.</p>
   <div class="tiles">${all.map(w=>{const c=C(w.client);const pill=isSvc(w)?stagePill(w.stage):`<span class="pill ${w.status=="Sold"?"p-good":w.status=="Traded in"?"p-warn":"p-gold"}">${w.status}</span>`;
-    return `<a class="tile f" href="#" data-go="watch:${w.id}" data-c="${cat(w)}" data-s="${[w.id,w.brand,w.model,w.caliber,w.ref,w.type,c?c.name:""].join(" ")}" style="text-decoration:none;color:inherit"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="idtag">${w.id}</span><span style="position:absolute;top:10px;right:10px">${pill}</span></div>
+    return `<a class="tile f" href="#" data-go="watch:${w.id}" data-c="${cat(w)}" data-s="${[w.id,w.brand,w.model,w.caliber,w.ref,w.type,c?c.name:""].join(" ")}" style="text-decoration:none;color:inherit"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div>${realImg(IMG.watch[w.id],480,"real wtop")}<span class="idtag">${w.id}</span><span style="position:absolute;top:10px;right:10px">${pill}</span></div>
       <div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.type} · ${w.caliber} · ${w.lug}</div><div class="meta" style="margin-top:6px">${c?`Client: ${c.name}`:w.where}</div>
       <div class="counts">${isSvc(w)?`<div><b>${money(totals(w).due)}</b>${w.paid?"paid":"due"}</div><div><b>${w.recv.replace(/, \d{4}/,"")}</b>received</div>`:`<div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div>`}</div></div></a>`}).join("")}</div>`},
 
@@ -808,10 +821,10 @@ inventory:()=>{const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
   <div class="search"><span>⌕</span><input class="live" placeholder="Search everything: color, brand, part, caliber, ID"></div>
 
   <section class="sec">${head("sec-bands","◎","Bands",`${S.bands.length} styles · ${bandsHome} at home · ${bandsOut} out with sellers`,`<button class="btn gold" data-page="bandout">Sold or used a band</button>`)}
-  <div class="tiles">${S.bands.map(b=>`<div class="tile f" data-s="${b.color} ${b.style} ${b.w} ${b.sku}"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div><p style="margin:10px 0 0"><a href="#" data-go="bandout:${b.id}" style="font-size:13px">Record sold or used ›</a></p></div></div>`).join("")}</div></section>
+  <div class="tiles">${S.bands.map(b=>`<div class="tile f" data-s="${b.color} ${b.style} ${b.w} ${b.sku}"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.hex}"></div>${bandImg(b.color)}${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div><p style="margin:10px 0 0"><a href="#" data-go="bandout:${b.id}" style="font-size:13px">Record sold or used ›</a></p></div></div>`).join("")}</div></section>
 
   <section class="sec">${head("sec-parts","⚙","Parts",`${S.parts.length} items · ${S.parts.filter(p=>p.qty<=p.reorder).length} running low`)}
-  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;const fitsW=[...S.svc,...S.stock].filter(w=>fits(p,w)&&!p.any).map(w=>w.id);return `<div class="tile f" data-s="${p.name} ${p.type} ${p.id} ${p.cal.join(" ")} ${p.lug.join(" ")}">${IMG.part[p.type]?`<div class="ptop">${partImg(p,"real")}</div>`:""}<div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">${p.id} · fits ${p.any?"most watches":[...p.cal,...p.lug.map(l=>l+" lugs")].join(", ")}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div>${fitsW.length?`<div class="chips">${fitsW.map(id=>`<a class="chip" href="#" data-go="watch:${id}">${id}</a>`).join("")}</div>`:""}</div></div>`}).join("")}</div></section>`},
+  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;const fitsW=[...S.svc,...S.stock].filter(w=>fits(p,w)&&!p.any).map(w=>w.id);return `<div class="tile f" data-s="${p.name} ${p.type} ${p.id} ${p.cal.join(" ")} ${p.lug.join(" ")}">${IMG.part[p.type]||partArt(p.type)?`<div class="ptop">${partArt(p.type)}${partImg(p,"real")}</div>`:""}<div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">${p.id} · fits ${p.any?"most watches":[...p.cal,...p.lug.map(l=>l+" lugs")].join(", ")}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div>${fitsW.length?`<div class="chips">${fitsW.map(id=>`<a class="chip" href="#" data-go="watch:${id}">${id}</a>`).join("")}</div>`:""}</div></div>`}).join("")}</div></section>`},
 
 bandout:()=>{const b=S.bands.find(x=>x.id==arg)||S.bands.at(0);return `<h1>Sold or used a band</h1><p class="sub">Every band that leaves home stock gets recorded here, so the count stays right.</p>
   <div class="grid g2"><div class="card"><label>Band</label><select id="bsel">${S.bands.map(x=>`<option ${x.id==b.id?"selected":""}>${x.color} ${x.style}, ${x.w} (${x.home} at home)</option>`).join("")}</select>
@@ -821,7 +834,7 @@ bandout:()=>{const b=S.bands.find(x=>x.id==arg)||S.bands.at(0);return `<h1>Sold 
     <div class="row"><div><label>Quantity</label><input value="1"></div><div><label>Price</label><input value="${money(b.price)}"></div></div>
     <div class="row"><div><label>Date</label><input value="Dec 10, 2026"></div><div><label>Order or show # (optional)</label><input placeholder="Whatnot order #"></div></div>
     <p style="margin-top:16px"><button class="btn gold" onclick="toast('Recorded. ${b.color} ${b.style} ${b.w}: ${b.home} → ${b.home-1} at home.');goBack()">Record it</button></p></div>
-  <div class="card"><h2>What this does</h2><div class="tile" style="max-width:260px"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.hex}"></div></div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${b.sku}</div><div class="counts"><div><b>${b.home} → ${b.home-1}</b>at home</div></div></div></div>
+  <div class="card"><h2>What this does</h2><div class="tile" style="max-width:260px"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.hex}"></div>${bandImg(b.color)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${b.sku}</div><div class="counts"><div><b>${b.home} → ${b.home-1}</b>at home</div></div></div></div>
     <p class="muted" style="font-size:14px">Home stock goes down by the quantity. A sale is added to this month's band sales. "Put on a watch" also adds the band to that watch's record, so you know which strap went where.</p>
     <p class="muted" style="font-size:14px">Once the Shopify link is on, Whatnot and Shopify sales will be recorded automatically and this form is only for in-person sales and straps put on watches.</p></div></div>`},
 
@@ -845,7 +858,7 @@ sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed pri
     ${REQS.map((r,i)=>{const tot=r.orig||r.items.reduce((a,x)=>a+x.qty,0);const isNew=r.status=="New"||r.status=="Partly shipped";return `<div class="req ${isNew?"":"done"}">
       <div class="req-h"><div class="avatar" style="background:${AV.at(S.sellers.findIndex(s=>s.name==r.seller))};flex:0 0 38px;width:38px;height:38px;font-size:14px">${r.seller.at(0)}</div><div style="flex:1"><b>${r.seller}</b> <span class="muted" style="font-size:13px">· requested ${r.date} · ${tot} bands</span>${r.note?`<div class="muted" style="font-size:13px;font-style:italic">"${r.note}"</div>`:""}</div><span class="pill ${r.status=="New"?"p-warn":r.status=="Partly shipped"?"p-gold":"p-good"}" style="flex:0;white-space:nowrap">${r.status}</span></div>
       ${r.ship?`<div class="lane-trk" style="margin-top:10px">${r.ship.n} bands sent ${r.ship.d} · ${r.ship.c} ${r.ship.t}${r.items.length?" · the rest below is still to send":""}</div>`:""}
-      <div class="req-items">${r.items.map(x=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const ok=home>=x.qty;return `<div class="req-it"><span class="sw big" style="background:${x.hex}"></span><div style="flex:1"><b>${x.qty} × ${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w}</span></div><span class="pill ${ok?"p-good":"p-bad"}" style="flex:0;white-space:nowrap">${home} at home${ok?"":" · short"}</span></div>`}).join("")}</div>
+      <div class="req-items">${r.items.map(x=>{const b=S.bands.find(y=>y.id==x.b);const home=b?b.home:0;const ok=home>=x.qty;return `<div class="req-it"><span class="sw big" style="background:${x.hex}">${bandImg(x.color)}</span><div style="flex:1"><b>${x.qty} × ${x.color} ${x.style}</b><br><span class="muted" style="font-size:12.5px">${x.w}</span></div><span class="pill ${ok?"p-good":"p-bad"}" style="flex:0;white-space:nowrap">${home} at home${ok?"":" · short"}</span></div>`}).join("")}</div>
       ${isNew&&r.items.length?`<div class="actions" style="margin-top:10px"><button class="btn gold" onclick="shipReq(${i},false)">Ship all</button><button class="btn ghost" onclick="shipReq(${i},true)">Send part</button><button class="btn ghost" onclick="toast('Request declined. ${r.seller} gets an email.')">Decline</button></div>`:""}</div>`}).join("")}</div>`})()}
   <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100),owed=s.sold*s.price,due=owed-s.paid;return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${money(s.price)} per band · settles monthly</span></div>${ring(p)}</div>
     <div class="boxes"><div><b>${s.given}</b>bands given</div><div><b>${o}</b>on hand</div><div><b>${s.sold}</b>sold</div><div><b>${s.returned}</b>returned</div></div>
@@ -853,7 +866,7 @@ sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed pri
   <div class="card" style="margin-top:16px"><h2>Recent sales reported</h2>
     <div class="feed"><span>Dec 9</span><div style="flex:1"><span class="swatch" style="background:#6b4226"></span>Tasha R. · Italian leather, Brown, 20mm · Instagram</div><b>$45</b></div>
     <div class="feed"><span>Dec 9</span><div style="flex:1"><span class="swatch" style="background:#1b1b1b"></span>Kim L. · Italian leather, Black, 20mm · In person</div><b>$40</b></div>
-    <div class="feed"><span>Dec 8</span><div style="flex:1"><span class="swatch" style="background:#5b6236"></span>Chris M. · Rubber, Olive, 22mm · Whatnot</div><b>$35</b></div></div>`,
+    <div class="feed"><span>Dec 8</span><div style="flex:1"><span class="swatch" style="background:#3c4a44"></span>Chris M. · Italian leather, Green, 20mm · Whatnot</div><b>$40</b></div></div>`,
 
 consign:()=>`<h1>Give bands to a seller</h1><p class="sub">These bands move from home stock to the seller's count.</p>
   <div class="card"><div class="row"><div><label>Seller</label><select>${S.sellers.map(s=>`<option>${s.name}</option>`)}</select></div><div><label>Date</label><input value="Dec 10, 2026"></div></div>
@@ -936,12 +949,12 @@ sdash:()=>{const s=S.sellers.at(1);const o=s.given-s.sold-s.returned;const D=SEL
     ${D.recent.map(r=>`<tr><td>${r.d}</td><td>${r.b}</td><td>${r.where}</td><td class="num">${money(r.sale)}</td><td class="num">${money(s.price)}</td><td class="num"><b style="color:var(--good)">${money(r.sale-s.price)}</b></td></tr>`).join("")}</table></div>
 
   <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right" style="flex:0;white-space:nowrap"><button class="btn" data-page="supply">+ Request more bands</button></div></div>
-  <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","22mm",9,11,40],["Olive","Rubber","#5b6236","22mm",14,6,30]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.at(2)}"></div></div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div>${b.at(4)<10?`<p style="margin:10px 0 0"><a href="#" data-page="supply" style="font-size:13px">Running low · request more ›</a></p>`:""}</div></div>`).join("")}</div></div>`},
+  <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","20mm",9,11,40],["Green","Italian leather","#3c4a44","20mm",14,6,40]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.at(2)}"></div>${bandImg(b.at(0))}</div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div>${b.at(4)<10?`<p style="margin:10px 0 0"><a href="#" data-page="supply" style="font-size:13px">Running low · request more ›</a></p>`:""}</div></div>`).join("")}</div></div>`},
 
-supply:()=>{const R=window._req||(window._req=[]);const f=window._rf||(window._rf={mat:"Italian leather",color:"Black",size:"20mm",qty:10});
-  const mats=["Italian leather","Rubber","NATO","Suede","Steel mesh"];
-  const cols=[["Black","#1b1b1b"],["Brown","#6b4226"],["Tan","#c19a6b"],["Navy","#1f2c4d"],["Olive","#5b6236"],["Grey","#8b8d90"],["Burgundy","#6d1f2a"],["White","#f4f1ea"]];
-  const sizes=["18mm","19mm","20mm","21mm","22mm","24mm"];
+supply:()=>{const R=window._req||(window._req=[]);const f=window._rf||(window._rf={mat:"Fine tanned Italian leather",color:"Black",size:"20mm",qty:10});
+  const mats=["Fine tanned Italian leather"];
+  const cols=[["Black","#1b1b1b"],["Brown","#6b4226"],["Tan","#c19a6b"],["Navy","#1f2c4d"],["Green","#3c4a44"],["Light Blue","#7f9cc0"],["Dark Brown","#3b2a22"]];
+  const sizes=["18mm","20mm"];
   const total=R.reduce((a,x)=>a+x.qty,0);
   return `<h1>Request more bands</h1><p class="sub">Pick what you need. The Time Keep gets your request and ships the bands to you. You only pay for bands once you sell them.</p>
   <div class="grid g2">
@@ -950,22 +963,22 @@ supply:()=>{const R=window._req||(window._req=[]);const f=window._rf||(window._r
       <label>Color</label><div class="pick-row">${cols.map(([c,x])=>`<button class="pick sw-opt ${f.color==c?"on":""}" onclick="_rf.color='${c}';render()"><span class="sw" style="background:${x}"></span>${c}</button>`).join("")}</div>
       <label>Band size (lug width)</label><div class="pick-row">${sizes.map(z=>`<button class="pick ${f.size==z?"on":""}" onclick="_rf.size='${z}';render()">${z}</button>`).join("")}</div>
       <label>Quantity</label><div class="stepper"><button onclick="_rf.qty=Math.max(1,_rf.qty-5);render()">−5</button><button onclick="_rf.qty=Math.max(1,_rf.qty-1);render()">−</button><b>${f.qty}</b><button onclick="_rf.qty++;render()">+</button><button onclick="_rf.qty+=5;render()">+5</button></div>
-      <div class="req-preview"><span class="sw big" style="background:${(cols.find(c=>c[0]==f.color)||cols[0])[1]}"></span><div><b>${f.qty} × ${f.color} ${f.mat}</b><br><span class="muted" style="font-size:13px">${f.size}</span></div><button class="btn gold right" style="flex:0;white-space:nowrap" onclick="_req.push({..._rf});render()">Add to request</button></div>
+      <div class="req-preview"><span class="sw big" style="background:${(cols.find(c=>c[0]==f.color)||cols[0])[1]}">${bandImg(f.color)}</span><div><b>${f.qty} × ${f.color} ${f.mat}</b><br><span class="muted" style="font-size:13px">${f.size}</span></div><button class="btn gold right" style="flex:0;white-space:nowrap" onclick="_req.push({..._rf});render()">Add to request</button></div>
     </div>
     <div class="card"><div class="row"><h2 style="margin:0">Your request</h2><span class="pill p-gold right" style="flex:0;white-space:nowrap">${total} band${total==1?"":"s"}</span></div>
-      ${R.length?R.map((x,i)=>`<div class="tcard" style="margin-top:10px"><span class="sw big" style="background:${(cols.find(c=>c[0]==x.color)||cols[0])[1]}"></span><div style="flex:1"><b>${x.color} ${x.mat}</b><br><span class="muted" style="font-size:13px">${x.size}</span></div><b>× ${x.qty}</b><a href="#" onclick="_req.splice(${i},1);render();return false" style="margin-left:10px;font-size:13px">Remove</a></div>`).join(""):`<p class="muted" style="margin-top:12px">Nothing added yet. Pick a material, color, size and quantity, then tap "Add to request".</p>`}
+      ${R.length?R.map((x,i)=>`<div class="tcard" style="margin-top:10px"><span class="sw big" style="background:${(cols.find(c=>c[0]==x.color)||cols[0])[1]}">${bandImg(x.color)}</span><div style="flex:1"><b>${x.color} ${x.mat}</b><br><span class="muted" style="font-size:13px">${x.size}</span></div><b>× ${x.qty}</b><a href="#" onclick="_req.splice(${i},1);render();return false" style="margin-left:10px;font-size:13px">Remove</a></div>`).join(""):`<p class="muted" style="margin-top:12px">Nothing added yet. Pick a material, color, size and quantity, then tap "Add to request".</p>`}
       <label style="margin-top:16px">Note for The Time Keep (optional)</label><textarea rows="2" placeholder="For example: the tan ones sell fastest at weekend markets"></textarea>
       <p style="margin:14px 0 0"><button class="btn gold" ${R.length?"":"disabled style='opacity:.5'"} onclick="toast('Request sent. The Time Keep will email you when it ships.');_req.length=0;render()">Send request</button></p>
       <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 6px">Past requests</h3>
       <table><tr><th>Date</th><th>Bands</th><th>Status</th></tr>
       ${REQS.filter(r=>r.seller=="Tasha R.").map(r=>`<tr><td>${r.date}</td><td>${r.ship?`${r.ship.n} sent${r.items.length?`, still to come: ${r.items.map(x=>`${x.qty} × ${x.color} ${x.style} ${x.w}`).join(", ")}`:""}`:r.items.map(x=>`${x.qty} × ${x.color} ${x.style} ${x.w}`).join(", ")}</td><td>${r.ship?`<span class="pill p-good">Shipped ${r.ship.d}</span><br><span class="muted" style="font-size:12px">${r.ship.c} ${r.ship.t}</span>`:`<span class="pill p-warn">Waiting</span>`}</td></tr>`).join("")}
-      <tr><td>Nov 20</td><td>20 × Black Italian leather 20mm, 10 × Tan 22mm</td><td><span class="pill p-good">Shipped Nov 22</span></td></tr>
+      <tr><td>Nov 20</td><td>20 × Black Italian leather 20mm, 10 × Tan 20mm</td><td><span class="pill p-good">Shipped Nov 22</span></td></tr>
       <tr><td>Oct 3</td><td>100 starter bands</td><td><span class="pill p-good">Shipped Oct 4</span></td></tr></table>
     </div>
   </div>`},
 
 report:()=>`<h1>Report a sale</h1><p class="sub">It counts as soon as you submit it.</p>
-  <div class="card" style="max-width:520px"><label>Band</label><select><option>Italian leather, Black, 20mm (12 on hand)</option><option>Italian leather, Brown, 20mm (13 on hand)</option><option>Italian leather, Tan, 22mm (9 on hand)</option><option>Rubber, Olive, 22mm (14 on hand)</option></select>
+  <div class="card" style="max-width:520px"><label>Band</label><select><option>Italian leather, Black, 20mm (12 on hand)</option><option>Italian leather, Brown, 20mm (13 on hand)</option><option>Italian leather, Tan, 20mm (9 on hand)</option><option>Italian leather, Green, 20mm (14 on hand)</option></select>
   <div class="row"><div><label>Quantity</label><input value="1"></div><div><label>Sold for</label><input value="$40"></div></div>
   <div class="row"><div><label>Date</label><input value="Dec 10, 2026"></div><div><label>Where</label><select><option>In person</option><option>Instagram</option><option>Whatnot</option><option>eBay</option><option>Other</option></select></div></div>
   <label>Buyer name (optional)</label><input>
