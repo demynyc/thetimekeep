@@ -559,10 +559,10 @@ watch:()=>{const w=W(arg)||S.svc.at(0);const avail=S.parts.filter(p=>fits(p,w));
   </div>
   <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Photos</h2><span class="muted right" style="font-size:13px">The client sees these in their portal</span></div><div style="margin-top:12px">${gallery(w,true)}</div></div>
   <div class="card" style="margin-top:16px"><h2>Service summary</h2><textarea rows="3">${w.summary}</textarea><p class="muted" style="font-size:13px;margin-bottom:0">Work requested: ${w.work}. The client sees this summary with their estimate.</p></div>
-  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Parts for this watch</h2><span class="muted right" style="font-size:13px">Click an order to see where and when it was bought</span></div>
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Parts used for this watch</h2><span class="muted right" style="font-size:13px">Click a part to see where and when it was bought</span></div>
     ${(w.parts||[]).length?(w.parts||[]).map(x=>{const l=partLine(x);return l.order?`<a class="tcard" href="#" data-go="order:${l.order}" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${l.order} · ${l.src}</span></div><span class="pill ${l.status=="Received"?"p-good":"p-warn"}">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b><b class="muted">›</b></a>`:`<div class="tcard" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${x.ref} · ${l.src}</span></div><span class="pill p-gold">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b></div>`}).join(""):`<p class="muted">No parts assigned yet.</p>`}
-    <div class="cost due" style="margin-top:10px"><span>Parts cost</span><b>${money(t.parts)}</b></div></div>
-  ${availBox}`},
+    <div class="cost due" style="margin-top:10px"><span>Parts cost</span><b>${money(t.parts)}</b></div>
+    <p style="margin:12px 0 0"><button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="toast('Pick a part from inventory. Its cost is added to this watch.')">+ Add a part used</button></p></div>`},
 
 /* ---------- Owner: part order record ---------- */
 order:()=>{const o=O(arg)||S.orders.at(0);const p=P(o.part);const w=W(o.watch);return `
