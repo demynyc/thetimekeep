@@ -274,6 +274,8 @@
   .toast.show{animation:rise .3s both}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   @media(max-width:640px){main{padding:16px}header{padding:12px 16px}.who{display:none}}
+  .ac{position:relative}.ac-dd{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20;max-height:260px;overflow:auto}
+  .ac-it{padding:9px 12px;cursor:pointer;font-size:14px;line-height:1.35;border-bottom:1px solid var(--line)}.ac-it:last-child{border-bottom:none}.ac-it:hover{background:var(--soft)}.ac-it .muted{font-size:12.5px}.ac-new{color:var(--accent-text)}
 </style>
 </head>
 <body>
@@ -516,6 +518,11 @@ function render(){
 }
 function nav(p,a=""){if(p==page&&a==arg)return;hist.push([page,arg]);page=p;arg=a;render()}
 function goBack(){const [p,a]=hist.pop()||["",""];page=p;arg=a;render()}
+function ntSearch(q){const d=$("#nt-dd");if(!d)return;q=q.trim().toLowerCase();const m=S.clients.filter(c=>!q||(c.name+" "+c.id+" "+c.email+" "+c.phone).toLowerCase().includes(q));
+  d.innerHTML=m.map(c=>`<div class="ac-it" onmousedown="ntPick('${c.id}')"><b>${c.name}</b> <span class="muted">${c.id}</span><br><span class="muted">${c.email} · ${c.phone}</span></div>`).join("")+(q&&!m.some(c=>c.name.toLowerCase()==q)?`<div class="ac-it ac-new" onmousedown="ntNew()">+ New client: <b>${$("#nt-cli").value.trim()}</b></div>`:"");
+  d.style.display=d.innerHTML?"block":"none";if(!q)$("#nt-who").textContent=""}
+function ntPick(id){const c=C(id);$("#nt-cli").value=c.name;$("#nt-email").value=c.email;$("#nt-phone").value=c.phone;const a=$("#nt-addr");if(a)a.value=c.addr||"";$("#nt-who").textContent=`Existing client ${c.id} · since ${c.since}. Email, phone and address filled in.`;$("#nt-dd").style.display="none"}
+function ntNew(){["#nt-email","#nt-phone","#nt-addr"].forEach(s=>{const e=$(s);if(e)e.value=""});$("#nt-who").textContent="New client. They'll get a client ID when you save.";$("#nt-dd").style.display="none"}
 function go(r){role=r;page="";arg="";hist=[];render()}
 
 /* ================= Views ================= */
@@ -792,11 +799,11 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
         <div class="sq-foot"><b>${money(t.due)}</b>${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div></div>`}).join("")
   :`<div class="card" style="text-align:center;padding:36px"><p class="muted" style="margin:0">No watches in ${label.toLowerCase()} right now.</p></div>`}`},
 
-newticket:()=>`<h1>Log an arrived watch</h1><p class="sub">Saving this creates watch TK0006 and emails the client their login.</p>
+newticket:()=>`<h1>Add a watch</h1><p class="sub">Saving this creates watch TK0006 and emails the client their login.</p>
   <div class="grid g2"><div class="card"><h2>Client</h2>
-   <label>Existing client or new</label><input placeholder="Search clients or type a new name"><div class="row"><div><label>Email</label><input placeholder="name@email.com"></div><div><label>Phone</label><input></div></div></div>
+   <label>Existing client or new</label><div class="ac"><input id="nt-cli" autocomplete="off" placeholder="Search clients or type a new name" oninput="ntSearch(this.value)" onfocus="ntSearch(this.value)" onblur="setTimeout(()=>{const d=$('#nt-dd');if(d)d.style.display='none'},150)"><div class="ac-dd" id="nt-dd"></div></div><div class="muted" id="nt-who" style="font-size:12.5px;margin-top:4px"></div><div class="row"><div><label>Email</label><input id="nt-email" placeholder="name@email.com"></div><div><label>Phone</label><input id="nt-phone"></div></div></div>
   <div class="card"><h2>Shipping</h2><div class="row"><div><label>Arrived by</label><select><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Their tracking number</label><input placeholder="9400 ..."></div></div>
-   <label>Ship it back to</label><textarea rows="2" placeholder="Street, city, state, ZIP"></textarea></div>
+   <label>Ship it back to</label><textarea id="nt-addr" rows="2" placeholder="Street, city, state, ZIP"></textarea></div>
   <div class="card"><h2>Watch</h2><div class="row"><div><label>Watch ID</label><input value="TK0006" readonly></div><div><label>Date received</label><input value="Dec 10, 2026"></div></div>
    <div class="row"><div><label>Brand</label><input placeholder="Omega"></div><div><label>Model</label><input placeholder="Seamaster"></div></div>
    <div class="row"><div><label>Type</label><select><option>Automatic</option><option>Quartz</option><option>Mechanical</option></select></div><div><label>Caliber number</label><input placeholder="e.g. 7S26"></div></div>
