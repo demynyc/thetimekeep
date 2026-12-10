@@ -710,7 +710,7 @@ client:()=>{const c=C(arg)||S.clients.at(0);const ws=watchesOf(c);return `
 watches:()=>{const all=[...S.svc,...S.stock].sort((a,b)=>a.id<b.id?-1:1);
   const cat=w=>isSvc(w)?(w.stage==6?"shipped":"service"):w.status=="Sold"?"sold":w.status=="Traded in"?"traded":"sale";
   const chips=[["all","All",all.length],["service","In service",all.filter(w=>cat(w)=="service").length],["shipped","Shipped back",all.filter(w=>cat(w)=="shipped").length]];
-  return `<div class="row"><div><h1>All watches</h1><p class="sub">Every client watch that has come in for service, each with its own ID.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
+  return `<div class="row"><div><h1>All watches</h1><p class="sub">Every client watch that has come in for service, each with its own ID.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Add a watch</button></div></div>
   <div class="search"><span>⌕</span><input class="live" placeholder="Search by watch ID, brand, model, caliber, reference or client"></div>
   <div class="tabs">${chips.map(([k,l,n],i)=>`<button class="${i?"":"on"}" data-cat="${k}">${l} <span class="muted">${n}</span></button>`).join("")}</div>
   <p class="muted none" style="display:none">No watches match.</p>
@@ -779,7 +779,7 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
   const ws=S.svc.filter(w=>ok(w.stage)).sort((a,b)=>a.stage-b.stage);
   const inShop=S.svc.filter(w=>w.stage<6).length;
   const label=sel===null?"All watches":sel==="active"?"In the shop":S.stages[sel];
-  return `<div class="row"><div><h1>Service</h1><p class="sub">${inShop} watch${inShop==1?"":"es"} in the shop right now. Tap a status to see just those watches.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
+  return `<div class="row"><div><h1>Service</h1><p class="sub">${inShop} watch${inShop==1?"":"es"} in the shop right now. Tap a status to see just those watches.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Add a watch</button></div></div>
   <div class="st-row">${S.stages.map((st,i)=>{const n=S.svc.filter(w=>w.stage==i).length;return `<a href="#" class="st-sq ${sel===i?"on":""} ${n?"":"zero"}" style="--lc:${col[i]}" data-go="service:${sel===i?"":i}"><span class="st-n">${n}</span><span class="st-l">${st}</span></a>`}).join("")}</div>
   <div class="row" style="margin:22px 0 12px"><h2 style="margin:0">${label} <span class="muted" style="font-weight:normal;font-size:15px">· ${ws.length}</span></h2>${sel!==null?`<a class="right" href="#" data-go="service:" style="flex:0;white-space:nowrap">Show all ×</a>`:""}</div>
   ${ws.length?S.stages.map((stn,si)=>{const rw=ws.filter(w=>w.stage==si);if(!rw.length)return "";return `<div class="st-line" style="--lc:${col[si]}"><div class="st-line-h"><span class="dot"></span>${stn}<span class="cnt">${rw.length}</span></div><div class="sq-grid">${rw.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
