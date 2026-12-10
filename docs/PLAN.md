@@ -172,6 +172,25 @@ The database has 25 tables in five groups; every table also carries created and 
 
 Security rules in the database: clients read only rows tied to their own client record, sellers only their own consignments, sales and payments, and only the owner reads costs, suppliers and the audit log.
 
+## Paying online, selling and recycling, and the look
+
+**Pay now.** The client's main page shows the balance due with a Pay now button beside it. It opens a small payment window in place, not a new page. The balance includes return shipping, which the owner sets on each watch (default $15). Clients can apply store credit. The page states clearly that the balance must be paid before the watch ships. Recommended: create a Shopify draft order for the balance and send the client to its invoice checkout. That way, every payment lands in Shopify alongside shop sales, with Apple Pay, Shop Pay, PayPal and cards. Stripe is the fallback if that proves awkward.
+
+**Sell or recycle a watch.** This brings the "Recycle/Sell Your Watches" page on thetimekeep.com into the client portal. A client picks one of two options:
+- **Sell it to us:** the client adds photos and a description, chooses how to be paid (store credit, Zelle or PayPal), and gets an offer.
+- **Give it for parts:** the watch's usable parts go into other repairs, and the client gets a thank-you.
+
+Each submission is tracked through five steps:
+1. Photos sent
+2. Offer made, or accepted for parts
+3. Shipping label sent
+4. Received and checked
+5. Paid, or thank-you sent
+
+The owner handles these on a **Buying** page: make or change an offer, paste the label's tracking number, mark it received, then mark it paid. Store credit payouts go straight onto the client's account.
+
+**Look.** Dark mode by default, built on The Time Keep's black, with blue as the accent and chart color. A Light/Dark switch sits in the header and remembers each person's choice.
+
 ## Owner dashboard
 
 The owner's home page groups its boxes into colored sections (Service in blue, Money in green, Stock and sellers in gold), each number in its own box: watches in service, estimates waiting on clients, shipped and on the way, delivered this month, repair revenue this month, what clients owe, what sellers owe, store credit owed to clients, stock value, items running low, bands out with sellers, and seller payments all time. Below that: a "needs your attention" list sorted into Urgent, This week and Good to know, the service queue, sellers with balances due, clients with balances and credit, and recent activity.

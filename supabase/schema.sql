@@ -424,3 +424,33 @@ create view seller_balances as
 --   owner: everything. staff: service + inventory counts, no costs.
 --   client: only clients/watches/service_tickets/ticket_events(visible)/ticket_photos tied to their profile.
 --   seller: only their sellers row, consignments, consignment_items, seller_sales, seller_payments.
+
+-- ---------------------------------------------------------------
+-- Sell or recycle submissions (client portal) and owner buying
+-- ---------------------------------------------------------------
+create type sellin_kind as enum ('sell', 'parts');
+create type sellin_stage as enum ('photos_sent', 'offer_made', 'label_sent', 'received', 'paid');
+create table sellin_submissions (
+  id            uuid primary key default gen_random_uuid(),
+  code          text unique,                         -- SI-101
+  client_id     uuid not null references clients(id),
+  kind          sellin_kind not null,
+  description   text not null,                       -- brand, model, what it is
+  watch_count   int not null default 1,
+  condition     text,                                -- working, not working, incomplete, in pieces
+  payout_method text,                                -- store credit, Zelle, PayPal (sell only)
+  offer_amount  numeric(10,2),
+  stage         sellin_stage not null default 'photos_sent',
+  carrier       text,
+  tracking      text,
+  client_note   text,
+  created_at    timestamptz not null default now(),
+  paid_at       timestamptz
+);
+create table sellin_photos (
+  id            uuid primary key default gen_random_uuid(),
+  submission_id uuid not null references sellin_submissions(id) on delete cascade,
+  storage_path  text not null,
+  label         text,                                -- front, back, movement
+  created_at    timestamptz not null default now()
+);
