@@ -110,13 +110,13 @@
 
 <script>
 const S = {
-  stages:["Received","Diagnosing","Estimate sent","Waiting on parts","In repair","Quality check","Ready for pickup","Picked up"],
+  stages:["Received","Diagnosing","Estimate sent","Waiting on parts","In repair","Quality check","Shipped","Delivered"],
   tickets:[
     {no:1042,client:"Maria Lopez",watch:"Omega Seamaster 300M",svc:"Full service, pressure test",stage:2,fee:45,est:420,promised:"Jan 9, 2027",recv:"Dec 3, 2026"},
     {no:1041,client:"James Carter",watch:"Seiko SKX007",svc:"Crystal replacement",stage:4,fee:45,est:95,promised:"Dec 16, 2026",recv:"Dec 1, 2026"},
-    {no:1040,client:"Ana Ruiz",watch:"Bulova Accutron",svc:"Battery, gasket",stage:6,fee:45,est:35,promised:"Dec 10, 2026",recv:"Nov 29, 2026"},
+    {no:1040,client:"Ana Ruiz",watch:"Bulova Accutron",svc:"Battery, gasket",stage:6,carrier:"UPS",trk:"1Z 999 AA1 01 2345 6784",fee:45,est:35,promised:"Dec 10, 2026",recv:"Nov 29, 2026"},
     {no:1039,client:"David Kim",watch:"Hamilton Khaki Field",svc:"Full service",stage:3,fee:45,est:280,promised:"Dec 30, 2026",recv:"Nov 25, 2026"},
-    {no:1038,client:"Maria Lopez",watch:"Casio G-Shock DW5600",svc:"Battery",stage:7,fee:45,est:20,promised:"Nov 20, 2026",recv:"Nov 18, 2026"},
+    {no:1038,client:"Maria Lopez",watch:"Casio G-Shock DW5600",svc:"Battery",stage:6,carrier:"USPS",trk:"9400 1118 9922 3344 5566 77",fee:45,est:20,promised:"Nov 20, 2026",recv:"Nov 18, 2026"},
   ],
   bands:[
     {sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:120,cost:12,price:40,reorder:20},
@@ -179,43 +179,45 @@ const V={
 login:()=>`<div class="login card"><h1>Sign in</h1><p class="sub">Clients, band sellers and staff all sign in here.</p>
   <label>Email</label><input value="maria@example.com"><label>Password</label><input type="password" value="password">
   <div class="row" style="margin-top:16px"><button class="btn" onclick="go('client')">Sign in</button></div>
-  <p class="muted" style="font-size:13px;margin-top:14px"><a href="#">Forgot password?</a> · Clients get their login by email after their watch is checked in.</p>
+  <p class="muted" style="font-size:13px;margin-top:14px"><a href="#">Forgot password?</a> · Clients get their login by email once their watch arrives at the shop.</p>
   <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
   <p class="muted" style="font-size:13px;margin:0 0 8px">Demo: open the portal as</p>
   <div class="row"><button class="btn ghost" onclick="go('owner')">Owner</button><button class="btn ghost" onclick="go('client')">Client</button><button class="btn ghost" onclick="go('seller')">Seller</button></div></div>`,
 
 /* ---------- Owner ---------- */
 dash:()=>{
-  const open=S.tickets.filter(t=>t.stage<7).length;
+  const open=S.tickets.filter(t=>t.stage<6).length;
   const low=[...S.bands.filter(b=>b.home<=b.reorder),...S.parts.filter(p=>p.qty<=p.reorder)];
   const out=S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0);
   const owed=S.sellers.reduce((a,s)=>a+s.month*s.price,0);
   return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
   <div class="grid g4">
     <div class="card stat"><div class="ico">⌚</div><div class="n">${open}</div><div class="l">Watches in service</div></div>
-    <div class="card stat"><div class="ico">✓</div><div class="n">1</div><div class="l">Ready for pickup</div></div>
+    <div class="card stat"><div class="ico">✈</div><div class="n">2</div><div class="l">Shipped, on the way</div></div>
     <div class="card stat"><div class="ico">◎</div><div class="n">${out}</div><div class="l">Bands out with sellers</div></div>
     <div class="card stat"><div class="ico">$</div><div class="n">${money(owed)}</div><div class="l">Due from sellers this month</div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h2>Service queue</h2>${S.tickets.filter(t=>t.stage<7).map(tcard).join("")}</div>
+    <div class="card"><h2>Service queue</h2>${S.tickets.filter(t=>t.stage<6).map(tcard).join("")}</div>
     <div class="card"><h2>Running low <span class="pill p-bad">${low.length}</span></h2>${low.map(x=>`<div class="tcard"><div class="avatar" style="background:${x.hex||"#c9b98f"};width:36px;height:36px;border-radius:10px"></div><div style="flex:1"><b>${x.name||x.style+", "+x.color+", "+x.w}</b><div class="bar" style="margin-top:6px"><div style="width:${Math.min(100,(x.qty??x.home)/(x.reorder*2)*100)}%;background:var(--bad)"></div></div></div><div style="flex:0;white-space:nowrap" class="muted">${x.qty??x.home} left</div></div>`).join("")}
     <p style="margin-top:12px"><button class="btn ghost" onclick="nav('inventory')">Open inventory</button></p></div>
   </div>`},
 
-service:()=>`<div class="row"><div><h1>Service tickets</h1><p class="sub">Every watch in for repair. Clients see the same stages on their phone.</p></div><div class="right" style="flex:0"><button class="btn gold" onclick="nav('newticket')">+ Check in a watch</button></div></div>
-  <div class="tabs"><button class="on">All 5</button><button>Needs my action 2</button><button>Ready for pickup 1</button></div>
-  <div class="grid g2">${S.tickets.map(t=>`<div class="card"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1"><div class="w"></div><div><b>${t.watch}</b><br><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div></div><div style="flex:0">${stagePill(t.stage)}</div></div><div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}" style="height:6px"></span>`).join("")}</div><div class="row muted" style="font-size:13px"><div>${t.svc}</div><div class="right">${money(t.est)} · due ${t.promised}</div></div></div>`).join("")}</div>`,
+service:()=>`<div class="row"><div><h1>Service tickets</h1><p class="sub">Every watch in for repair. Clients see the same stages on their phone.</p></div><div class="right" style="flex:0"><button class="btn gold" onclick="nav('newticket')">+ Log an arrived watch</button></div></div>
+  <div class="tabs"><button class="on">All 5</button><button>Needs my action 2</button><button>Shipped 2</button></div>
+  <div class="grid g2">${S.tickets.map(t=>`<div class="card"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1"><div class="w"></div><div><b>${t.watch}</b><br><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div></div><div style="flex:0">${stagePill(t.stage)}</div></div><div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}" style="height:6px"></span>`).join("")}</div>${t.trk?`<div class="tcard" style="background:var(--good-soft);border-color:#cfe5d7;margin:0 0 10px;padding:10px 12px;font-size:13px"><div style="flex:1"><b>${t.carrier}</b> · ${t.trk}</div><a href="#" onclick="toast('Opens the ${t.carrier} tracking page');return false" style="flex:0;white-space:nowrap;color:var(--good)">Track ›</a></div>`:""}<div class="row muted" style="font-size:13px"><div>${t.svc}</div><div class="right">${money(t.est)} · due ${t.promised}</div></div></div>`).join("")}</div>`,
 
-newticket:()=>`<h1>Check in a watch</h1><p class="sub">Saving this creates ticket #1043 and emails the client their login.</p>
+newticket:()=>`<h1>Log a watch that arrived</h1><p class="sub">Saving this creates ticket #1043 and emails the client their login.</p>
   <div class="grid g2"><div class="card"><h2>Client</h2>
    <label>Name</label><input placeholder="Full name"><div class="row"><div><label>Email</label><input placeholder="name@email.com"></div><div><label>Phone</label><input></div></div></div>
+  <div class="card"><h2>Shipping</h2><div class="row"><div><label>Arrived by</label><select><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Their tracking number</label><input placeholder="9400 ..."></div></div>
+   <label>Ship it back to</label><textarea rows="2" placeholder="Street, city, state, ZIP"></textarea><div class="row"><div><label>Return shipping</label><select><option>USPS Priority, insured</option><option>UPS Ground, insured</option><option>FedEx 2Day, insured</option></select></div><div><label>Shipping charge</label><input value="$15"></div></div></div>
   <div class="card"><h2>Watch</h2><div class="row"><div><label>Brand</label><input placeholder="Omega"></div><div><label>Model</label><input placeholder="Seamaster"></div></div>
    <div class="row"><div><label>Serial number</label><input></div><div><label>Movement</label><select><option>Quartz</option><option>Automatic</option><option>Manual wind</option></select></div></div></div>
   <div class="card"><h2>Work requested</h2>${["Battery","Full service","Crystal","Strap or band","Polish","Pressure test"].map(s=>`<label style="color:var(--ink)"><input type="checkbox" style="width:auto"> ${s}</label>`).join("")}</div>
   <div class="card"><h2>Condition and terms</h2><label>Condition notes</label><textarea rows="2" placeholder="Scratches on bezel, crystal chipped at 3 o'clock"></textarea>
-   <label>Left with the watch</label><input placeholder="Box, papers, 2 extra links"><div class="row"><div><label>Diagnostic fee</label><input value="$45"></div><div><label>Warranty</label><input value="6 months from pickup"></div></div>
-   <label>Check-in photos</label><input type="file"></div></div>
+   <label>Left with the watch</label><input placeholder="Box, papers, 2 extra links"><div class="row"><div><label>Diagnostic fee</label><input value="$45"></div><div><label>Warranty</label><input value="6 months from delivery"></div></div>
+   <label>Arrival photos</label><input type="file"></div></div>
   <p style="margin-top:16px"><button class="btn gold" onclick="toast('Ticket #1043 created. Client emailed their login.');nav('service')">Create ticket</button></p>`,
 
 inventory:()=>{setTimeout(()=>invTab(window._inv||"bands"));return `<div class="row"><div><h1>Inventory</h1><p class="sub">Only you can see this. Stock is kept at home; bands with sellers are counted separately.</p></div>
@@ -237,7 +239,7 @@ consign:()=>`<h1>Give bands to a seller</h1><p class="sub">These bands move from
 
 /* ---------- Client ---------- */
 mywatch:()=>{const t=S.tickets[0];return `<div class="hero"><h1>Hi Maria</h1><p class="sub">Here's where your watches are. We'll email you at every step.</p></div>
-  <div class="card"><div class="row"><div><h2 style="margin:0">${t.watch}</h2><span class="muted">Ticket #${t.no} · checked in ${t.recv}</span></div><div class="right">${stagePill(t.stage)}</div></div>
+  <div class="card"><div class="row"><div><h2 style="margin:0">${t.watch}</h2><span class="muted">Ticket #${t.no} · arrived ${t.recv}</span></div><div class="right">${stagePill(t.stage)}</div></div>
   ${tracker(t.stage)}
   <div class="grid g2" style="margin-top:12px">
    <div class="card" style="background:var(--warn-soft);border-color:#ecd3ae"><h2>Your estimate is ready</h2>
@@ -246,12 +248,19 @@ mywatch:()=>{const t=S.tickets[0];return `<div class="hero"><h1>Hi Maria</h1><p 
     <div class="row"><button class="btn" onclick="toast('Thanks! The shop has been told you approved.')">Approve</button><button class="btn ghost" onclick="toast('The shop will contact you about returning the watch.')">Decline</button></div></div>
    <div class="card"><h2>Messages</h2>
     <div class="msg shop"><b>The Time Keep</b> <small>Dec 5</small><br>The movement needs a full service; the mainspring is weak. Estimate is above.</div>
-    <div class="msg shop"><b>The Time Keep</b> <small>Dec 3</small><br>Got your Seamaster. Photos at check-in are attached to this ticket.</div>
+    <div class="msg shop"><b>The Time Keep</b> <small>Dec 3</small><br>Your Seamaster arrived safely by USPS. Photos of how it arrived are attached to this ticket.</div>
     <label>Send a message</label><textarea rows="2"></textarea><p><button class="btn ghost" onclick="toast('Message sent')">Send</button></p></div>
-  </div></div>
-  <div class="card" style="margin-top:16px"><div class="row"><div><h2 style="margin:0">${S.tickets[4].watch}</h2><span class="muted">Ticket #1038 · Battery</span></div><div class="right">${stagePill(7)}</div></div>
-  <p class="muted" style="margin:8px 0 0">Picked up Nov 20, 2026. Under warranty until May 20, 2027.</p></div>
-  <p class="muted" style="font-size:13px;margin-top:16px">You'll also get an email each time your watch moves to a new stage.</p>`},
+  </div>
+  <div class="card" style="margin-top:16px;box-shadow:none"><h2>Shipping</h2><div class="row" style="align-items:flex-start;font-size:14px">
+   <div><span class="muted">You sent it</span><br>USPS · 9405 5112 0620 1234 5678 90<br><span class="muted">Delivered to us Dec 3</span></div>
+   <div><span class="muted">We'll ship it back to</span><br>Maria Lopez, 12 Elm St, Brooklyn, NY 11201<br><a href="#" onclick="toast('You could update your address here');return false">Change address</a></div>
+   <div><span class="muted">Return tracking</span><br>Appears here as soon as it ships.</div></div></div></div>
+  <div class="card" style="margin-top:16px"><div class="row"><div><h2 style="margin:0">${S.tickets[4].watch}</h2><span class="muted">Ticket #1038 · Battery · arrived Nov 18</span></div><div class="right">${stagePill(6)}</div></div>
+  ${tracker(6)}
+  <div class="card" style="background:var(--good-soft);border-color:#cfe5d7;box-shadow:none;margin-top:8px"><div class="row"><div><h2 style="margin:0">On its way back to you</h2><span class="muted">USPS Priority · 9400 1118 9922 3344 5566 77</span></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn" style="background:var(--good)" onclick="toast('Opens the USPS tracking page')">Track package</button></div></div>
+   <div class="stages" style="margin-top:14px">${["Label created · Dec 8","Accepted by USPS · Dec 8","In transit · Dec 9","Out for delivery","Delivered"].map((x,i)=>`<div class="stage ${i<2?"done":i==2?"now":""}"><i></i>${x}</div>`).join("")}</div>
+   <p class="muted" style="font-size:13px;margin:6px 0 0">Expected Dec 11. Your 6-month warranty starts when it's delivered.</p></div></div>
+  <p class="muted" style="font-size:13px;margin-top:16px">You'll also get an email each time your watch moves to a new stage, including its tracking number when it ships.</p>`},
 
 /* ---------- Seller ---------- */
 sdash:()=>{const s=S.sellers[1];const o=s.given-s.sold-s.returned;return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: 21 sold.</p></div>

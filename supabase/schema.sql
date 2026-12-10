@@ -7,7 +7,7 @@ create extension if not exists "pgcrypto";
 create type user_role        as enum ('owner','staff','client','seller');
 create type product_kind     as enum ('watch','part','band');
 create type ticket_stage     as enum ('received','diagnosing','estimate_sent','waiting_parts','in_repair',
-                                      'quality_check','ready','shipped','picked_up','declined','on_hold');
+                                      'quality_check','shipped','delivered','declined','on_hold');  -- all service is by mail
 create type event_kind       as enum ('stage_change','note','message','photo');
 create type watch_status     as enum ('in_stock','in_repair','listed','on_hold','sold','consigned');
 create type movement_reason  as enum ('received','used_in_repair','sold','consigned','returned','adjusted','damaged');
@@ -194,9 +194,18 @@ create table service_tickets (
   received_at        timestamptz not null default now(),
   promised_date      date,
   completed_at       timestamptz,
-  picked_up_at       timestamptz,
+  shipped_at         timestamptz,
+  delivered_at       timestamptz,       -- warranty starts here
   warranty_months    integer not null default 6,
-  shipping_tracking  text,
+  -- shipping (all service is by mail)
+  inbound_carrier    text,              -- USPS, UPS, FedEx
+  inbound_tracking   text,
+  return_address     text not null default '',
+  return_carrier     text,
+  return_service     text,              -- e.g. USPS Priority, insured
+  return_tracking    text,              -- shown to the client with a Track button
+  insured_value      numeric(10,2),
+  shipping_charge    numeric(10,2),
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
 );
@@ -227,7 +236,7 @@ create table ticket_photos (
   ticket_id   uuid not null references service_tickets(id) on delete cascade,
   storage_path text not null,
   caption     text,
-  phase       text check (phase in ('check_in','in_progress','completed')),
+  phase       text check (phase in ('arrival','in_progress','before_shipping')),
   created_at  timestamptz not null default now()
 );
 

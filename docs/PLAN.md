@@ -32,33 +32,34 @@ Login details:
 
 - Email and password, with "forgot password" by email.
 - The owner creates seller accounts by invitation; sellers log in from a link on the website.
-- Clients get their login after check-in: opening a ticket emails them an invite. There is no online service request before drop-off.
+- Clients get their login once their watch arrives: opening a ticket emails them an invite. There is no online service request before they ship it in.
 - One person can hold two roles (a seller who also brings in a watch).
 - Every change is logged with who did it and when, so disputes about counts can be settled.
 
 ## Client watch service tracking
 
-Each watch that comes in gets a service ticket with a ticket number, and the client follows it through these stages from their phone:
+All service is by mail: clients ship their watch in, and the shop ships it back insured with tracking. Each watch that arrives gets a service ticket with a ticket number, and the client follows it through these stages from their phone:
 
-1. Received: watch checked in, condition photos taken, claim tag printed.
+1. Received: watch arrived by mail, inbound tracking saved, condition photos taken.
 2. Diagnosing: owner inspects the watch.
 3. Estimate sent: price and expected finish date; the client approves or declines online.
 4. Waiting on parts: optional, shows which part and its expected arrival.
 5. In repair.
 6. Quality check: timing and water-resistance tests.
-7. Ready for pickup (or shipped, with a tracking number).
-8. Picked up: ticket closed, warranty period starts.
+7. Shipped: return carrier and tracking number shown to the client, with a Track package button, and emailed to them.
+8. Delivered: ticket closed, warranty period starts.
 
-Side exits: declined (returned to the client unrepaired, after paying the diagnostic fee) and on hold (waiting on the client).
+Side exits: declined (shipped back unrepaired, after paying the diagnostic fee and return shipping) and on hold (waiting on the client).
 
-Shop rules: all repairs are done in-house, a diagnostic fee is charged on every ticket, every repair carries a 6-month warranty from pickup, and clients get updates by email only (no text messages).
+Shop rules: all repairs are done in-house, a diagnostic fee is charged on every ticket, every repair carries a 6-month warranty from delivery, and clients get updates by email only (no text messages).
 
 What the ticket records:
 
-- Watch: brand, model, reference number, serial number, movement (quartz, automatic, manual), case material and size, dial and strap, photos at check-in, condition notes (scratches, cracked crystal, missing links), accessories left (box, papers, extra links).
+- Watch: brand, model, reference number, serial number, movement (quartz, automatic, manual), case material and size, dial and strap, photos on arrival, condition notes (scratches, cracked crystal, missing links), accessories left (box, papers, extra links).
 - Work: services requested (battery, full service, crystal, strap, polish, pressure test), technician notes, parts used (pulled from inventory automatically), labor hours.
-- Money: diagnostic fee, estimate, approved amount, deposit, final price, paid or unpaid, payment method.
-- Dates: received, promised, completed, picked up, warranty end (6 months after pickup).
+- Shipping: how it arrived (carrier, inbound tracking), return address, return carrier and service, return tracking number, shipping charge, insured value, shipped and delivered dates.
+- Money: diagnostic fee, shipping charge, estimate, approved amount, deposit, final price, paid or unpaid, payment method.
+- Dates: received, promised, completed, shipped, delivered, warranty end (6 months after delivery).
 - Messages: a running thread between the client and the shop, plus an email when the stage changes.
 - History: every stage change with time and who made it.
 
@@ -115,10 +116,10 @@ The database has 23 tables in five groups; every table also carries created and 
 | clients | People | Service customers | profile id (optional), name, email, phone, preferred contact, address, Shopify customer id, notes |
 | sellers | People | Band sellers | profile id, display name, phone, payment method, start date, status, notes |
 | client_watches | Service | Watches a client owns | client id, brand, model, reference, serial, movement, case size and material, dial, year |
-| service_tickets | Service | One visit or repair job | ticket number, client, watch, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed and picked-up dates, warranty months, shipping tracking |
+| service_tickets | Service | One visit or repair job | ticket number, client, watch, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
 | ticket_events | Service | Stage history and messages | ticket, kind (stage change, note, message, photo), from stage, to stage, text, visible to client, author |
 | ticket_parts | Service | Parts used on a job | ticket, part variant, quantity, unit cost, price charged |
-| ticket_photos | Service | Photos | ticket, file, caption, taken at check-in or completion |
+| ticket_photos | Service | Photos | ticket, file, caption, taken on arrival or before shipping back |
 | products | Inventory | A model or style | kind (watch, part, band), brand, model, name, description, part type, compatible movements, default cost and price, Shopify product id |
 | product_variants | Inventory | A specific color or size | product, SKU, barcode, color, size or lug width, length, material, buckle color, unit cost, retail price, reorder level, active |
 | watch_units | Inventory | One physical watch for sale | product, serial, year, condition grade, box and papers, purchase price, purchased from, asking price, status, location |
@@ -154,7 +155,7 @@ After that: go live on the paid database plan, then link to Shopify and the rede
 | Diagnostic fee | Yes |
 | Warranty | 6 months |
 | Repairs | All in-house |
-| Online service requests | No; clients get access after check-in |
+| Online service requests | No; clients get access once their watch arrives |
 | Client updates | Email only, no texts |
 | Seller pricing | Fixed price per band |
 | Seller payments | Monthly |
