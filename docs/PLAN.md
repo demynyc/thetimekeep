@@ -40,25 +40,43 @@ Login details:
 
 Every client has an account the owner can open from the Clients page. Each item sits in its own box:
 
-- Client ID (for example TK-1001), phone, email, and default shipping address.
+- Client ID (for example CL-1001), phone, email, and default shipping address.
 - Every watch linked to the account, with its repair stage, plus watches bought from the shop or traded in.
 - Store credit: credit given for a trade-in or as goodwill, used later on a repair or a watch. Each entry shows date, amount, reason and note, and the balance is always visible.
 - Balance: every charge (diagnostic fee, repair, shipping) with paid or due, the outstanding balance, and the total paid all time.
 
 Clients see their own client ID, store credit and balance due when they log in.
 
+## Watches
+
+Every watch gets its own record and ID, starting at TK0001, whether it's a client's watch in for service or a watch the shop owns (for sale, prepping, sold or traded in). An "All watches" page lists every one, with search and filters.
+
+A service watch's page shows, each in its own box: watch ID, date received, client, brand, model, type (automatic, quartz or mechanical), caliber, reference, lug size, serial, promised date and how it came in. Below that:
+
+- Cost: labor, parts (added up from the parts assigned to the watch), total, a discount field, and the final amount due, marked paid or unpaid.
+- Shipping: carrier, shipping service, tracking number, date shipped.
+- Status: Intake, Inspected, Diagnosed, In service, Waiting for parts, Completed, Shipped.
+- Service summary.
+- Parts for this watch: each part ordered for it links to its order record (supplier, order number, date ordered, expected and received dates, price, quantity, shipping, tracking).
+- Parts available for this watch: parts in stock that match its caliber or lug size, with a button to assign one or order it.
+
+## Labels and scanning
+
+Each band, part bag and watch can carry a printed QR label. Scanning it with a phone camera opens the item with one-tap actions: mark sold (Whatnot, Shopify or in person), put a band on a watch, use a part on a repair, or confirm a count.
+
+Bands that leave home stock are recorded as sold on Whatnot, sold on Shopify, sold in person, put on a watch (linked to that watch's ID), or damaged. Once Shopify is connected, Whatnot and Shopify sales record themselves.
+
 ## Client watch service tracking
 
 All service is by mail: clients ship their watch in, and the shop ships it back insured with tracking. Each watch that arrives gets a service ticket with a ticket number, and the client follows it through these stages from their phone:
 
-1. Received: watch arrived by mail, inbound tracking saved, condition photos taken.
-2. Diagnosing: owner inspects the watch.
-3. Estimate sent: price and expected finish date; the client approves or declines online.
-4. Waiting on parts: optional, shows which part and its expected arrival.
-5. In repair.
-6. Quality check: timing and water-resistance tests.
-7. Shipped: return carrier and tracking number shown to the client, with a Track package button, and emailed to them.
-8. Delivered: ticket closed, warranty period starts.
+1. Intake: watch arrived by mail, gets its watch ID, inbound tracking saved, arrival photos taken.
+2. Inspected: owner looks it over and notes condition.
+3. Diagnosed: service summary and price sent; the client approves or declines online.
+4. In service.
+5. Waiting for parts: shows which part was ordered and when it's expected.
+6. Completed: work and tests done.
+7. Shipped: carrier, shipping service, tracking number and date shipped shown to the client with a Track package button, and emailed to them. The 6-month warranty starts on delivery.
 
 Side exits: declined (shipped back unrepaired, after paying the diagnostic fee and return shipping) and on hold (waiting on the client).
 
@@ -124,18 +142,18 @@ The database has 25 tables in five groups; every table also carries created and 
 | Table | Group | Holds | Key fields |
 | --- | --- | --- | --- |
 | profiles | People | Every login | user id, full name, email, phone, roles (owner, staff, client, seller), address, notes, active |
-| clients | People | Service customers | client ID (TK-1001), profile id (optional), name, email, phone, preferred contact, shipping address, Shopify customer id, notes |
+| clients | People | Service customers | client ID (CL-1001), profile id (optional), name, email, phone, preferred contact, shipping address, Shopify customer id, notes |
 | store_credit_entries | People | Store credit given and used | client, amount (+ given, − used), reason (trade-in, goodwill, refund as credit, used), ticket, traded watch, note |
 | client_payments | People | Money from clients | client, ticket, amount, date, method, reference |
 | sellers | People | Band sellers | profile id, display name, phone, payment method, start date, status, notes |
-| client_watches | Service | Watches a client owns | client id, brand, model, reference, serial, movement, case size and material, dial, year |
-| service_tickets | Service | One visit or repair job | ticket number, client, watch, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
+| service_tickets | Service | One visit or repair job | ticket number, client, watch, labor cost, discount, service summary, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
 | ticket_events | Service | Stage history and messages | ticket, kind (stage change, note, message, photo), from stage, to stage, text, visible to client, author |
 | ticket_parts | Service | Parts used on a job | ticket, part variant, quantity, unit cost, price charged |
 | ticket_photos | Service | Photos | ticket, file, caption, taken on arrival or before shipping back |
 | products | Inventory | A model or style | kind (watch, part, band), brand, model, name, description, part type, compatible movements, default cost and price, Shopify product id |
 | product_variants | Inventory | A specific color or size | product, SKU, barcode, color, size or lug width, length, material, buckle color, unit cost, retail price, reorder level, active |
-| watch_units | Inventory | One physical watch for sale | product, serial, year, condition grade, box and papers, purchase price, purchased from, asking price, status, location |
+| watches | Watches | Every watch, client or shop | watch ID (TK0001), client or shop, brand, model, type, caliber, reference, serial, lug width, condition, purchase price, asking price, status, traded in by |
+| part_compatibility | Inventory | Which parts fit which watches | part, caliber, lug width |
 | locations | Inventory | Where stock sits | name (shop, safe, home), or the seller holding consigned stock |
 | stock_levels | Inventory | Current count per variant and place | variant, location, quantity |
 | stock_movements | Inventory | Every change in count | variant or watch unit, change in quantity, reason (received, used in repair, sold, consigned, returned, adjusted, damaged), linked ticket, consignment or order, note, who |
@@ -152,7 +170,7 @@ Security rules in the database: clients read only rows tied to their own client 
 
 ## Owner dashboard
 
-The owner's home page shows everything at a glance, each number in its own box: watches in service, estimates waiting on clients, shipped and on the way, delivered this month, repair revenue this month, what clients owe, what sellers owe, store credit owed to clients, stock value, items running low, bands out with sellers, and seller payments all time. Below that: a "needs your attention" list, the service queue, sellers with balances due, clients with balances and credit, and recent activity.
+The owner's home page groups its boxes into colored sections (Service in blue, Money in green, Stock and sellers in gold), each number in its own box: watches in service, estimates waiting on clients, shipped and on the way, delivered this month, repair revenue this month, what clients owe, what sellers owe, store credit owed to clients, stock value, items running low, bands out with sellers, and seller payments all time. Below that: a "needs your attention" list sorted into Urgent, This week and Good to know, the service queue, sellers with balances due, clients with balances and credit, and recent activity.
 
 ## Build phases
 

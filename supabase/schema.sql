@@ -6,11 +6,12 @@ create extension if not exists "pgcrypto";
 -- ---------- Enums ----------
 create type user_role        as enum ('owner','staff','client','seller');
 create type product_kind     as enum ('watch','part','band');
-create type ticket_stage     as enum ('received','diagnosing','estimate_sent','waiting_parts','in_repair',
-                                      'quality_check','shipped','delivered','declined','on_hold');  -- all service is by mail
+create type ticket_stage     as enum ('intake','inspected','diagnosed','in_service','waiting_for_parts',
+                                      'completed','shipped','declined','on_hold');  -- all service is by mail
 create type event_kind       as enum ('stage_change','note','message','photo');
-create type watch_status     as enum ('in_stock','in_repair','listed','on_hold','sold','consigned');
-create type movement_reason  as enum ('received','used_in_repair','sold','consigned','returned','adjusted','damaged');
+create type watch_status     as enum ('client_owned','in_stock','prepping','listed','on_hold','sold','traded_in');
+create type movement_type    as enum ('automatic','quartz','mechanical');
+create type movement_reason  as enum ('received','used_in_repair','sold','put_on_watch','consigned','returned','adjusted','damaged');
 create type sale_status      as enum ('counted','disputed');  -- sales count right away
 create type po_status        as enum ('draft','ordered','partially_received','received','cancelled');
 
@@ -30,7 +31,7 @@ create table profiles (
 
 create table clients (
   id                  uuid primary key default gen_random_uuid(),
-  client_code         text not null unique,   -- shown to people, e.g. TK-1001
+  client_code         text not null unique,   -- shown to people, e.g. CL-1001
   profile_id          uuid references profiles(id),
   full_name           text not null,
   email               text,
@@ -108,22 +109,31 @@ create table product_variants (
 );
 
 -- Watches for sale are unique items, tracked one by one
-create table watch_units (
+-- Every watch gets its own record and a readable ID (TK0001, TK0002...),
+-- whether it's a client's watch in for service or a watch the shop owns.
+create sequence watch_code_seq start 1;
+create table watches (
   id              uuid primary key default gen_random_uuid(),
+  watch_code      text not null unique default 'TK' || lpad(nextval('watch_code_seq')::text, 4, '0'),
+  owner_type      text not null check (owner_type in ('client','shop')),
+  client_id       uuid references clients(id),       -- set for client watches
   product_id      uuid references products(id),
-  sku             text unique,
-  serial_number   text,
+  brand           text not null,
+  model           text,
+  movement_type   movement_type,                     -- automatic, quartz, mechanical
+  caliber         text,                              -- e.g. 7S26, Omega 1120
   reference       text,
-  year            integer,
-  movement        text check (movement in ('quartz','automatic','manual','other')),
+  serial_number   text,
+  lug_width_mm    numeric(4,1),
   case_size_mm    numeric(4,1),
   case_material   text,
   dial_color      text,
-  strap           text,
-  condition_grade text,           -- e.g. new, excellent, very good, good, fair, parts
+  year            integer,
+  condition_grade text,
   box_and_papers  text,
-  purchase_price  numeric(10,2),
+  purchase_price  numeric(10,2),                     -- shop watches: what was paid or credited
   purchased_from  text,
+  traded_in_by    uuid references clients(id),       -- when taken as a trade-in
   purchase_date   date,
   asking_price    numeric(10,2),
   status          watch_status not null default 'in_stock',
@@ -132,6 +142,15 @@ create table watch_units (
   notes           text,
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
+);
+
+-- Which parts fit which watches (by caliber or by lug width)
+create table part_compatibility (
+  variant_id  uuid not null references product_variants(id) on delete cascade,
+  caliber     text,
+  lug_width_mm numeric(4,1),
+  fits_all    boolean not null default false,
+  check (caliber is not null or lug_width_mm is not null or fits_all)
 );
 
 create table stock_levels (
@@ -146,8 +165,11 @@ create table purchase_orders (
   supplier_id   uuid not null references suppliers(id),
   order_date    date not null default current_date,
   status        po_status not null default 'draft',
+  order_number  text,             -- supplier's order number
   expected_date date,
   received_date date,
+  shipping_cost numeric(10,2) not null default 0,
+  tracking      text,
   notes         text,
   created_at    timestamptz not null default now()
 );
@@ -158,18 +180,11 @@ create table po_items (
   variant_id  uuid not null references product_variants(id),
   quantity    integer not null check (quantity > 0),
   unit_cost   numeric(10,2),
+  watch_id    uuid references watches(id),   -- the watch this part was ordered for, if any
   quantity_received integer not null default 0
 );
 
 -- ---------- Service ----------
-create table client_watches (
-  id             uuid primary key default gen_random_uuid(),
-  client_id      uuid not null references clients(id) on delete cascade,
-  brand          text, model text, reference text, serial_number text,
-  movement       text, case_size_mm numeric(4,1), case_material text,
-  dial           text, year integer, notes text,
-  created_at     timestamptz not null default now()
-);
 
 create sequence ticket_number_seq start 1001;
 
@@ -177,13 +192,17 @@ create table service_tickets (
   id                 uuid primary key default gen_random_uuid(),
   ticket_number      integer not null unique default nextval('ticket_number_seq'),
   client_id          uuid not null references clients(id),
-  client_watch_id    uuid not null references client_watches(id),
-  stage              ticket_stage not null default 'received',
+  watch_id           uuid not null references watches(id),
+  stage              ticket_stage not null default 'intake',
   services_requested text[],      -- battery, full service, crystal, strap, polish, pressure test...
   condition_notes    text,
   accessories_left   text,        -- box, papers, extra links
   technician_notes   text,        -- internal only
   labor_hours        numeric(5,2),
+  labor_cost         numeric(10,2) not null default 0,
+  discount           numeric(10,2) not null default 0,
+  service_summary    text,          -- shown to the client with the estimate
+  -- parts cost, total and final amount due come from the ticket_costs view
   diagnostic_fee     numeric(10,2) not null default 0,  -- charged on every ticket
   estimate_amount    numeric(10,2),
   estimate_approved_at timestamptz,
@@ -228,7 +247,8 @@ create table ticket_parts (
   ticket_id     uuid not null references service_tickets(id) on delete cascade,
   variant_id    uuid not null references product_variants(id),
   quantity      integer not null check (quantity > 0),
-  unit_cost     numeric(10,2),
+  po_item_id    uuid references po_items(id),   -- set when the part was ordered for this watch
+  unit_cost     numeric(10,2),                   -- includes its share of shipping
   price_charged numeric(10,2)
 );
 
@@ -308,7 +328,7 @@ create table store_credit_entries (
   amount        numeric(10,2) not null,       -- + credit given, - credit used
   reason        text not null check (reason in ('trade_in','goodwill','refund_as_credit','used','adjustment')),
   ticket_id     uuid references service_tickets(id),   -- when credit is used on a repair
-  traded_watch_id uuid references watch_units(id),     -- the watch taken in on a trade
+  traded_watch_id uuid references watches(id),          -- the watch taken in on a trade
   note          text,
   created_by    uuid references profiles(id),
   created_at    timestamptz not null default now()
@@ -329,17 +349,21 @@ create table client_payments (
 create table stock_movements (
   id                  uuid primary key default gen_random_uuid(),
   variant_id          uuid references product_variants(id),
-  watch_unit_id       uuid references watch_units(id),
+  watch_id            uuid references watches(id),      -- watch sold, or watch a band was put on
   location_id         uuid references locations(id),
   quantity_change     integer not null,
   reason              movement_reason not null,
   ticket_id           uuid references service_tickets(id),
   consignment_item_id uuid references consignment_items(id),
   po_item_id          uuid references po_items(id),
+  channel             text,         -- Whatnot, Shopify, in person
+  sale_price          numeric(10,2),
+  external_order      text,         -- Whatnot or Shopify order number
+  scanned             boolean not null default false,   -- recorded by scanning a QR label
   note                text,
   created_by          uuid references profiles(id),
   created_at          timestamptz not null default now(),
-  check (variant_id is not null or watch_unit_id is not null)
+  check (variant_id is not null or watch_id is not null)
 );
 
 -- ---------- Audit ----------
@@ -355,6 +379,15 @@ create table audit_log (
 );
 
 -- ---------- Handy views ----------
+create view ticket_costs as
+  select t.id as ticket_id, w.watch_code, t.labor_cost,
+    coalesce((select sum(tp.quantity * tp.unit_cost) from ticket_parts tp where tp.ticket_id = t.id),0) as parts_cost,
+    t.labor_cost + coalesce((select sum(tp.quantity * tp.unit_cost) from ticket_parts tp where tp.ticket_id = t.id),0) as total,
+    t.discount,
+    t.labor_cost + coalesce((select sum(tp.quantity * tp.unit_cost) from ticket_parts tp where tp.ticket_id = t.id),0) - t.discount as final_amount_due,
+    t.paid
+  from service_tickets t join watches w on w.id = t.watch_id;
+
 create view low_stock as
   select v.id as variant_id, p.kind, p.brand, p.name, v.sku, v.color, v.size,
          coalesce(sum(s.quantity),0) as on_hand, v.reorder_level
@@ -387,5 +420,5 @@ create view seller_balances as
 
 -- Row-level security (summary; full policies written during build):
 --   owner: everything. staff: service + inventory counts, no costs.
---   client: only clients/client_watches/service_tickets/ticket_events(visible)/ticket_photos tied to their profile.
+--   client: only clients/watches/service_tickets/ticket_events(visible)/ticket_photos tied to their profile.
 --   seller: only their sellers row, consignments, consignment_items, seller_sales, seller_payments.

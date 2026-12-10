@@ -107,6 +107,46 @@
   .sec-ico{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#e2c78d;display:grid;place-items:center;font-size:18px;flex:none}
   a.jump{text-decoration:none;color:inherit;cursor:pointer}a.jump:hover{border-color:var(--gold)}
   .wface{width:56px;height:56px;border-radius:50%;margin:0 auto 4px;position:absolute;left:50%;top:15px;margin-left:-28px;background:radial-gradient(circle,#f4ecdc 0 55%,#c9a55c 56% 64%,#3a3127 65%);box-shadow:0 4px 10px #0006}
+  /* ---------- round 3 ---------- */
+  .back{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;font-size:13px;cursor:pointer;margin-bottom:14px;color:var(--ink);transition:transform .15s,border-color .2s}
+  .back:hover{border-color:var(--gold);transform:translateX(-2px)}
+  .who{display:flex;align-items:center;gap:8px}.who .scan-btn{padding:6px 12px;font-size:13px;background:var(--gold)}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:4px 0 14px;transition:border-color .2s,box-shadow .2s}
+  .search:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+  .search span{color:var(--muted);font-size:18px}.search input{border:none;outline:none;padding:11px 0;background:transparent}
+  .zone{border-radius:20px;padding:6px 16px 16px;margin-top:14px;border:1px solid transparent}
+  .zone .sec-label{margin-top:12px}
+  .z-svc{background:#e9f0f8;border-color:#d4e1ef}.z-svc .sec-label{color:#2f5d8a}.z-svc .ico{background:#d6e4f3!important;color:#2f5d8a}
+  .z-money{background:#e7f3ec;border-color:#cfe6d8}.z-money .sec-label{color:#2f7a4b}.z-money .ico{background:#d3eadc!important;color:#2f7a4b}
+  .z-stock{background:#f6eedc;border-color:#ecdfc0}.z-stock .sec-label{color:#8a6420}.z-stock .ico{background:#efdfba!important;color:#8a6420}
+  .lvl{border-radius:14px;margin:10px 0;padding:4px 12px 6px;border:1px solid var(--line)}
+  .lvl-h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;padding:8px 0 4px;text-transform:uppercase;letter-spacing:.6px}
+  .lvl-h i{width:10px;height:10px;border-radius:50%}.lvl-h span{margin-left:auto;font-size:12px;border-radius:999px;padding:1px 8px;background:#fff}
+  .lv-urgent{background:#fbeceb;border-color:#f0cfcb}.lv-urgent .lvl-h{color:var(--bad)}.lv-urgent .lvl-h i{background:var(--bad);animation:pulse 1.6s infinite}
+  .lv-week{background:#fdf3e4;border-color:#f1dcb8}.lv-week .lvl-h{color:var(--warn)}.lv-week .lvl-h i{background:var(--warn)}
+  .lv-fyi{background:#eef6f1;border-color:#d3e8db}.lv-fyi .lvl-h{color:var(--good)}.lv-fyi .lvl-h i{background:var(--good)}
+  a.todo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:9px 0;border-bottom:1px solid #0000000f;font-size:14px}
+  a.todo:last-child{border:none}a.todo b{margin-left:auto;color:var(--muted);transition:transform .2s}a.todo:hover b{transform:translateX(3px);color:var(--ink)}
+  .idtag{position:absolute;left:10px;top:10px;background:#e2c78d;color:#1c1a17;font-weight:700;font-size:11.5px;letter-spacing:.5px;border-radius:6px;padding:2px 7px}
+  .idtag.big{position:static;display:inline-block;font-size:13px}
+  .field{padding:12px 14px}.field span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+  .cost{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .cost.due{border-bottom:none;border-top:2px solid var(--ink);margin-top:4px;padding-top:12px;font-size:17px}.cost.due b{font-family:Georgia,serif;font-size:24px;font-weight:normal}
+  .pico{width:40px;height:40px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;flex:none;color:#7a5d22}
+  a.tile,a.card{cursor:pointer}
+  .viewfinder{position:relative;height:260px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#3a3127,#14120f);overflow:hidden;margin-bottom:14px;transition:box-shadow .3s}
+  .viewfinder.hit{box-shadow:0 0 0 4px var(--good)}
+  .corner{position:absolute;width:34px;height:34px;border:3px solid #e2c78d}
+  .c1{left:22%;top:18%;border-right:none;border-bottom:none;border-radius:8px 0 0 0}.c2{right:22%;top:18%;border-left:none;border-bottom:none;border-radius:0 8px 0 0}
+  .c3{left:22%;bottom:18%;border-right:none;border-top:none;border-radius:0 0 0 8px}.c4{right:22%;bottom:18%;border-left:none;border-top:none;border-radius:0 0 8px 0}
+  .scanline{position:absolute;left:22%;right:22%;height:2px;background:linear-gradient(90deg,transparent,#e2c78d,transparent);box-shadow:0 0 12px #e2c78d;animation:scan 2.2s ease-in-out infinite alternate}
+  @keyframes scan{from{top:20%}to{top:80%}}
+  .vf-hint{position:absolute;bottom:10px;width:100%;color:#cdbf9f;font-size:12px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .label-card{display:flex;gap:10px;align-items:center;border:1px dashed #cbbd9b;border-radius:12px;padding:10px;background:#fff;font-size:13px}
+  .choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .opt{display:flex!important;gap:8px;align-items:center;margin:0!important;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink)!important;font-size:14px!important;transition:all .2s}
+  .opt span{color:var(--gold)}.opt.on{border-color:var(--gold);background:var(--gold-soft);font-weight:600}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -148,36 +188,76 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ================= Sample data ================= */
 const S = {
-  stages:["Received","Diagnosing","Estimate sent","Waiting on parts","In repair","Quality check","Shipped","Delivered"],
-  tickets:[
-    {no:1042,client:"Maria Lopez",watch:"Omega Seamaster 300M",svc:"Full service, pressure test",stage:2,fee:45,est:420,promised:"Jan 9, 2027",recv:"Dec 3, 2026"},
-    {no:1041,client:"James Carter",watch:"Seiko SKX007",svc:"Crystal replacement",stage:4,fee:45,est:95,promised:"Dec 16, 2026",recv:"Dec 1, 2026"},
-    {no:1040,client:"Ana Ruiz",watch:"Bulova Accutron",svc:"Battery, gasket",stage:6,carrier:"UPS",trk:"1Z 999 AA1 01 2345 6784",fee:45,est:35,promised:"Dec 10, 2026",recv:"Nov 29, 2026"},
-    {no:1039,client:"David Kim",watch:"Hamilton Khaki Field",svc:"Full service",stage:3,fee:45,est:280,promised:"Dec 30, 2026",recv:"Nov 25, 2026"},
-    {no:1038,client:"Maria Lopez",watch:"Casio G-Shock DW5600",svc:"Battery",stage:6,carrier:"USPS",trk:"9400 1118 9922 3344 5566 77",fee:45,est:20,promised:"Nov 20, 2026",recv:"Nov 18, 2026"},
+  stages:["Intake","Inspected","Diagnosed","In service","Waiting for parts","Completed","Shipped"],
+  clients:[
+    {id:"CL-1001",name:"Maria Lopez",phone:"(718) 555-0142",email:"maria.lopez@example.com",addr:"12 Elm St, Brooklyn, NY 11201",since:"Mar 2025",paid:610,
+     credits:[{d:"Dec 1",why:"Used on TK0001 (battery)",amt:-50},{d:"Nov 14",why:"Trade-in: Citizen Eco-Drive (TK0011)",amt:200}]},
+    {id:"CL-1002",name:"James Carter",phone:"(201) 555-0188",email:"jcarter@example.com",addr:"88 River Rd, Hoboken, NJ 07030",since:"Dec 2026",paid:45,credits:[]},
+    {id:"CL-1003",name:"Ana Ruiz",phone:"(305) 555-0119",email:"ana.ruiz@example.com",addr:"401 Ocean Dr, Miami, FL 33139",since:"Jun 2026",paid:505,credits:[]},
+    {id:"CL-1004",name:"David Kim",phone:"(646) 555-0173",email:"dkim@example.com",addr:"230 W 54th St, New York, NY 10019",since:"Nov 2026",paid:45,
+     credits:[{d:"Dec 2",why:"Trade-in: Tissot PRX (TK0012)",amt:300}]},
   ],
-  bands:[
-    {sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:70,cost:12,price:40,reorder:20},
-    {sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:60,cost:12,price:40,reorder:20},
-    {sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:25,cost:12,price:40,reorder:15},
-    {sku:"BND-IL-18-NVY",style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",home:9,out:40,cost:12,price:40,reorder:15},
-    {sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:26,cost:8,price:30,reorder:10},
-    {sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:18,cost:5,price:22,reorder:10},
+  // Client watches in for service
+  svc:[
+    {id:"TK0005",client:"CL-1001",brand:"Omega",model:"Seamaster 300M",type:"Automatic",caliber:"Omega 1120",ref:"2531.80",serial:"8123xxxx",lug:"20mm",
+     recv:"Dec 3, 2026",stage:2,work:"Full service, pressure test",labor:350,discount:0,paid:false,promised:"Jan 9, 2027",
+     summary:"Running −40 s/day with low amplitude. Mainspring is weak. Full service with a new mainspring and case gaskets, then pressure test to 300 m.",
+     inbound:"USPS · 9405 5112 0620 1234 5678 90",parts:[{ref:"PO-2041",qty:1},{ref:"PO-2042",qty:1}]},
+    {id:"TK0004",client:"CL-1002",brand:"Seiko",model:"SKX007",type:"Automatic",caliber:"Seiko 7S26",ref:"SKX007K",serial:"5Nxxxxx",lug:"22mm",
+     recv:"Dec 1, 2026",stage:4,work:"Crystal replacement",labor:60,discount:10,paid:false,promised:"Dec 16, 2026",
+     summary:"Crystal chipped at 3 o'clock. Movement keeps good time. Replace the mineral crystal and its gasket. 10% returning-client discount.",
+     inbound:"UPS · 1Z 22A 9F0 03 1188 2290",parts:[{ref:"PO-2043",qty:1}]},
+    {id:"TK0003",client:"CL-1003",brand:"Bulova",model:"Classic Quartz",type:"Quartz",caliber:"Miyota 2035",ref:"96B104",serial:"—",lug:"18mm",
+     recv:"Nov 29, 2026",stage:6,work:"Battery, gasket",labor:30,discount:0,paid:true,promised:"Dec 10, 2026",
+     summary:"Battery dead. New 371 battery and case back gasket. Passed water test.",
+     inbound:"USPS · 9405 5112 0620 9876 5432 10",parts:[{ref:"P-001",qty:1},{ref:"P-004",qty:1}],
+     carrier:"UPS",service:"UPS Ground, insured",trk:"1Z 999 AA1 01 2345 6784",shipped:"Dec 9, 2026"},
+    {id:"TK0002",client:"CL-1004",brand:"Hamilton",model:"Khaki Field Mechanical",type:"Mechanical",caliber:"H-50",ref:"H69439931",serial:"—",lug:"20mm",
+     recv:"Nov 25, 2026",stage:2,work:"Full service, new crown",labor:240,discount:0,paid:false,promised:"Dec 30, 2026",
+     summary:"Crown does not screw down and stem is bent. Needs a new crown and stem plus a full service.",
+     inbound:"FedEx · 7712 3344 5566",parts:[]},
+    {id:"TK0001",client:"CL-1001",brand:"Casio",model:"G-Shock DW5600",type:"Quartz",caliber:"Casio 3229",ref:"DW-5600E",serial:"—",lug:"16mm",
+     recv:"Nov 18, 2026",stage:6,work:"Battery",labor:15,discount:0,paid:true,promised:"Nov 20, 2026",
+     summary:"Battery replaced, display and backlight checked, case back resealed.",
+     inbound:"USPS · 9405 5112 0620 5555 1111 22",parts:[{ref:"P-002",qty:1}],
+     carrier:"USPS",service:"USPS Priority, insured",trk:"9400 1118 9922 3344 5566 77",shipped:"Dec 8, 2026"},
+  ],
+  // Shop-owned watches
+  stock:[
+    {id:"TK0006",brand:"Omega",model:"Seamaster Quartz",type:"Quartz",caliber:"Omega 1538",ref:"2541.80",lug:"18mm",year:1994,cond:"Very good",bp:"Box only",cost:850,ask:1450,status:"For sale",where:"Listed on Shopify"},
+    {id:"TK0007",brand:"Breitling",model:"Colt Automatic",type:"Automatic",caliber:"Breitling 17",ref:"A17350",lug:"22mm",year:2003,cond:"Excellent",bp:"Box and papers",cost:1600,ask:2400,status:"For sale",where:"At home"},
+    {id:"TK0008",brand:"Hamilton",model:"Jazzmaster",type:"Automatic",caliber:"H-10",ref:"H32715131",lug:"20mm",year:2015,cond:"Good",bp:"None",cost:240,ask:395,status:"Prepping",where:"On the bench"},
+    {id:"TK0009",brand:"Seiko",model:"Presage Cocktail",type:"Automatic",caliber:"Seiko 4R35",ref:"SRPB43",lug:"20mm",year:2021,cond:"Excellent",bp:"Box and papers",cost:250,ask:375,status:"Sold",where:"Sold on Whatnot Dec 6"},
+    {id:"TK0010",brand:"Bulova",model:"Lunar Pilot",type:"Quartz",caliber:"Bulova 262kHz",ref:"96B251",lug:"20mm",year:2019,cond:"Very good",bp:"Box",cost:300,ask:450,status:"For sale",where:"Listed on Shopify"},
+    {id:"TK0011",brand:"Citizen",model:"Eco-Drive",type:"Quartz",caliber:"Citizen E168",ref:"BM8180",lug:"22mm",year:2018,cond:"Good",bp:"None",cost:200,ask:295,status:"Traded in",where:"From Maria Lopez for $200 credit"},
+    {id:"TK0012",brand:"Tissot",model:"PRX",type:"Quartz",caliber:"ETA F06.115",ref:"T137.410",lug:"12mm (integrated)",year:2022,cond:"Excellent",bp:"Box and papers",cost:300,ask:395,status:"Traded in",where:"From David Kim for $300 credit"},
   ],
   parts:[
-    {sku:"PRT-BAT-371",type:"Battery",name:"Renata 371 (SR920SW)",fits:"Most small quartz",qty:46,reorder:20,cost:.8},
-    {sku:"PRT-BAT-377",type:"Battery",name:"Renata 377 (SR626SW)",fits:"Seiko, Casio quartz",qty:12,reorder:20,cost:.8},
-    {sku:"PRT-CRY-30",type:"Crystal",name:"Mineral crystal 30mm",fits:"Seiko 5, SKX",qty:6,reorder:4,cost:7},
-    {sku:"PRT-GSK-KIT",type:"Gasket",name:"Case back gasket kit",fits:"Assorted",qty:3,reorder:2,cost:18},
-    {sku:"PRT-SPB-20",type:"Spring bar",name:"Spring bars 20mm (pack of 10)",fits:"20mm lugs",qty:8,reorder:5,cost:4},
+    {id:"P-001",type:"Battery",name:"Renata 371 (SR920SW)",cal:["Miyota 2035","Omega 1538"],lug:[],qty:46,reorder:20,cost:.8},
+    {id:"P-002",type:"Battery",name:"CR2016 lithium",cal:["Casio 3229"],lug:[],qty:12,reorder:20,cost:.9},
+    {id:"P-003",type:"Crystal",name:"Mineral crystal 31.5mm",cal:["Seiko 7S26"],lug:[],qty:0,reorder:2,cost:9},
+    {id:"P-004",type:"Gasket",name:"Case back gasket kit",any:true,cal:[],lug:[],qty:3,reorder:2,cost:1.5},
+    {id:"P-005",type:"Spring bar",name:"Spring bars 20mm (pair)",cal:[],lug:["20mm"],qty:8,reorder:5,cost:2},
+    {id:"P-006",type:"Spring bar",name:"Spring bars 22mm (pair)",cal:[],lug:["22mm"],qty:6,reorder:5,cost:2},
+    {id:"P-007",type:"Mainspring",name:"Mainspring for Omega 1120",cal:["Omega 1120"],lug:[],qty:1,reorder:1,cost:38},
+    {id:"P-008",type:"Crown",name:"Crown and stem, Hamilton H-50",cal:["H-50"],lug:[],qty:0,reorder:1,cost:45},
+    {id:"P-009",type:"Mainspring",name:"Mainspring for Seiko 7S26",cal:["Seiko 7S26"],lug:[],qty:2,reorder:1,cost:14},
   ],
-  watches:[
-    {sku:"W-0118",brand:"Omega",model:"Seamaster Quartz",year:1994,cond:"Very good",bp:"Box only",cost:850,ask:1450,status:"Listed on Shopify"},
-    {sku:"W-0117",brand:"Breitling",model:"Colt Automatic",year:2003,cond:"Excellent",bp:"Box and papers",cost:1600,ask:2400,status:"In stock"},
-    {sku:"W-0116",brand:"Hamilton",model:"Jazzmaster",year:2015,cond:"Good",bp:"None",cost:240,ask:395,status:"In repair"},
-    {sku:"W-0115",brand:"Seiko",model:"Presage Cocktail",year:2021,cond:"Excellent",bp:"Box and papers",cost:250,ask:375,status:"Sold"},
-    {sku:"W-0114",brand:"Bulova",model:"Lunar Pilot",year:2019,cond:"Very good",bp:"Box",cost:300,ask:450,status:"Listed on Shopify"},
+  orders:[
+    {id:"PO-2043",part:"P-003",watch:"TK0004",qty:1,unit:9,ship:5,supplier:"Crystal House",site:"crystalhouse.example",phone:"(800) 555-0110",orderNo:"CH-55120",ordered:"Dec 2, 2026",expected:"Dec 12, 2026",received:"",status:"On the way",trk:"USPS 9400 1000 0000 1234 5678 00",note:"Ordered with gasket included."},
+    {id:"PO-2042",part:"P-004",watch:"TK0005",qty:1,unit:12,ship:0,supplier:"Swiss Parts Direct",site:"swissparts.example",phone:"(800) 555-0122",orderNo:"SPD-30981",ordered:"Dec 4, 2026",expected:"Dec 9, 2026",received:"Dec 9, 2026",status:"Received",trk:"UPS 1Z 4F1 22B 03 4455 1200",note:"Genuine Omega gasket set for 2531.80."},
+    {id:"PO-2041",part:"P-007",watch:"TK0005",qty:1,unit:38,ship:6,supplier:"Watch Parts Supply Co.",site:"wpsupply.example",phone:"(800) 555-0199",orderNo:"WPS-88213",ordered:"Dec 4, 2026",expected:"Dec 8, 2026",received:"Dec 8, 2026",status:"Received",trk:"USPS 9400 1000 0000 8888 1111 00",note:""},
+    {id:"PO-2040",part:"P-002",watch:"",qty:10,unit:.9,ship:3,supplier:"Watch Parts Supply Co.",site:"wpsupply.example",phone:"(800) 555-0199",orderNo:"WPS-87760",ordered:"Nov 15, 2026",expected:"Nov 19, 2026",received:"Nov 19, 2026",status:"Received",trk:"",note:"Restock for the shelf."},
+  ],
+  bands:[
+    {id:"B-001",sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:70,cost:12,price:40,reorder:20},
+    {id:"B-002",sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:60,cost:12,price:40,reorder:20},
+    {id:"B-003",sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:40,cost:12,price:40,reorder:15},
+    {id:"B-004",sku:"BND-IL-18-NVY",style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",home:9,out:25,cost:12,price:40,reorder:15},
+    {id:"B-005",sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:26,cost:8,price:30,reorder:10},
+    {id:"B-006",sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:18,cost:5,price:22,reorder:10},
   ],
   sellers:[
     {name:"Chris M.",given:100,sold:38,returned:2,price:20,paid:480,month:14},
@@ -185,53 +265,65 @@ const S = {
     {name:"Andre P.",given:100,sold:19,returned:5,price:20,paid:260,month:6},
     {name:"Kim L.",given:100,sold:44,returned:1,price:20,paid:540,month:17},
   ],
-  clients:[
-    {id:"TK-1001",name:"Maria Lopez",phone:"(718) 555-0142",email:"maria.lopez@example.com",addr:"12 Elm St, Brooklyn, NY 11201",since:"Mar 2025",paid:610,outstanding:375,
-     watches:[{name:"Omega Seamaster 300M",detail:"Automatic · serial 8123xxxx",ticket:1042},{name:"Casio G-Shock DW5600",detail:"Quartz",ticket:1038},{name:"Citizen Eco-Drive",detail:"Traded in Nov 14 for credit",state:"Traded in"}],
-     credits:[{d:"Dec 1",why:"Used on ticket #1038 (battery)",amt:-50},{d:"Nov 14",why:"Trade-in: Citizen Eco-Drive",amt:200}],
-     charges:[{d:"Dec 5",what:"Omega estimate #1042 (approved amount pending)",amt:375,paid:false},{d:"Dec 3",what:"Diagnostic fee #1042",amt:45,paid:true},{d:"Nov 18",what:"Battery + shipping #1038",amt:35,paid:true}]},
-    {id:"TK-1002",name:"James Carter",phone:"(201) 555-0188",email:"jcarter@example.com",addr:"88 River Rd, Hoboken, NJ 07030",since:"Dec 2026",paid:45,outstanding:95,
-     watches:[{name:"Seiko SKX007",detail:"Automatic",ticket:1041}],credits:[],
-     charges:[{d:"Dec 2",what:"Crystal replacement #1041",amt:95,paid:false},{d:"Dec 1",what:"Diagnostic fee #1041",amt:45,paid:true}]},
-    {id:"TK-1003",name:"Ana Ruiz",phone:"(305) 555-0119",email:"ana.ruiz@example.com",addr:"401 Ocean Dr, Miami, FL 33139",since:"Jun 2026",paid:260,outstanding:0,
-     watches:[{name:"Bulova Accutron",detail:"Quartz",ticket:1040},{name:"Bulova Lunar Pilot",detail:"Bought from the shop Jun 2026",state:"Owned"}],credits:[],
-     charges:[{d:"Nov 29",what:"Battery and gasket #1040 + shipping",amt:80,paid:true}]},
-    {id:"TK-1004",name:"David Kim",phone:"(646) 555-0173",email:"dkim@example.com",addr:"230 W 54th St, New York, NY 10019",since:"Nov 2026",paid:45,outstanding:280,
-     watches:[{name:"Hamilton Khaki Field",detail:"Manual wind",ticket:1039},{name:"Tissot PRX",detail:"Traded in Dec 2 for credit",state:"Traded in"}],
-     credits:[{d:"Dec 2",why:"Trade-in: Tissot PRX",amt:300}],
-     charges:[{d:"Nov 28",what:"Full service estimate #1039 (awaiting approval)",amt:280,paid:false},{d:"Nov 25",what:"Diagnostic fee #1039",amt:45,paid:true}]},
-  ],
 };
-let role="login", page="";
-const BRAND=`<div class="brand"><i class="dial"></i><div>The Time <span>Keep</span></div></div>`;
-const credit=c=>c.credits.reduce((a,x)=>a+x.amt,0);
-const AV=["#a8833a","#2f7a4b","#6b4226","#1f2c4d"];
-function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#ece5d8" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#a8833a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1a17">${p}%</text></svg>`}
-function tcard(t){return `<div class="tcard"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${t.watch}</b><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div><div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div></div><div style="flex:0">${stagePill(t.stage)}</div></div>`}
+
+/* ================= Helpers ================= */
+let role="login", page="", arg="", hist=[];
 const $=s=>document.querySelector(s);
-const money=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const money=n=>"$"+Number(n).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const BRAND=`<div class="brand"><i class="dial"></i><div>The Time <span>Keep</span></div></div>`;
+const AV=["#a8833a","#2f7a4b","#6b4226","#1f2c4d"];
+const W=id=>[...S.svc,...S.stock].find(w=>w.id==id);
+const C=id=>S.clients.find(c=>c.id==id);
+const P=id=>S.parts.find(p=>p.id==id);
+const O=id=>S.orders.find(o=>o.id==id);
+const credit=c=>c.credits.reduce((a,x)=>a+x.amt,0);
+const initials=n=>n.split(" ").map(x=>x.at(0)).join("");
+const isSvc=w=>!!w.client;
+function partLine(x){
+  if(x.ref.startsWith("PO-")){const o=O(x.ref),p=P(o.part);return {name:p.name,cost:o.qty*o.unit+o.ship,src:`Ordered from ${o.supplier}`,status:o.status,order:o.id}}
+  const p=P(x.ref);return {name:p.name,cost:p.cost*x.qty,src:"From stock",status:"Used",order:""};
+}
+const partsCost=w=>(w.parts||[]).reduce((a,x)=>a+partLine(x).cost,0);
+function totals(w){const parts=partsCost(w),total=w.labor+parts;return {labor:w.labor,parts,total,discount:w.discount,due:total-w.discount}}
+const fits=(p,w)=>p.any||p.cal.includes(w.caliber)||p.lug.includes(w.lug);
+const ordersFor=w=>S.orders.filter(o=>o.watch==w.id);
+const outstanding=c=>S.svc.filter(w=>w.client==c.id&&!w.paid).reduce((a,w)=>a+totals(w).due,0);
+const watchesOf=c=>[...S.svc.filter(w=>w.client==c.id),...S.stock.filter(w=>(w.where||"").includes(c.name))];
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";e.classList.remove("show");void e.offsetWidth;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
-function stagePill(i){const c=i>=6?"p-good":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages[i]}</span>`}
+function stagePill(i){const c=i>=6?"p-good":i==5?"p-good":i==4?"p-bad":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages.at(i)}</span>`}
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
+function mini(st){return `<div class="mini">${S.stages.map((_,i)=>`<span class="${i<=st?"on":""}"></span>`).join("")}</div>`}
+function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#ece5d8" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#a8833a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1a17">${p}%</text></svg>`}
+function wcard(w){const c=C(w.client);return `<a class="tcard f" href="#" data-go="watch:${w.id}"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${w.brand} ${w.model}</b><span class="muted" style="font-size:13px">${w.id} · ${c.name}</span></div>${mini(w.stage)}</div><div style="flex:0">${stagePill(w.stage)}</div></a>`}
+function qr(seed,size=84){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;const n=21,u=size/n;let r="";
+  const fin=(x,y)=>`<rect x="${x*u}" y="${y*u}" width="${7*u}" height="${7*u}" fill="#1c1a17"/><rect x="${(x+1)*u}" y="${(y+1)*u}" width="${5*u}" height="${5*u}" fill="#fff"/><rect x="${(x+2)*u}" y="${(y+2)*u}" width="${3*u}" height="${3*u}" fill="#1c1a17"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;h=(h*1103515245+12345)>>>0;if(h%7<3)r+=`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#1c1a17"/>`}
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="background:#fff;border-radius:6px">${r}${fin(0,0)}${fin(14,0)}${fin(0,14)}</svg>`}
+const back=()=>hist.length?`<button class="back" data-back>‹ Back</button>`:"";
 
 const NAV={
-  owner:[["dash","Dashboard"],["clients","Clients"],["service","Service tickets"],["inventory","Inventory"],["sellers","Band sellers"]],
+  owner:[["dash","Dashboard"],["clients","Clients"],["watches","Watches"],["service","Service"],["inventory","Inventory"],["sellers","Band sellers"]],
   client:[["mywatch","My watches"]],
   seller:[["sdash","My bands"],["report","Report a sale"],["statement","Monthly statement"]],
 };
-const WHO={owner:"Signed in as Owner",client:"Signed in as Maria Lopez (client)",seller:"Signed in as Tasha R. (band seller)"};
+const WHO={owner:"Owner",client:"Maria Lopez",seller:"Tasha R."};
 
 function render(){
   document.querySelectorAll(".demo button").forEach(b=>b.classList.toggle("on",b.dataset.role==role));
   const h=$("#hdr");
   if(role=="login"){h.innerHTML=BRAND;$("#app").innerHTML=V.login();animate();return}
   if(!page)page=NAV[role][0][0];
-  h.innerHTML=BRAND+`<nav>${NAV[role].map(([k,l])=>`<a href="#" data-page="${k}" class="${k==page?"on":""}">${l}</a>`).join("")}</nav><div class="who">${WHO[role]} · <a href="#" data-role-link="login">Sign out</a></div>`;
-  $("#app").innerHTML=V[page]();
+  h.innerHTML=BRAND+`<nav>${NAV[role].map(([k,l])=>`<a href="#" data-page="${k}" class="${k==page?"on":""}">${l}</a>`).join("")}</nav><div class="who">${role=="owner"?`<button class="btn scan-btn" data-page="scan">⌁ Scan</button>`:""}<span>${WHO[role]}</span> · <a href="#" data-role="login">Sign out</a></div>`;
+  $("#app").innerHTML=back()+V[page]();
   window.scrollTo(0,0);
   animate();
 }
+function nav(p,a=""){if(p==page&&a==arg)return;hist.push([page,arg]);page=p;arg=a;render()}
+function goBack(){const [p,a]=hist.pop()||["",""];page=p;arg=a;render()}
+function go(r){role=r;page="";arg="";hist=[];render()}
 
+/* ================= Views ================= */
 const V={
 login:()=>`<div class="login card"><h1>Sign in</h1><p class="sub">Clients, band sellers and staff all sign in here.</p>
   <label>Email</label><input value="maria@example.com"><label>Password</label><input type="password" value="password">
@@ -241,118 +333,216 @@ login:()=>`<div class="login card"><h1>Sign in</h1><p class="sub">Clients, band 
   <p class="muted" style="font-size:13px;margin:0 0 8px">Demo: open the portal as</p>
   <div class="row"><button class="btn ghost" onclick="go('owner')">Owner</button><button class="btn ghost" onclick="go('client')">Client</button><button class="btn ghost" onclick="go('seller')">Seller</button></div></div>`,
 
-/* ---------- Owner ---------- */
+/* ---------- Owner: dashboard ---------- */
 dash:()=>{
-  const inSvc=S.tickets.filter(t=>t.stage<6), shipped=S.tickets.filter(t=>t.stage==6);
+  const inSvc=S.svc.filter(w=>w.stage<6), shipped=S.svc.filter(w=>w.stage==6), diag=S.svc.filter(w=>w.stage==2), wait=S.svc.filter(w=>w.stage==4);
   const low=[...S.bands.filter(b=>b.home<=b.reorder),...S.parts.filter(p=>p.qty<=p.reorder)];
   const out=S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0);
   const sDue=S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0), sOwed=S.sellers.reduce((a,s)=>a+s.sold*s.price,0), sPaid=S.sellers.reduce((a,s)=>a+s.paid,0);
-  const cOut=S.clients.reduce((a,c)=>a+c.outstanding,0), cCred=S.clients.reduce((a,c)=>a+credit(c),0);
-  const stock=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.watches.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
-  const box=(ico,n,l,go,tone)=>`<a class="card stat jump" href="#" ${go?`data-page="${go}"`:""}><div class="ico" ${tone?`style="background:${tone}"`:""}>${ico}</div><div class="n">${n}</div><div class="l">${l}</div></a>`;
+  const cOut=S.clients.reduce((a,c)=>a+outstanding(c),0), cCred=S.clients.reduce((a,c)=>a+credit(c),0);
+  const stock=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.stock.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
+  const box=(ico,n,l,go)=>`<a class="card stat jump" href="#" ${go?`data-page="${go}"`:""}><div class="ico">${ico}</div><div class="n">${n}</div><div class="l">${l}</div></a>`;
+  const att=[
+    {lvl:0,txt:"Seiko TK0004 is promised Dec 16 and its crystal hasn't arrived (PO-2043, expected Dec 12)",go:"order:PO-2043"},
+    {lvl:0,txt:"Hamilton TK0002 needs a crown and stem: none in stock and none ordered",go:"watch:TK0002"},
+    {lvl:0,txt:"Navy Italian leather 18mm is down to 9 (reorder at 15)",go:"inventory:"},
+    {lvl:1,txt:"David Kim hasn't answered the $240 estimate for TK0002 (5 days)",go:"client:CL-1004"},
+    {lvl:1,txt:"Maria Lopez's estimate for Omega TK0005 is waiting for approval",go:"watch:TK0005"},
+    {lvl:1,txt:"Mineral crystals 31.5mm and CR2016 batteries are below their reorder level",go:"inventory:"},
+    {lvl:2,txt:`Seller statements go out Jan 1: ${money(sDue)} due in total`,go:"sellers:"},
+    {lvl:2,txt:"Bulova TK0003 shipped by UPS on Dec 9 and is paid",go:"watch:TK0003"},
+  ];
+  const lv=[["Urgent","lv-urgent"],["This week","lv-week"],["Good to know","lv-fyi"]];
   return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
-  <h3 class="sec-label">Service</h3>
-  <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service")}${box("✉",1,"Estimates waiting on clients","service","var(--warn-soft)")}${box("✈",shipped.length,"Shipped, on the way","service")}${box("✓",3,"Delivered this month","service","var(--good-soft)")}</div>
-  <h3 class="sec-label">Money</h3>
-  <div class="grid g4">${box("$",money(1840),"Repair revenue this month")}${box("◷",money(cOut),"Clients owe you (outstanding)","clients","var(--warn-soft)")}${box("◎",money(sDue),"Sellers owe you (balance due)","sellers","var(--warn-soft)")}${box("★",money(cCred),"Store credit you owe clients","clients")}</div>
-  <h3 class="sec-label">Stock and sellers</h3>
-  <div class="grid g4">${box("▦",money(Math.round(stock)),"Stock value at cost","inventory")}${box("!",low.length,"Items running low","inventory","var(--bad-soft)")}${box("◎",out,"Bands out with "+S.sellers.length+" sellers","sellers")}${box("✓",money(sPaid)+" / "+money(sOwed),"Paid by sellers, all time","sellers")}</div>
+  <div class="zone z-svc"><h3 class="sec-label">Service</h3>
+  <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service")}${box("✉",diag.length,"Estimates waiting on clients","service")}${box("⧗",wait.length,"Waiting for parts","service")}${box("✈",shipped.length,"Shipped this month","service")}</div></div>
+  <div class="zone z-money"><h3 class="sec-label">Money</h3>
+  <div class="grid g4">${box("$",money(1840),"Repair revenue this month")}${box("◷",money(cOut),"Clients owe you (outstanding)","clients")}${box("◎",money(sDue),"Sellers owe you (balance due)","sellers")}${box("★",money(cCred),"Store credit you owe clients","clients")}</div></div>
+  <div class="zone z-stock"><h3 class="sec-label">Stock and sellers</h3>
+  <div class="grid g4">${box("▦",money(Math.round(stock)),"Stock value at cost","inventory")}${box("!",low.length,"Items running low","inventory")}${box("◎",out,"Bands out with "+S.sellers.length+" sellers","sellers")}${box("✓",money(sPaid)+" / "+money(sOwed),"Paid by sellers, all time","sellers")}</div></div>
   <div class="grid g2" style="margin-top:18px">
     <div class="card"><h2>Needs your attention</h2>
-      <div class="todo"><span class="pill p-warn">Estimate</span><div>David Kim hasn't answered the $280 estimate for his Hamilton (5 days)</div></div>
-      <div class="todo"><span class="pill p-gold">Parts</span><div>Seiko SKX007 #1041 is waiting on a 30mm crystal</div></div>
-      <div class="todo"><span class="pill p-bad">Low stock</span><div>${low.length} items at or below their reorder level</div></div>
-      <div class="todo"><span class="pill p-warn">Sellers</span><div>Seller statements go out Jan 1: ${money(sDue)} due in total</div></div>
-      <div class="todo"><span class="pill p-good">Ship</span><div>Ana Ruiz's Bulova passed quality check; print the return label</div></div></div>
-    <div class="card"><h2>Service queue</h2>${inSvc.map(tcard).join("")}</div>
+      ${lv.map(([name,cls],i)=>`<div class="lvl ${cls}"><div class="lvl-h"><i></i>${name}<span>${att.filter(a=>a.lvl==i).length}</span></div>${att.filter(a=>a.lvl==i).map(a=>`<a class="todo" href="#" data-go="${a.go}">${a.txt}<b>›</b></a>`).join("")}</div>`).join("")}</div>
+    <div class="card"><h2>Service queue</h2>${inSvc.map(wcard).join("")}</div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><div class="row"><h2 style="margin:0">Band sellers</h2><a href="#" data-page="sellers" class="right" style="font-size:13px">See all ›</a></div>
       ${S.sellers.map((s,i)=>`<div class="tcard"><div class="avatar" style="background:${AV.at(i)};width:36px;height:36px">${s.name.at(0)}</div><div style="flex:1"><b>${s.name}</b><br><span class="muted" style="font-size:13px">${s.given-s.sold-s.returned} bands on hand · ${s.sold} sold</span></div><div class="right" style="flex:0;white-space:nowrap"><b>${money(s.sold*s.price-s.paid)}</b><br><span class="muted" style="font-size:12px">balance due</span></div></div>`).join("")}</div>
     <div class="card"><div class="row"><h2 style="margin:0">Clients</h2><a href="#" data-page="clients" class="right" style="font-size:13px">See all ›</a></div>
-      ${S.clients.map(c=>`<a class="tcard jump" href="#" data-client="${c.id}"><div class="avatar" style="background:#3a3127;width:36px;height:36px;font-size:12px">${c.name.split(" ").map(x=>x.at(0)).join("")}</div><div style="flex:1"><b>${c.name}</b> <span class="muted" style="font-size:12px">${c.id}</span><br><span class="muted" style="font-size:13px">${c.watches.length} watch${c.watches.length>1?"es":""}</span></div><div class="right" style="flex:0;white-space:nowrap;font-size:13px">${c.outstanding?`<span class="pill p-warn">Owes ${money(c.outstanding)}</span>`:""} ${credit(c)?`<span class="pill p-good">Credit ${money(credit(c))}</span>`:""}</div></a>`).join("")}</div>
+      ${S.clients.map(c=>`<a class="tcard" href="#" data-go="client:${c.id}"><div class="avatar" style="background:#3a3127;width:36px;height:36px;font-size:12px">${initials(c.name)}</div><div style="flex:1"><b>${c.name}</b> <span class="muted" style="font-size:12px">${c.id}</span><br><span class="muted" style="font-size:13px">${watchesOf(c).length} watch${watchesOf(c).length==1?"":"es"}</span></div><div class="right" style="flex:0;white-space:nowrap;font-size:13px">${outstanding(c)?`<span class="pill p-warn">Owes ${money(outstanding(c))}</span>`:""} ${credit(c)?`<span class="pill p-good">Credit ${money(credit(c))}</span>`:""}</div></a>`).join("")}</div>
   </div>
   <div class="card" style="margin-top:16px"><h2>Recent activity</h2>
     <div class="feed"><span>Dec 9</span>Tasha R. reported a sale: Brown Italian leather, 20mm, $45 on Instagram</div>
-    <div class="feed"><span>Dec 9</span>Ticket #1040 Bulova Accutron shipped by UPS</div>
-    <div class="feed"><span>Dec 8</span>Ticket #1038 Casio G-Shock shipped by USPS to Maria Lopez</div>
-    <div class="feed"><span>Dec 5</span>Estimate of $420 sent to Maria Lopez for her Omega</div>
+    <div class="feed"><span>Dec 9</span>Bulova TK0003 shipped by UPS Ground to Ana Ruiz</div>
+    <div class="feed"><span>Dec 9</span>Gasket set for Omega TK0005 received (PO-2042)</div>
+    <div class="feed"><span>Dec 8</span>Casio TK0001 shipped by USPS Priority to Maria Lopez</div>
+    <div class="feed"><span>Dec 6</span>Seiko Presage TK0009 sold on Whatnot for $375</div>
     <div class="feed"><span>Dec 2</span>$300 store credit given to David Kim for a Tissot PRX trade-in</div></div>`},
 
+/* ---------- Owner: clients ---------- */
 clients:()=>`<div class="row"><div><h1>Clients</h1><p class="sub">Everyone who has sent a watch in. Click a client to open their account.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="toast('New client form would open here')">+ New client</button></div></div>
-  <input placeholder="Search by name, client ID, email or phone" style="margin-bottom:14px">
-  <div class="grid g2x">${S.clients.map(c=>`<a class="card jump" href="#" data-client="${c.id}" style="display:block"><div class="row"><div class="avatar" style="background:#3a3127;flex:0 0 44px">${c.name.split(" ").map(x=>x.at(0)).join("")}</div><div><b>${c.name}</b><br><span class="pill p-gold">${c.id}</span></div></div>
+  <div class="search"><span>⌕</span><input class="live" placeholder="Search by name, client ID, email, phone or watch ID" autofocus></div>
+  <p class="muted none" style="display:none">No clients match that search.</p>
+  <div class="grid g2x">${S.clients.map(c=>`<a class="card f" href="#" data-go="client:${c.id}" style="display:block;text-decoration:none;color:inherit" data-s="${[c.name,c.id,c.email,c.phone,c.addr,...watchesOf(c).map(w=>w.id+" "+w.brand+" "+w.model)].join(" ")}"><div class="row"><div class="avatar" style="background:#3a3127;flex:0 0 44px">${initials(c.name)}</div><div><b>${c.name}</b><br><span class="pill p-gold">${c.id}</span></div></div>
     <div class="mini-grid"><div><span>Phone</span>${c.phone}</div><div><span>Email</span>${c.email}</div><div style="grid-column:1/-1"><span>Ships to</span>${c.addr}</div></div>
-    <div class="chips">${c.watches.map(w=>`<span class="chip">⌚ ${w.name}</span>`).join("")}</div>
-    <div class="row" style="margin-top:12px;text-align:center"><div class="kv"><b>${money(c.outstanding)}</b>outstanding</div><div class="kv"><b style="color:var(--good)">${money(credit(c))}</b>store credit</div><div class="kv"><b>${money(c.paid)}</b>paid all time</div></div></a>`).join("")}</div>`,
+    <div class="chips">${watchesOf(c).map(w=>`<span class="chip">⌚ ${w.id} ${w.brand}</span>`).join("")}</div>
+    <div class="row" style="margin-top:12px;text-align:center"><div class="kv"><b>${money(outstanding(c))}</b>outstanding</div><div class="kv"><b style="color:var(--good)">${money(credit(c))}</b>store credit</div><div class="kv"><b>${money(c.paid)}</b>paid all time</div></div></a>`).join("")}</div>`,
 
-client:()=>{const c=S.clients.find(x=>x.id==window._cid)||S.clients.at(0);return `<p><a href="#" data-page="clients">‹ All clients</a></p>
+client:()=>{const c=C(arg)||S.clients.at(0);const ws=watchesOf(c);return `
   <div class="hero" style="padding:22px 26px"><div class="row"><div><h1 style="margin:0">${c.name}</h1><p class="sub">Client ${c.id} · since ${c.since}</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="toast('Edit form would open here')">Edit client</button></div></div></div>
   <div class="grid g4">
-    <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(c.outstanding)}</div><div class="l">Outstanding balance</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(outstanding(c))}</div><div class="l">Outstanding balance</div></div>
     <div class="card stat"><div class="ico" style="background:var(--good-soft)">★</div><div class="n">${money(credit(c))}</div><div class="l">Store credit available</div></div>
     <div class="card stat"><div class="ico">$</div><div class="n">${money(c.paid)}</div><div class="l">Paid all time</div></div>
-    <div class="card stat"><div class="ico">⌚</div><div class="n">${c.watches.length}</div><div class="l">Watches on account</div></div>
+    <div class="card stat"><div class="ico">⌚</div><div class="n">${ws.length}</div><div class="l">Watches on account</div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Contact</h2><div class="mini-grid"><div><span>Client ID</span>${c.id}</div><div><span>Phone</span>${c.phone}</div><div style="grid-column:1/-1"><span>Email</span>${c.email}</div></div></div>
-    <div class="card"><h2>Shipping address</h2><p style="margin:0;line-height:1.6">${c.name}<br>${c.addr.split(", ").slice(0,1)}<br>${c.addr.split(", ").slice(1).join(", ")}</p><p class="muted" style="font-size:13px;margin-bottom:0">Return shipments go here unless changed on a ticket.</p></div>
+    <div class="card"><h2>Shipping address</h2><p style="margin:0;line-height:1.6">${c.name}<br>${c.addr.split(", ").at(0)}<br>${c.addr.split(", ").slice(1).join(", ")}</p><p class="muted" style="font-size:13px;margin-bottom:0">Return shipments go here unless changed on the watch.</p></div>
   </div>
   <div class="card" style="margin-top:16px"><h2>Watches linked to this account</h2>
-    ${c.watches.map(w=>{const t=S.tickets.find(x=>x.no==w.ticket);return `<div class="tcard"><div class="w"></div><div style="flex:1"><b>${w.name}</b><br><span class="muted" style="font-size:13px">${w.detail}${t?` · ticket #${t.no}`:""}</span>${t?`<div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div>`:""}</div><div style="flex:0">${t?stagePill(t.stage):`<span class="pill">${w.state}</span>`}</div></div>`}).join("")}</div>
+    ${ws.map(w=>isSvc(w)?wcard(w):`<a class="tcard" href="#" data-go="watch:${w.id}"><div class="w"></div><div style="flex:1"><b>${w.brand} ${w.model}</b><br><span class="muted" style="font-size:13px">${w.id} · ${w.where}</span></div><span class="pill">${w.status}</span></a>`).join("")}</div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Store credit</h2><p class="muted" style="font-size:13px;margin-top:-6px">Credit from trade-ins or goodwill that the client can use on a later repair or watch.</p>
       ${c.credits.length?c.credits.map(x=>`<div class="feed"><span>${x.d}</span><div style="flex:1">${x.why}</div><b style="color:${x.amt>0?"var(--good)":"var(--bad)"}">${x.amt>0?"+":"−"}${money(Math.abs(x.amt))}</b></div>`).join(""):`<p class="muted">No store credit yet.</p>`}
       <div class="row" style="margin-top:12px"><div><label>Amount</label><input placeholder="$0"></div><div><label>Reason</label><select><option>Trade-in</option><option>Goodwill</option><option>Refund as credit</option><option>Use credit</option></select></div></div>
       <label>Note</label><input placeholder="e.g. Traded a Citizen Eco-Drive"><p><button class="btn" onclick="toast('Store credit added to ${c.name}')">Add credit</button></p></div>
     <div class="card"><h2>Balance</h2>
-      ${c.charges.map(x=>`<div class="feed"><span>${x.d}</span><div style="flex:1">${x.what}</div><b>${money(x.amt)}</b> ${x.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Due</span>`}</div>`).join("")}
-      <div class="row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div><b>Outstanding</b></div><div class="right"><b>${money(c.outstanding)}</b></div></div>
+      ${S.svc.filter(w=>w.client==c.id).map(w=>`<a class="feed" href="#" data-go="watch:${w.id}" style="text-decoration:none;color:inherit"><span>${w.recv.replace(/, \d{4}/,"")}</span><div style="flex:1">${w.brand} ${w.model} · ${w.id}</div><b>${money(totals(w).due)}</b> ${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</a>`).join("")}
+      <div class="row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div><b>Outstanding</b></div><div class="right"><b>${money(outstanding(c))}</b></div></div>
       <p><button class="btn ghost" onclick="toast('Payment form would open here')">Record a payment</button></p></div>
   </div>`},
 
-service:()=>`<div class="row"><div><h1>Service tickets</h1><p class="sub">Every watch in for repair. Clients see the same stages on their phone.</p></div><div class="right" style="flex:0"><button class="btn gold" onclick="nav('newticket')">+ Log an arrived watch</button></div></div>
-  <div class="tabs"><button class="on">All 5</button><button>Needs my action 2</button><button>Shipped 2</button></div>
-  <div class="grid g2">${S.tickets.map(t=>`<div class="card"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1"><div class="w"></div><div><b>${t.watch}</b><br><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div></div><div style="flex:0">${stagePill(t.stage)}</div></div><div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}" style="height:6px"></span>`).join("")}</div>${t.trk?`<div class="tcard" style="background:var(--good-soft);border-color:#cfe5d7;margin:0 0 10px;padding:10px 12px;font-size:13px"><div style="flex:1"><b>${t.carrier}</b> · ${t.trk}</div><a href="#" onclick="toast('Opens the ${t.carrier} tracking page');return false" style="flex:0;white-space:nowrap;color:var(--good)">Track ›</a></div>`:""}<div class="row muted" style="font-size:13px"><div>${t.svc}</div><div class="right">${money(t.est)} · due ${t.promised}</div></div></div>`).join("")}</div>`,
+/* ---------- Owner: all watches ---------- */
+watches:()=>{const all=[...S.svc,...S.stock].sort((a,b)=>a.id<b.id?-1:1);
+  const cat=w=>isSvc(w)?(w.stage==6?"shipped":"service"):w.status=="Sold"?"sold":w.status=="Traded in"?"traded":"sale";
+  const chips=[["all","All",all.length],["service","In service",all.filter(w=>cat(w)=="service").length],["shipped","Shipped back",all.filter(w=>cat(w)=="shipped").length],["sale","For sale",all.filter(w=>cat(w)=="sale").length],["traded","Traded in",all.filter(w=>cat(w)=="traded").length],["sold","Sold",all.filter(w=>cat(w)=="sold").length]];
+  return `<div class="row"><div><h1>All watches</h1><p class="sub">Every watch has its own ID, whether it's a client's watch in for service or one the shop owns.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Add a watch</button></div></div>
+  <div class="search"><span>⌕</span><input class="live" placeholder="Search by watch ID, brand, model, caliber, reference or client"></div>
+  <div class="tabs">${chips.map(([k,l,n],i)=>`<button class="${i?"":"on"}" data-cat="${k}">${l} <span class="muted">${n}</span></button>`).join("")}</div>
+  <p class="muted none" style="display:none">No watches match.</p>
+  <div class="tiles">${all.map(w=>{const c=C(w.client);const pill=isSvc(w)?stagePill(w.stage):`<span class="pill ${w.status=="Sold"?"p-good":w.status=="Traded in"?"p-warn":"p-gold"}">${w.status}</span>`;
+    return `<a class="tile f" href="#" data-go="watch:${w.id}" data-c="${cat(w)}" data-s="${[w.id,w.brand,w.model,w.caliber,w.ref,w.type,c?c.name:""].join(" ")}" style="text-decoration:none;color:inherit"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="idtag">${w.id}</span><span style="position:absolute;top:10px;right:10px">${pill}</span></div>
+      <div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.type} · ${w.caliber} · ${w.lug}</div><div class="meta" style="margin-top:6px">${c?`Client: ${c.name}`:w.where}</div>
+      <div class="counts">${isSvc(w)?`<div><b>${money(totals(w).due)}</b>${w.paid?"paid":"due"}</div><div><b>${w.recv.replace(/, \d{4}/,"")}</b>received</div>`:`<div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div>`}</div></div></a>`}).join("")}</div>`},
 
-newticket:()=>`<h1>Log a watch that arrived</h1><p class="sub">Saving this creates ticket #1043 and emails the client their login.</p>
+/* ---------- Owner: one watch ---------- */
+watch:()=>{const w=W(arg)||S.svc.at(0);const avail=S.parts.filter(p=>fits(p,w));
+  const availBox=`<div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Parts available for this watch</h2><span class="muted right" style="font-size:13px">Matched by caliber ${w.caliber} and lug width ${w.lug}</span></div>
+    <div class="tiles" style="margin-top:12px">${avail.map(p=>`<div class="tile"><div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><span class="muted right" style="font-size:12px">${p.id}</span></div><div class="t" style="margin-top:8px">${p.name}</div><div class="meta">${p.any?"Fits most watches":p.cal.includes(w.caliber)?"Fits caliber "+w.caliber:"Fits "+w.lug+" lugs"}</div>
+      <div class="row" style="margin-top:10px;align-items:center"><div style="flex:0;white-space:nowrap"><b style="font-family:Georgia,serif;font-size:20px;font-weight:normal">${p.qty}</b> <span class="muted" style="font-size:12px">in stock · ${money(p.cost)} each</span></div></div>
+      <p style="margin:10px 0 0">${p.qty?`<button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="toast('${p.name} assigned to ${w.id}. Parts cost updated.')">Assign to ${w.id}</button>`:`<button class="btn gold" style="padding:6px 12px;font-size:13px" onclick="toast('New parts order started for ${w.id}')">Order for ${w.id}</button>`}</p></div></div>`).join("")||`<p class="muted">No matching parts in inventory yet.</p>`}</div></div>`;
+  if(!isSvc(w)) return `<div class="hero" style="padding:22px 26px"><div class="row"><div><span class="idtag big">${w.id}</span><h1 style="margin:6px 0 0">${w.brand} ${w.model}</h1><p class="sub">${w.status} · ${w.where}</p></div><div class="right" style="flex:0">${qr(w.id,72)}</div></div></div>
+    <div class="grid g4">${[["Brand",w.brand],["Type",w.type],["Caliber",w.caliber],["Reference",w.ref],["Lug size",w.lug],["Year",w.year],["Condition",w.cond],["Box and papers",w.bp]].map(([k,v])=>`<div class="card field"><span>${k}</span>${v}</div>`).join("")}</div>
+    <div class="grid g4" style="margin-top:16px"><div class="card stat"><div class="ico">$</div><div class="n">${money(w.cost)}</div><div class="l">Paid / trade-in value</div></div><div class="card stat"><div class="ico">◎</div><div class="n">${money(w.ask)}</div><div class="l">Asking price</div></div><div class="card stat"><div class="ico" style="background:var(--good-soft)">↗</div><div class="n">${money(w.ask-w.cost)}</div><div class="l">Expected profit</div></div><div class="card stat"><div class="ico">⌁</div><div class="n" style="font-size:20px;padding-top:6px">${w.status}</div><div class="l">${w.where}</div></div></div>
+    ${availBox}`;
+  const c=C(w.client),t=totals(w),ords=ordersFor(w);
+  return `<div class="hero" style="padding:22px 26px"><div class="row"><div><span class="idtag big">${w.id}</span><h1 style="margin:6px 0 0">${w.brand} ${w.model}</h1><p class="sub">Client: <a href="#" data-go="client:${c.id}" style="color:#e2c78d">${c.name}</a> (${c.id}) · received ${w.recv}</p></div><div class="right" style="flex:0">${qr(w.id,72)}</div></div></div>
+  <div class="card"><div class="row"><h2 style="margin:0">Status</h2><div class="right">${stagePill(w.stage)}</div></div>${tracker(w.stage)}
+    <div class="row" style="margin-top:6px"><div><label>Change status</label><select>${S.stages.map((s,i)=>`<option ${i==w.stage?"selected":""}>${s}</option>`).join("")}</select></div><div style="flex:0;padding-top:28px"><button class="btn" onclick="toast('Status updated. ${c.name.split(" ").at(0)} gets an email.')">Save</button></div></div></div>
+  <h3 class="sec-label">Watch details</h3>
+  <div class="grid g4">${[["Watch ID",w.id],["Date received",w.recv],["Client",c.name],["Brand",w.brand],["Model",w.model],["Type",w.type],["Caliber",w.caliber],["Reference",w.ref],["Lug size",w.lug],["Serial",w.serial],["Promised by",w.promised],["Came in by",w.inbound]].map(([k,v])=>`<div class="card field"><span>${k}</span>${v}</div>`).join("")}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Cost</h2>
+      <div class="cost"><span>Labor</span><b>${money(t.labor)}</b></div>
+      <div class="cost"><span>Parts <small class="muted">(from parts assigned below)</small></span><b>${money(t.parts)}</b></div>
+      <div class="cost"><span>Total</span><b>${money(t.total)}</b></div>
+      <div class="cost"><span>Discount</span><input style="max-width:110px;text-align:right" value="${t.discount?"−"+money(t.discount):"$0"}"></div>
+      <div class="cost due"><span>Final amount due</span><b>${money(t.due)}</b></div>
+      <div class="row" style="margin-top:12px"><div>${w.paid?`<span class="pill p-good" style="font-size:14px;padding:5px 14px">Paid</span>`:`<span class="pill p-warn" style="font-size:14px;padding:5px 14px">Unpaid</span>`}</div><div class="right">${w.paid?"":`<button class="btn" onclick="toast('Marked paid')">Mark paid</button>`}</div></div></div>
+    <div class="card"><h2>Shipping</h2>
+      <div class="mini-grid"><div><span>Carrier</span>${w.carrier||"—"}</div><div><span>Service</span>${w.service||"—"}</div><div style="grid-column:1/-1"><span>Tracking number</span>${w.trk||"Not shipped yet"}</div><div><span>Date shipped</span>${w.shipped||"—"}</div><div><span>Ships to</span>${c.addr}</div></div>
+      ${w.trk?`<p><button class="btn" style="background:var(--good)" onclick="toast('Opens the ${w.carrier} tracking page')">Track package</button></p>`:`<div class="row" style="margin-top:12px"><div><label>Carrier</label><select><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Tracking number</label><input placeholder="Paste tracking"></div></div><p><button class="btn ghost" onclick="toast('Marked shipped. Tracking emailed to ${c.name.split(" ").at(0)}.')">Mark shipped</button></p>`}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Service summary</h2><textarea rows="3">${w.summary}</textarea><p class="muted" style="font-size:13px;margin-bottom:0">Work requested: ${w.work}. The client sees this summary with their estimate.</p></div>
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Parts for this watch</h2><span class="muted right" style="font-size:13px">Click an order to see where and when it was bought</span></div>
+    ${(w.parts||[]).length?(w.parts||[]).map(x=>{const l=partLine(x);return l.order?`<a class="tcard" href="#" data-go="order:${l.order}" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${l.order} · ${l.src}</span></div><span class="pill ${l.status=="Received"?"p-good":"p-warn"}">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b><b class="muted">›</b></a>`:`<div class="tcard" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${x.ref} · ${l.src}</span></div><span class="pill p-gold">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b></div>`}).join(""):`<p class="muted">No parts assigned yet.</p>`}
+    <div class="cost due" style="margin-top:10px"><span>Parts cost</span><b>${money(t.parts)}</b></div></div>
+  ${availBox}`},
+
+/* ---------- Owner: part order record ---------- */
+order:()=>{const o=O(arg)||S.orders.at(0);const p=P(o.part);const w=W(o.watch);return `
+  <div class="hero" style="padding:22px 26px"><span class="idtag big">${o.id}</span><h1 style="margin:6px 0 0">${p.name}</h1><p class="sub">Parts order · ${o.status}${w?` · for <a href="#" data-go="watch:${w.id}" style="color:#e2c78d">${w.id} ${w.brand} ${w.model}</a>`:" · shelf stock"}</p></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="ico">$</div><div class="n">${money(o.unit)}</div><div class="l">Price each</div></div>
+    <div class="card stat"><div class="ico">#</div><div class="n">${o.qty}</div><div class="l">Quantity</div></div>
+    <div class="card stat"><div class="ico">✈</div><div class="n">${money(o.ship)}</div><div class="l">Shipping</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--gold-soft)">Σ</div><div class="n">${money(o.qty*o.unit+o.ship)}</div><div class="l">Order total</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Supplier</h2><div class="mini-grid"><div style="grid-column:1/-1"><span>Ordered from</span>${o.supplier}</div><div><span>Website</span>${o.site}</div><div><span>Phone</span>${o.phone}</div><div><span>Order number</span>${o.orderNo}</div><div><span>Part</span>${p.id} · ${p.type}</div></div></div>
+    <div class="card"><h2>Dates and delivery</h2><div class="mini-grid"><div><span>Ordered</span>${o.ordered}</div><div><span>Expected</span>${o.expected}</div><div><span>Received</span>${o.received||"Not yet"}</div><div><span>Status</span>${o.status}</div><div style="grid-column:1/-1"><span>Tracking</span>${o.trk||"—"}</div></div>
+      ${o.received?"":`<p><button class="btn" onclick="toast('Marked received. Stock and the watch were updated.')">Mark received</button></p>`}</div>
+  </div>
+  ${o.note?`<div class="card" style="margin-top:16px"><h2>Notes</h2><p style="margin:0">${o.note}</p></div>`:""}
+  ${w?`<div class="card" style="margin-top:16px"><h2>Linked watch</h2>${isSvc(w)?wcard(w):""}</div>`:""}`},
+
+/* ---------- Owner: service ---------- */
+service:()=>`<div class="row"><div><h1>Service</h1><p class="sub">Every client watch in the shop. Clients see the same status on their phone.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
+  <div class="tabs"><button class="on">All ${S.svc.length}</button><button>Diagnosed ${S.svc.filter(w=>w.stage==2).length}</button><button>Waiting for parts ${S.svc.filter(w=>w.stage==4).length}</button><button>Shipped ${S.svc.filter(w=>w.stage==6).length}</button></div>
+  <div class="grid g2">${S.svc.map(w=>{const c=C(w.client),t=totals(w);return `<a class="card" href="#" data-go="watch:${w.id}" style="display:block;text-decoration:none;color:inherit"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1;background:none"><div class="w"></div><div><b>${w.brand} ${w.model}</b><br><span class="muted" style="font-size:13px">${w.id} · ${c.name}</span></div></div><div style="flex:0">${stagePill(w.stage)}</div></div>
+    <div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=w.stage?"on":""}" style="height:6px"></span>`).join("")}</div>
+    ${w.trk?`<div class="tcard" style="background:var(--good-soft);border-color:#cfe5d7;margin:0 0 10px;padding:10px 12px;font-size:13px"><div style="flex:1"><b>${w.carrier}</b> · ${w.trk}</div><span style="flex:0;white-space:nowrap;color:var(--good)">Track ›</span></div>`:""}
+    <div class="row muted" style="font-size:13px"><div>${w.type} · ${w.caliber}</div><div class="right">${money(t.due)} ${w.paid?"paid":"due"}</div></div></a>`}).join("")}</div>`,
+
+newticket:()=>`<h1>Log an arrived watch</h1><p class="sub">Saving this creates watch TK0013 and emails the client their login.</p>
   <div class="grid g2"><div class="card"><h2>Client</h2>
-   <label>Name</label><input placeholder="Full name"><div class="row"><div><label>Email</label><input placeholder="name@email.com"></div><div><label>Phone</label><input></div></div></div>
+   <label>Existing client or new</label><input placeholder="Search clients or type a new name"><div class="row"><div><label>Email</label><input placeholder="name@email.com"></div><div><label>Phone</label><input></div></div></div>
   <div class="card"><h2>Shipping</h2><div class="row"><div><label>Arrived by</label><select><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Their tracking number</label><input placeholder="9400 ..."></div></div>
-   <label>Ship it back to</label><textarea rows="2" placeholder="Street, city, state, ZIP"></textarea><div class="row"><div><label>Return shipping</label><select><option>USPS Priority, insured</option><option>UPS Ground, insured</option><option>FedEx 2Day, insured</option></select></div><div><label>Shipping charge</label><input value="$15"></div></div></div>
-  <div class="card"><h2>Watch</h2><div class="row"><div><label>Brand</label><input placeholder="Omega"></div><div><label>Model</label><input placeholder="Seamaster"></div></div>
-   <div class="row"><div><label>Serial number</label><input></div><div><label>Movement</label><select><option>Quartz</option><option>Automatic</option><option>Manual wind</option></select></div></div></div>
-  <div class="card"><h2>Work requested</h2>${["Battery","Full service","Crystal","Strap or band","Polish","Pressure test"].map(s=>`<label style="color:var(--ink)"><input type="checkbox" style="width:auto"> ${s}</label>`).join("")}</div>
-  <div class="card"><h2>Condition and terms</h2><label>Condition notes</label><textarea rows="2" placeholder="Scratches on bezel, crystal chipped at 3 o'clock"></textarea>
-   <label>Left with the watch</label><input placeholder="Box, papers, 2 extra links"><div class="row"><div><label>Diagnostic fee</label><input value="$45"></div><div><label>Warranty</label><input value="6 months from delivery"></div></div>
-   <label>Arrival photos</label><input type="file"></div></div>
-  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Ticket #1043 created. Client emailed their login.');nav('service')">Create ticket</button></p>`,
+   <label>Ship it back to</label><textarea rows="2" placeholder="Street, city, state, ZIP"></textarea></div>
+  <div class="card"><h2>Watch</h2><div class="row"><div><label>Watch ID</label><input value="TK0013" readonly></div><div><label>Date received</label><input value="Dec 10, 2026"></div></div>
+   <div class="row"><div><label>Brand</label><input placeholder="Omega"></div><div><label>Model</label><input placeholder="Seamaster"></div></div>
+   <div class="row"><div><label>Type</label><select><option>Automatic</option><option>Quartz</option><option>Mechanical</option></select></div><div><label>Caliber number</label><input placeholder="e.g. 7S26"></div></div>
+   <div class="row"><div><label>Reference number</label><input></div><div><label>Lug size</label><select><option>16mm</option><option>18mm</option><option selected>20mm</option><option>22mm</option><option>24mm</option></select></div></div></div>
+  <div class="card"><h2>Work and condition</h2>${["Battery","Full service","Crystal","Strap or band","Polish","Pressure test"].map(s=>`<label style="color:var(--ink)"><input type="checkbox" style="width:auto"> ${s}</label>`).join("")}
+   <label>Condition notes</label><textarea rows="2" placeholder="Scratches on bezel, crystal chipped at 3 o'clock"></textarea><label>Arrival photos</label><input type="file"></div></div>
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Watch TK0013 created. Client emailed their login.');goBack()">Create watch record</button></p>`,
 
+/* ---------- Owner: inventory ---------- */
 inventory:()=>{const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
-  const bandsHome=S.bands.reduce((a,b)=>a+b.home,0),bandsOut=S.bands.reduce((a,b)=>a+b.out,0),partsQty=S.parts.reduce((a,p)=>a+p.qty,0),forSale=S.watches.filter(w=>w.status!="Sold").length;
-  const value=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.watches.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
-  const head=(id,ico,title,sub)=>`<div class="sec-head" id="${id}"><div class="sec-ico">${ico}</div><div><h2 style="margin:0">${title}</h2><span class="muted" style="font-size:13px">${sub}</span></div></div>`;
-  const sc=w=>w=="Sold"?"p-good":w=="In repair"?"p-warn":"p-gold";
+  const bandsHome=S.bands.reduce((a,b)=>a+b.home,0),bandsOut=S.bands.reduce((a,b)=>a+b.out,0),partsQty=S.parts.reduce((a,p)=>a+p.qty,0),forSale=S.stock.filter(w=>w.status=="For sale").length;
+  const value=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.stock.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
+  const head=(id,ico,title,sub,btn)=>`<div class="sec-head" id="${id}"><div class="sec-ico">${ico}</div><div style="flex:1"><h2 style="margin:0">${title}</h2><span class="muted" style="font-size:13px">${sub}</span></div>${btn||""}</div>`;
   return `<div class="row"><div><h1>Inventory</h1><p class="sub">Only you can see this. Everything you own, on one page.</p></div>
-  <div class="right" style="flex:0;white-space:nowrap"><button class="btn ghost" onclick="toast('Spreadsheet import would open here')">Import spreadsheet</button></div></div>
+  <div class="right" style="flex:0;white-space:nowrap"><button class="btn ghost" data-page="scan">⌁ Scan a label</button> <button class="btn ghost" onclick="toast('Labels would print here, one QR code per item')">Print labels</button> <button class="btn ghost" onclick="toast('Spreadsheet import would open here')">Import</button></div></div>
   <div class="grid g4" style="margin-bottom:12px">
     <a class="card stat jump" href="#" data-jump="sec-bands"><div class="ico">◎</div><div class="n">${bandsHome}</div><div class="l">Bands at home · ${bandsOut} with sellers</div></a>
     <a class="card stat jump" href="#" data-jump="sec-parts"><div class="ico">⚙</div><div class="n">${partsQty}</div><div class="l">Parts on hand</div></a>
     <a class="card stat jump" href="#" data-jump="sec-watches"><div class="ico">⌚</div><div class="n">${forSale}</div><div class="l">Watches for sale</div></a>
     <div class="card stat"><div class="ico">$</div><div class="n">${money(Math.round(value))}</div><div class="l">Stock value at cost</div></div>
   </div>
-  <input placeholder="Search everything: color, brand, part, SKU" style="margin:8px 0 4px">
+  <div class="search"><span>⌕</span><input class="live" placeholder="Search everything: color, brand, part, caliber, ID"></div>
 
-  <section class="sec">${head("sec-bands","◎","Bands",`${S.bands.length} styles · ${bandsHome} at home · ${bandsOut} out with sellers`)}
-  <div class="tiles">${S.bands.map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div></div></div>`).join("")}</div></section>
+  <section class="sec">${head("sec-bands","◎","Bands",`${S.bands.length} styles · ${bandsHome} at home · ${bandsOut} out with sellers`,`<button class="btn gold" data-page="bandout">Sold or used a band</button>`)}
+  <div class="tiles">${S.bands.map(b=>`<div class="tile f" data-s="${b.color} ${b.style} ${b.w} ${b.sku}"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div><p style="margin:10px 0 0"><a href="#" data-go="bandout:${b.id}" style="font-size:13px">Record sold or used ›</a></p></div></div>`).join("")}</div></section>
 
   <section class="sec">${head("sec-parts","⚙","Parts",`${S.parts.length} items · ${S.parts.filter(p=>p.qty<=p.reorder).length} running low`)}
-  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;return `<div class="tile"><div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">Fits ${p.fits} · ${p.sku}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div></div></div>`}).join("")}</div></section>
+  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;const fitsW=[...S.svc,...S.stock].filter(w=>fits(p,w)&&!p.any).map(w=>w.id);return `<div class="tile f" data-s="${p.name} ${p.type} ${p.id} ${p.cal.join(" ")} ${p.lug.join(" ")}"><div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">${p.id} · fits ${p.any?"most watches":[...p.cal,...p.lug.map(l=>l+" lugs")].join(", ")}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div>${fitsW.length?`<div class="chips">${fitsW.map(id=>`<a class="chip" href="#" data-go="watch:${id}">${id}</a>`).join("")}</div>`:""}</div></div>`}).join("")}</div></section>
 
-  <section class="sec">${head("sec-watches","⌚","Watches",`${S.watches.length} watches · ${forSale} for sale`)}
-  <div class="tiles">${S.watches.map(w=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="pill ${sc(w.status)}" style="position:absolute;top:10px;right:10px">${w.status}</span></div><div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.year} · ${w.cond} · ${w.bp}</div><div class="counts"><div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div></div></div></div>`).join("")}</div></section>`},
+  <section class="sec">${head("sec-watches","⌚","Watches",`${S.stock.length} shop-owned · ${forSale} for sale`,`<button class="btn ghost" data-page="watches">All watches ›</button>`)}
+  <div class="tiles">${S.stock.map(w=>`<a class="tile f" href="#" data-go="watch:${w.id}" data-s="${w.id} ${w.brand} ${w.model} ${w.caliber} ${w.ref}" style="text-decoration:none;color:inherit"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="idtag">${w.id}</span><span class="pill ${w.status=="Sold"?"p-good":w.status=="Prepping"?"p-warn":"p-gold"}" style="position:absolute;top:10px;right:10px">${w.status}</span></div><div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.year} · ${w.cond} · ${w.bp}</div><div class="counts"><div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div></div></div></a>`).join("")}</div></section>`},
 
-sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed price per band sold. Sales count as soon as they're reported. Settle up monthly.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="nav('consign')">+ Give bands to a seller</button></div></div>
+bandout:()=>{const b=S.bands.find(x=>x.id==arg)||S.bands.at(0);return `<h1>Sold or used a band</h1><p class="sub">Every band that leaves home stock gets recorded here, so the count stays right.</p>
+  <div class="grid g2"><div class="card"><label>Band</label><select id="bsel">${S.bands.map(x=>`<option ${x.id==b.id?"selected":""}>${x.color} ${x.style}, ${x.w} (${x.home} at home)</option>`).join("")}</select>
+    <label>What happened to it?</label>
+    <div class="choice">${[["Sold on Whatnot","◉"],["Sold on Shopify","◉"],["Sold in person","◉"],["Put on a watch","⌚"],["Damaged or lost","✕"]].map(([l,i],k)=>`<label class="opt ${k?"":"on"}" onclick="this.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));this.classList.add('on');document.getElementById('onw').style.display=${k==3?"'block'":"'none'"}"><span>${i}</span>${l}</label>`).join("")}</div>
+    <div id="onw" style="display:none"><label>Which watch?</label><select>${[...S.svc,...S.stock].filter(w=>w.lug==b.w).map(w=>`<option>${w.id} · ${w.brand} ${w.model} (${w.lug})</option>`).join("")}<option>Other watch...</option></select></div>
+    <div class="row"><div><label>Quantity</label><input value="1"></div><div><label>Price</label><input value="${money(b.price)}"></div></div>
+    <div class="row"><div><label>Date</label><input value="Dec 10, 2026"></div><div><label>Order or show # (optional)</label><input placeholder="Whatnot order #"></div></div>
+    <p style="margin-top:16px"><button class="btn gold" onclick="toast('Recorded. ${b.color} ${b.style} ${b.w}: ${b.home} → ${b.home-1} at home.');goBack()">Record it</button></p></div>
+  <div class="card"><h2>What this does</h2><div class="tile" style="max-width:260px"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div></div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${b.sku}</div><div class="counts"><div><b>${b.home} → ${b.home-1}</b>at home</div></div></div></div>
+    <p class="muted" style="font-size:14px">Home stock goes down by the quantity. A sale is added to this month's band sales. "Put on a watch" also adds the band to that watch's record, so you know which strap went where.</p>
+    <p class="muted" style="font-size:14px">Once the Shopify link is on, Whatnot and Shopify sales will be recorded automatically and this form is only for in-person sales and straps put on watches.</p></div></div>`},
+
+scan:()=>`<h1>Scan a label</h1><p class="sub">Point your phone's camera at the QR code on a band, part bag or watch tag.</p>
+  <div class="grid g2"><div class="card" style="text-align:center"><div class="viewfinder"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="scanline"></div><div class="vf-hint">Camera view</div></div>
+    <p class="muted" style="font-size:13px">In the mockup there's no camera, so try one of these:</p>
+    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="scanSim('band')" style="flex:0;white-space:nowrap">Scan a band label</button><button class="btn ghost" onclick="scanSim('part')" style="flex:0;white-space:nowrap">Scan a part bag</button><button class="btn ghost" onclick="scanSim('watch')" style="flex:0;white-space:nowrap">Scan a watch tag</button></div></div>
+  <div class="card" id="scanres"><h2>Waiting for a scan…</h2><p class="muted">The item will show up here with one-tap actions like Mark sold, Put on a watch, or Use in a repair.</p>
+    <h3 class="sec-label">Sample labels</h3><div class="row" style="gap:18px;flex-wrap:wrap"><div class="label-card">${qr("B-001",70)}<div><b>Black Italian leather</b><br><span class="muted">20mm · BND-IL-20-BLK</span></div></div><div class="label-card">${qr("TK0007",70)}<div><b>TK0007</b><br><span class="muted">Breitling Colt</span></div></div></div></div></div>`,
+
+/* ---------- Owner: sellers ---------- */
+sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed price per band sold. Sales count as soon as they're reported. Settle up monthly.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="consign">+ Give bands to a seller</button></div></div>
   <div class="grid g4" style="margin-bottom:16px">
     <div class="card stat"><div class="ico">◎</div><div class="n">${S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0)}</div><div class="l">Bands out with sellers</div></div>
     <div class="card stat"><div class="ico">$</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price,0))}</div><div class="l">Owed to you, all time</div></div>
@@ -361,48 +551,49 @@ sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed pri
   <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100),owed=s.sold*s.price,due=owed-s.paid;return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${money(s.price)} per band · settles monthly</span></div>${ring(p)}</div>
     <div class="boxes"><div><b>${s.given}</b>bands given</div><div><b>${o}</b>on hand</div><div><b>${s.sold}</b>sold</div><div><b>${s.returned}</b>returned</div></div>
     <div class="boxes"><div><b>${money(owed)}</b>owed all time</div><div><b style="color:var(--good)">${money(s.paid)}</b>paid</div><div class="hl"><b>${money(due)}</b>balance due</div><div><b>${s.month}</b>sold in Dec</div></div></div>`}).join("")}</div>
-  <div class="card" style="margin-top:16px"><h2>Recent sales reported</h2><table>
-  <tr><td>Dec 9</td><td>Tasha R.</td><td><span class="swatch" style="background:#6b4226"></span>Italian leather, Brown, 20mm</td><td>Instagram</td><td class="num">$45</td></tr>
-  <tr><td>Dec 9</td><td>Kim L.</td><td><span class="swatch" style="background:#1b1b1b"></span>Italian leather, Black, 20mm</td><td>In person</td><td class="num">$40</td></tr>
-  <tr><td>Dec 8</td><td>Chris M.</td><td><span class="swatch" style="background:#5b6236"></span>Rubber, Olive, 22mm</td><td>Whatnot</td><td class="num">$35</td></tr></table></div>`,
+  <div class="card" style="margin-top:16px"><h2>Recent sales reported</h2>
+    <div class="feed"><span>Dec 9</span><div style="flex:1"><span class="swatch" style="background:#6b4226"></span>Tasha R. · Italian leather, Brown, 20mm · Instagram</div><b>$45</b></div>
+    <div class="feed"><span>Dec 9</span><div style="flex:1"><span class="swatch" style="background:#1b1b1b"></span>Kim L. · Italian leather, Black, 20mm · In person</div><b>$40</b></div>
+    <div class="feed"><span>Dec 8</span><div style="flex:1"><span class="swatch" style="background:#5b6236"></span>Chris M. · Rubber, Olive, 22mm · Whatnot</div><b>$35</b></div></div>`,
 
 consign:()=>`<h1>Give bands to a seller</h1><p class="sub">These bands move from home stock to the seller's count.</p>
   <div class="card"><div class="row"><div><label>Seller</label><select>${S.sellers.map(s=>`<option>${s.name}</option>`)}</select></div><div><label>Date</label><input value="Dec 10, 2026"></div></div>
   <table style="margin-top:16px"><tr><th>Band</th><th class="num">At home</th><th>Quantity to give</th><th>Seller pays per band</th></tr>
   ${S.bands.slice(0,4).map(b=>`<tr><td><span class="swatch" style="background:${b.hex}"></span>${b.style}, ${b.color}, ${b.w}</td><td class="num">${b.home}</td><td><input style="width:90px" value="${b.home>20?10:0}"></td><td><input style="width:90px" value="$20"></td></tr>`).join("")}</table>
-  <p style="margin-top:16px"><button class="btn gold" onclick="toast('20 bands recorded as given to the seller.');nav('sellers')">Record handover</button></p></div>`,
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('20 bands recorded as given to the seller.');goBack()">Record handover</button></p></div>`,
 
 /* ---------- Client ---------- */
-mywatch:()=>{const t=S.tickets[0];return `<div class="hero"><h1>Hi Maria</h1><p class="sub">Here's where your watches are. We'll email you at every step.</p></div>
-  <div class="grid g4" style="margin-bottom:16px"><div class="card stat"><div class="ico" style="background:var(--good-soft)">★</div><div class="n">${money(credit(S.clients.at(0)))}</div><div class="l">Store credit to use on your next repair</div></div><div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(S.clients.at(0).outstanding)}</div><div class="l">Balance due</div></div><div class="card stat"><div class="ico">#</div><div class="n" style="font-size:22px;padding-top:6px">TK-1001</div><div class="l">Your client ID</div></div></div>
-  <div class="card"><div class="row"><div><h2 style="margin:0">${t.watch}</h2><span class="muted">Ticket #${t.no} · arrived ${t.recv}</span></div><div class="right">${stagePill(t.stage)}</div></div>
-  ${tracker(t.stage)}
+mywatch:()=>{const me=S.clients.at(0);const w=W("TK0005"),t=totals(w),s=W("TK0001");return `<div class="hero"><h1>Hi Maria</h1><p class="sub">Here's where your watches are. We'll email you at every step.</p></div>
+  <div class="grid g4" style="margin-bottom:16px"><div class="card stat"><div class="ico" style="background:var(--good-soft)">★</div><div class="n">${money(credit(me))}</div><div class="l">Store credit to use on your next repair</div></div><div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(outstanding(me))}</div><div class="l">Balance due</div></div><div class="card stat"><div class="ico">#</div><div class="n" style="font-size:22px;padding-top:6px">${me.id}</div><div class="l">Your client ID</div></div></div>
+  <div class="card"><div class="row"><div><h2 style="margin:0">${w.brand} ${w.model}</h2><span class="muted">${w.id} · arrived ${w.recv}</span></div><div class="right">${stagePill(w.stage)}</div></div>
+  ${tracker(w.stage)}
   <div class="grid g2" style="margin-top:12px">
    <div class="card" style="background:var(--warn-soft);border-color:#ecd3ae"><h2>Your estimate is ready</h2>
-    <table><tr><td>Full service</td><td class="num">$350</td></tr><tr><td>Pressure test</td><td class="num">$25</td></tr><tr><td>Diagnostic fee (already charged)</td><td class="num">${money(t.fee)}</td></tr><tr><td><b>Total</b></td><td class="num"><b>${money(t.est)}</b></td></tr></table>
-    <p class="muted" style="font-size:13px">Estimated ready by ${t.promised}. Every repair carries a 6-month warranty.</p>
+    <p style="font-size:14px;margin-top:-4px">${w.summary}</p>
+    <div class="cost"><span>Labor</span><b>${money(t.labor)}</b></div><div class="cost"><span>Parts</span><b>${money(t.parts)}</b></div>${t.discount?`<div class="cost"><span>Discount</span><b>−${money(t.discount)}</b></div>`:""}<div class="cost due"><span>Total</span><b>${money(t.due)}</b></div>
+    <p class="muted" style="font-size:13px">Estimated ready by ${w.promised}. Every repair carries a 6-month warranty.</p>
     <div class="row"><button class="btn" onclick="toast('Thanks! The shop has been told you approved.')">Approve</button><button class="btn ghost" onclick="toast('The shop will contact you about returning the watch.')">Decline</button></div></div>
    <div class="card"><h2>Messages</h2>
-    <div class="msg shop"><b>The Time Keep</b> <small>Dec 5</small><br>The movement needs a full service; the mainspring is weak. Estimate is above.</div>
-    <div class="msg shop"><b>The Time Keep</b> <small>Dec 3</small><br>Your Seamaster arrived safely by USPS. Photos of how it arrived are attached to this ticket.</div>
+    <div class="msg shop"><b>The Time Keep</b> <small>Dec 5</small><br>The movement needs a full service; the mainspring is weak. Estimate is on the left.</div>
+    <div class="msg shop"><b>The Time Keep</b> <small>Dec 3</small><br>Your Seamaster arrived safely by USPS. Photos of how it arrived are attached.</div>
     <label>Send a message</label><textarea rows="2"></textarea><p><button class="btn ghost" onclick="toast('Message sent')">Send</button></p></div>
   </div>
   <div class="card" style="margin-top:16px;box-shadow:none"><h2>Shipping</h2><div class="row" style="align-items:flex-start;font-size:14px">
-   <div><span class="muted">You sent it</span><br>USPS · 9405 5112 0620 1234 5678 90<br><span class="muted">Delivered to us Dec 3</span></div>
-   <div><span class="muted">We'll ship it back to</span><br>Maria Lopez, 12 Elm St, Brooklyn, NY 11201<br><a href="#" onclick="toast('You could update your address here');return false">Change address</a></div>
+   <div><span class="muted">You sent it</span><br>${w.inbound}<br><span class="muted">Delivered to us ${w.recv.replace(/, \d{4}/,"")}</span></div>
+   <div><span class="muted">We'll ship it back to</span><br>${me.name}, ${me.addr}<br><a href="#" onclick="toast('You could update your address here');return false">Change address</a></div>
    <div><span class="muted">Return tracking</span><br>Appears here as soon as it ships.</div></div></div></div>
-  <div class="card" style="margin-top:16px"><div class="row"><div><h2 style="margin:0">${S.tickets[4].watch}</h2><span class="muted">Ticket #1038 · Battery · arrived Nov 18</span></div><div class="right">${stagePill(6)}</div></div>
-  ${tracker(6)}
-  <div class="card" style="background:var(--good-soft);border-color:#cfe5d7;box-shadow:none;margin-top:8px"><div class="row"><div><h2 style="margin:0">On its way back to you</h2><span class="muted">USPS Priority · 9400 1118 9922 3344 5566 77</span></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn" style="background:var(--good)" onclick="toast('Opens the USPS tracking page')">Track package</button></div></div>
+  <div class="card" style="margin-top:16px"><div class="row"><div><h2 style="margin:0">${s.brand} ${s.model}</h2><span class="muted">${s.id} · ${s.work} · arrived ${s.recv.replace(/, \d{4}/,"")}</span></div><div class="right">${stagePill(s.stage)}</div></div>
+  ${tracker(s.stage)}
+  <div class="card" style="background:var(--good-soft);border-color:#cfe5d7;box-shadow:none;margin-top:8px"><div class="row"><div><h2 style="margin:0">On its way back to you</h2><span class="muted">${s.service} · ${s.trk}</span></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn" style="background:var(--good)" onclick="toast('Opens the USPS tracking page')">Track package</button></div></div>
    <div class="stages" style="margin-top:14px">${["Label created · Dec 8","Accepted by USPS · Dec 8","In transit · Dec 9","Out for delivery","Delivered"].map((x,i)=>`<div class="stage ${i<2?"done":i==2?"now":""}"><i></i>${x}</div>`).join("")}</div>
    <p class="muted" style="font-size:13px;margin:6px 0 0">Expected Dec 11. Your 6-month warranty starts when it's delivered.</p></div></div>
-  <p class="muted" style="font-size:13px;margin-top:16px">You'll also get an email each time your watch moves to a new stage, including its tracking number when it ships.</p>`},
+  <p class="muted" style="font-size:13px;margin-top:16px">You'll also get an email each time your watch moves to a new status, including its tracking number when it ships.</p>`},
 
 /* ---------- Seller ---------- */
-sdash:()=>{const s=S.sellers[1];const o=s.given-s.sold-s.returned;return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: 21 sold.</p></div>
+sdash:()=>{const s=S.sellers.at(1);const o=s.given-s.sold-s.returned;return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: ${s.month} sold.</p></div>
   <div class="grid g4"><div class="card stat"><div class="n">${o}</div><div class="l">Bands on hand</div></div><div class="card stat"><div class="n">${s.sold}</div><div class="l">Sold all time</div></div>
   <div class="card stat"><div class="n">${s.month}</div><div class="l">Sold in December</div></div><div class="card stat"><div class="n">${money(s.month*s.price)}</div><div class="l">Due Jan 1 ($${s.price} per band)</div></div></div>
-  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right"><button class="btn gold" onclick="nav('report')">Report a sale</button></div></div>
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right"><button class="btn gold" data-page="report">Report a sale</button></div></div>
   <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","22mm",9,11,40],["Olive","Rubber","#5b6236","22mm",14,6,30]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.at(2)}"></div></div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div></div></div>`).join("")}</div></div>`},
 
 report:()=>`<h1>Report a sale</h1><p class="sub">It counts as soon as you submit it.</p>
@@ -410,7 +601,7 @@ report:()=>`<h1>Report a sale</h1><p class="sub">It counts as soon as you submit
   <div class="row"><div><label>Quantity</label><input value="1"></div><div><label>Sold for</label><input value="$40"></div></div>
   <div class="row"><div><label>Date</label><input value="Dec 10, 2026"></div><div><label>Where</label><select><option>In person</option><option>Instagram</option><option>Whatnot</option><option>eBay</option><option>Other</option></select></div></div>
   <label>Buyer name (optional)</label><input>
-  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Sale recorded. You now owe $20 more for December.');nav('sdash')">Submit sale</button></p></div>`,
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Sale recorded. You now owe $20 more for December.');goBack()">Submit sale</button></p></div>`,
 
 statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep once a month for the bands you sold.</p>
   <div class="card" style="max-width:640px"><table><tr><th>Month</th><th class="num">Bands sold</th><th class="num">Amount due</th><th class="num">Paid</th><th>Status</th></tr>
@@ -420,27 +611,46 @@ statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep on
   <p style="margin-top:14px"><button class="btn ghost" onclick="toast('A PDF statement would download here')">Download PDF</button></p></div>`,
 };
 
+function scanSim(kind){const r=$("#scanres");if(!r)return;
+  const vf=document.querySelector(".viewfinder");vf.classList.add("hit");setTimeout(()=>vf.classList.remove("hit"),700);
+  let h="";
+  if(kind=="band"){const b=S.bands.at(0);h=`<h2>Found: ${b.color} ${b.style}, ${b.w}</h2><div class="tcard"><div class="avatar" style="background:${b.hex};border-radius:10px">◎</div><div style="flex:1"><b>${b.sku}</b><br><span class="muted" style="font-size:13px">${b.home} at home · ${b.out} with sellers</span></div></div>
+    <div class="actions"><button class="btn gold" onclick="toast('Sold on Whatnot. ${b.home} → ${b.home-1} at home.')">Sold on Whatnot</button><button class="btn ghost" onclick="toast('Sold in person. ${b.home} → ${b.home-1} at home.')">Sold in person</button><button class="btn ghost" onclick="nav('bandout','${b.id}')">Put on a watch</button><button class="btn ghost" onclick="toast('Returned from seller. Home stock +1.')">Returned by seller</button></div>`}
+  if(kind=="part"){const p=S.parts.at(0);h=`<h2>Found: ${p.name}</h2><div class="tcard"><div class="pico">⚙</div><div style="flex:1"><b>${p.id}</b><br><span class="muted" style="font-size:13px">${p.qty} in stock · fits ${p.cal.join(", ")}</span></div></div>
+    <div class="actions"><button class="btn gold" onclick="toast('Used 1 on TK0003. Stock ${p.qty} → ${p.qty-1}.')">Use on a watch</button><button class="btn ghost" onclick="toast('Counted. Stock confirmed at ${p.qty}.')">Confirm count</button><button class="btn ghost" onclick="toast('Reorder started')">Reorder</button></div>`}
+  if(kind=="watch"){const w=W("TK0007");h=`<h2>Found: ${w.id} ${w.brand} ${w.model}</h2><div class="tcard"><div class="w"></div><div style="flex:1"><b>${w.status}</b><br><span class="muted" style="font-size:13px">Asking ${money(w.ask)} · ${w.where}</span></div></div>
+    <div class="actions"><button class="btn gold" onclick="toast('${w.id} marked sold on Whatnot')">Mark sold</button><button class="btn ghost" onclick="nav('watch','${w.id}')">Open watch record</button></div>`}
+  r.innerHTML=h;animate();
+}
+
+/* ================= Motion ================= */
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function animate(){if(RM)return;const app=$("#app");
-  // stagger blocks
-  let i=0;app.querySelectorAll(".hero,.sec-label,.card,.tile,.tcard,.sec,h1,.sub,.login").forEach(el=>{if(el.closest(".anim"))return;el.classList.add("anim");el.style.animationDelay=Math.min(i++*45,900)+"ms"});
-  // count up numbers
-  app.querySelectorAll(".stat .n,.counts b,.boxes b,.kv b").forEach(el=>{const txt=el.textContent;if(!/\d/.test(txt)||/TK-/.test(txt))return;const parts=txt.split(/(\d[\d,]*\.?\d*)/);const nums=parts.map(p=>/^\d/.test(p)?parseFloat(p.replace(/,/g,"")):null);const t0=performance.now(),d=900;
+  let i=0;app.querySelectorAll(".hero,.sec-label,.zone,.card,.tile,.tcard,.sec,h1,.sub,.login,.lvl").forEach(el=>{if(el.parentElement.closest(".anim"))return;el.classList.add("anim");el.style.animationDelay=Math.min(i++*40,800)+"ms"});
+  app.querySelectorAll(".stat .n,.counts b,.boxes b,.kv b").forEach(el=>{const txt=el.textContent;if(!/\d/.test(txt)||/TK|CL-|PO-|→|Dec|Nov/.test(txt))return;const parts=txt.split(/(\d[\d,]*\.?\d*)/);const nums=parts.map(p=>/^\d/.test(p)?parseFloat(p.replace(/,/g,"")):null);const t0=performance.now(),d=900;
     const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=parts.map((p,j)=>nums.at(j)==null?p:Math.round(nums.at(j)*e).toLocaleString()).join("");if(k<1)requestAnimationFrame(step);else el.textContent=txt};requestAnimationFrame(step)});
-  // grow bars
   app.querySelectorAll(".bar>div").forEach(b=>{const w=b.style.width;b.style.width="0";setTimeout(()=>b.style.width=w,250)});
-  // rings
   app.querySelectorAll(".ring circle:last-of-type").forEach(c=>{const d=c.getAttribute("stroke-dasharray");c.setAttribute("stroke-dasharray","0 999");setTimeout(()=>c.setAttribute("stroke-dasharray",d),300)});
-  // stage segments fill in order
   app.querySelectorAll(".mini").forEach(m=>m.querySelectorAll("span.on").forEach((sp,j)=>sp.style.animationDelay=(300+j*70)+"ms"));
   app.querySelectorAll(".stages").forEach(st=>st.querySelectorAll(".stage").forEach((sg,j)=>{sg.classList.add("anim");sg.style.animationDelay=(200+j*80)+"ms"}));
 }
-function go(r){role=r;page="";render()}
-function nav(p){page=p;render()}
+
+/* ================= Events ================= */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-jump],[data-client]");if(!t)return;e.preventDefault();if(t.dataset.client){window._cid=t.dataset.client;nav("client");return}if(t.dataset.jump){document.getElementById(t.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(t.dataset.role)go(t.dataset.role);else if(t.dataset.roleLink)go(t.dataset.roleLink);else if(t.dataset.page)nav(t.dataset.page);
+  const t=e.target.closest("[data-role],[data-page],[data-back],[data-go],[data-jump],[data-cat]");if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.role)return go(t.dataset.role);
+  if(t.hasAttribute("data-back"))return goBack();
+  if(t.dataset.jump)return document.getElementById(t.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});
+  if(t.dataset.cat){document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on",b==t));document.querySelectorAll("#app .f").forEach(el=>el.style.display=(t.dataset.cat=="all"||el.dataset.c==t.dataset.cat)?"":"none");return}
+  if(t.dataset.go){const [p,a]=t.dataset.go.split(":");return nav(p,a||"")}
+  if(t.dataset.page)return nav(t.dataset.page);
 });
+document.addEventListener("input",e=>{if(!e.target.classList.contains("live"))return;const q=e.target.value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll("#app .f").forEach(el=>{const hit=!q||(el.dataset.s||el.textContent).toLowerCase().includes(q);el.style.display=hit?"":"none";if(hit)shown++});
+  document.querySelectorAll("#app .sec").forEach(sec=>{const any=[...sec.querySelectorAll(".f")].some(el=>el.style.display!="none");sec.style.display=any?"":"none"});
+  const none=$("#app .none");if(none)none.style.display=shown?"none":"block";
+});
+window.addEventListener("keydown",e=>{if(e.key=="Escape"&&hist.length)goBack()});
 render();
 </script>
 </body>
