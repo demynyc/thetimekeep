@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Time Keep Portal (mockup)</title>
+<style>
+  :root{--ink:#1c1a17;--muted:#6f6a62;--line:#e4ded3;--bg:#f7f4ee;--card:#fff;--gold:#a8833a;--gold-soft:#f3ead7;--good:#2f7a4b;--good-soft:#e3f1e8;--warn:#a86412;--warn-soft:#fbeedd;--bad:#a33a2f;--bad-soft:#f8e3e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+  .demo{background:var(--ink);color:#f2ead9;font-size:13px;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .demo b{color:#e2c78d}
+  .demo button{background:transparent;border:1px solid #5b544a;color:#f2ead9;border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer}
+  .demo button.on{background:#e2c78d;color:var(--ink);border-color:#e2c78d}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.5px}
+  .brand span{color:var(--gold)}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{padding:6px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+  nav a.on{background:var(--gold-soft);color:var(--ink);font-weight:600}
+  .who{margin-left:auto;font-size:13px;color:var(--muted)}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  h1{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin:0 0 4px}
+  h2{font-size:16px;margin:0 0 12px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;gap:16px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat .n{font-size:28px;font-family:Georgia,serif}
+  .stat .l{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);padding:8px 8px}
+  td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#eee;white-space:nowrap}
+  .p-good{background:var(--good-soft);color:var(--good)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-gold{background:var(--gold-soft);color:#7a5d22}
+  .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #0002;vertical-align:-1px;margin-right:6px}
+  button.btn,.btn{background:var(--ink);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.gold{background:var(--gold)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:1}
+  .stages{display:flex;margin:18px 0 8px;overflow-x:auto}
+  .stage{flex:1;min-width:92px;text-align:center;font-size:12px;color:var(--muted);position:relative;padding-top:26px}
+  .stage:before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
+  .stage:first-child:before{left:50%} .stage:last-child:before{right:50%}
+  .stage i{position:absolute;top:0;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--line);z-index:1}
+  .stage.done{color:var(--ink)} .stage.done:before{background:var(--gold)} .stage.done i{background:var(--gold);border-color:var(--gold)}
+  .stage.now{color:var(--ink);font-weight:600} .stage.now i{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px var(--gold-soft)}
+  .stage.now:before{background:linear-gradient(90deg,var(--gold) 50%,var(--line) 50%)}
+  .msg{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:10px 0}
+  .msg.shop{border-color:var(--gold)}
+  .msg small{color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:13px}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .login{max-width:400px;margin:40px auto}
+  .muted{color:var(--muted)} .right{text-align:right}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;display:none}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  .bar>div{height:100%;background:var(--gold)}
+  html{background:var(--bg)}body{min-height:100vh;background:radial-gradient(1200px 500px at 10% -10%,#efe4cc 0,transparent 60%) fixed,var(--bg)}
+  .g2x{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+  header{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .dial{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);position:relative;flex:none}
+  .brand .dial:before,.brand .dial:after{content:"";position:absolute;left:50%;bottom:50%;width:2px;background:var(--ink);transform-origin:bottom;border-radius:2px}
+  .brand .dial:before{height:9px;transform:translateX(-50%) rotate(-50deg)}
+  .brand .dial:after{height:12px;transform:translateX(-50%) rotate(40deg)}
+  .card{border-radius:16px;box-shadow:0 1px 2px #0000000a,0 8px 24px -12px #5a46201f;border-color:#ece5d8}
+  .stat{position:relative;overflow:hidden}
+  .stat .ico{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;font-size:18px}
+  h1{font-size:32px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .tile{background:#fff;border:1px solid #ece5d8;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px #0000000a;transition:transform .15s,box-shadow .15s}
+  .tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px #5a462040}
+  .tile .top{height:86px;position:relative;display:flex;align-items:flex-end;padding:10px 12px}
+  .tile .strap{position:absolute;left:50%;top:10px;width:34px;height:66px;margin-left:-17px;border-radius:8px;box-shadow:inset 0 0 0 2px #ffffff30}
+  .tile .strap:after{content:"";position:absolute;left:6px;right:6px;top:26px;height:12px;border:2px solid #d8c49a;border-radius:3px}
+  .tile .body{padding:12px 14px}
+  .tile .t{font-weight:600}
+  .tile .meta{color:var(--muted);font-size:13px}
+  .tile .counts{display:flex;gap:14px;margin-top:10px;font-size:13px}
+  .tile .counts b{font-size:18px;font-family:Georgia,serif;display:block}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;flex:none}
+  .ring{width:64px;height:64px;flex:none}
+  .tcard{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #ece5d8;border-radius:14px;background:#fff;margin-bottom:10px}
+  .tcard .w{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 46%,var(--gold) 47% 52%,#f3ead7 53%);flex:none;box-shadow:0 2px 6px #0002}
+  .mini{display:flex;gap:3px;margin-top:6px}.mini span{height:5px;flex:1;border-radius:3px;background:var(--line)}.mini span.on{background:var(--gold)}
+  .hero{background:linear-gradient(135deg,#1f1c18,#3a3127);color:#f4ecdc;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+  .hero h1{color:#fff}.hero .sub{color:#d9ccb2;margin:0}
+  .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid #e2c78d55;box-shadow:0 0 0 18px #e2c78d14,0 0 0 40px #e2c78d0d}
+  @media(max-width:640px){main{padding:16px}header{padding:12px 16px}.who{display:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Mockup with sample data.</b> Nothing is saved. View as:
+  <button data-role="login">Login page</button>
+  <button data-role="owner">Owner</button>
+  <button data-role="client">Client</button>
+  <button data-role="seller">Band seller</button>
+</div>
+<header id="hdr"></header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const S = {
+  stages:["Received","Diagnosing","Estimate sent","Waiting on parts","In repair","Quality check","Ready for pickup","Picked up"],
+  tickets:[
+    {no:1042,client:"Maria Lopez",watch:"Omega Seamaster 300M",svc:"Full service, pressure test",stage:2,fee:45,est:420,promised:"Jan 9, 2027",recv:"Dec 3, 2026"},
+    {no:1041,client:"James Carter",watch:"Seiko SKX007",svc:"Crystal replacement",stage:4,fee:45,est:95,promised:"Dec 16, 2026",recv:"Dec 1, 2026"},
+    {no:1040,client:"Ana Ruiz",watch:"Bulova Accutron",svc:"Battery, gasket",stage:6,fee:45,est:35,promised:"Dec 10, 2026",recv:"Nov 29, 2026"},
+    {no:1039,client:"David Kim",watch:"Hamilton Khaki Field",svc:"Full service",stage:3,fee:45,est:280,promised:"Dec 30, 2026",recv:"Nov 25, 2026"},
+    {no:1038,client:"Maria Lopez",watch:"Casio G-Shock DW5600",svc:"Battery",stage:7,fee:45,est:20,promised:"Nov 20, 2026",recv:"Nov 18, 2026"},
+  ],
+  bands:[
+    {sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:120,cost:12,price:40,reorder:20},
+    {sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:96,cost:12,price:40,reorder:20},
+    {sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:64,cost:12,price:40,reorder:15},
+    {sku:"BND-IL-18-NVY",style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",home:9,out:40,cost:12,price:40,reorder:15},
+    {sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:48,cost:8,price:30,reorder:10},
+    {sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:32,cost:5,price:22,reorder:10},
+  ],
+  parts:[
+    {sku:"PRT-BAT-371",type:"Battery",name:"Renata 371 (SR920SW)",fits:"Most small quartz",qty:46,reorder:20,cost:.8},
+    {sku:"PRT-BAT-377",type:"Battery",name:"Renata 377 (SR626SW)",fits:"Seiko, Casio quartz",qty:12,reorder:20,cost:.8},
+    {sku:"PRT-CRY-30",type:"Crystal",name:"Mineral crystal 30mm",fits:"Seiko 5, SKX",qty:6,reorder:4,cost:7},
+    {sku:"PRT-GSK-KIT",type:"Gasket",name:"Case back gasket kit",fits:"Assorted",qty:3,reorder:2,cost:18},
+    {sku:"PRT-SPB-20",type:"Spring bar",name:"Spring bars 20mm (pack of 10)",fits:"20mm lugs",qty:8,reorder:5,cost:4},
+  ],
+  watches:[
+    {sku:"W-0118",brand:"Omega",model:"Seamaster Quartz",year:1994,cond:"Very good",bp:"Box only",cost:850,ask:1450,status:"Listed on Shopify"},
+    {sku:"W-0117",brand:"Breitling",model:"Colt Automatic",year:2003,cond:"Excellent",bp:"Box and papers",cost:1600,ask:2400,status:"In stock"},
+    {sku:"W-0116",brand:"Hamilton",model:"Jazzmaster",year:2015,cond:"Good",bp:"None",cost:240,ask:395,status:"In repair"},
+    {sku:"W-0115",brand:"Seiko",model:"Presage Cocktail",year:2021,cond:"Excellent",bp:"Box and papers",cost:250,ask:375,status:"Sold"},
+    {sku:"W-0114",brand:"Bulova",model:"Lunar Pilot",year:2019,cond:"Very good",bp:"Box",cost:300,ask:450,status:"Listed on Shopify"},
+  ],
+  sellers:[
+    {name:"Chris M.",given:100,sold:38,returned:2,price:20,paid:500,month:14},
+    {name:"Tasha R.",given:100,sold:52,returned:0,price:20,paid:760,month:21},
+    {name:"Andre P.",given:100,sold:19,returned:5,price:20,paid:240,month:6},
+    {name:"Kim L.",given:100,sold:44,returned:1,price:20,paid:880,month:17},
+  ],
+};
+let role="login", page="";
+const BRAND=`<div class="brand"><i class="dial"></i><div>The Time <span>Keep</span></div></div>`;
+const AV=["#a8833a","#2f7a4b","#6b4226","#1f2c4d"];
+function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#ece5d8" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#a8833a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1a17">${p}%</text></svg>`}
+function tcard(t){return `<div class="tcard"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${t.watch}</b><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div><div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div></div><div style="flex:0">${stagePill(t.stage)}</div></div>`}
+const $=s=>document.querySelector(s);
+const money=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
+function stagePill(i){const c=i>=6?"p-good":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages[i]}</span>`}
+function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
+
+const NAV={
+  owner:[["dash","Dashboard"],["service","Service tickets"],["inventory","Inventory"],["sellers","Band sellers"]],
+  client:[["mywatch","My watches"]],
+  seller:[["sdash","My bands"],["report","Report a sale"],["statement","Monthly statement"]],
+};
+const WHO={owner:"Signed in as Owner",client:"Signed in as Maria Lopez (client)",seller:"Signed in as Tasha R. (band seller)"};
+
+function render(){
+  document.querySelectorAll(".demo button").forEach(b=>b.classList.toggle("on",b.dataset.role==role));
+  const h=$("#hdr");
+  if(role=="login"){h.innerHTML=BRAND;$("#app").innerHTML=V.login();return}
+  if(!page)page=NAV[role][0][0];
+  h.innerHTML=BRAND+`<nav>${NAV[role].map(([k,l])=>`<a href="#" data-page="${k}" class="${k==page?"on":""}">${l}</a>`).join("")}</nav><div class="who">${WHO[role]} · <a href="#" data-role-link="login">Sign out</a></div>`;
+  $("#app").innerHTML=V[page]();
+  window.scrollTo(0,0);
+}
+
+const V={
+login:()=>`<div class="login card"><h1>Sign in</h1><p class="sub">Clients, band sellers and staff all sign in here.</p>
+  <label>Email</label><input value="maria@example.com"><label>Password</label><input type="password" value="password">
+  <div class="row" style="margin-top:16px"><button class="btn" onclick="go('client')">Sign in</button></div>
+  <p class="muted" style="font-size:13px;margin-top:14px"><a href="#">Forgot password?</a> · Clients get their login by email after their watch is checked in.</p>
+  <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+  <p class="muted" style="font-size:13px;margin:0 0 8px">Demo: open the portal as</p>
+  <div class="row"><button class="btn ghost" onclick="go('owner')">Owner</button><button class="btn ghost" onclick="go('client')">Client</button><button class="btn ghost" onclick="go('seller')">Seller</button></div></div>`,
+
+/* ---------- Owner ---------- */
+dash:()=>{
+  const open=S.tickets.filter(t=>t.stage<7).length;
+  const low=[...S.bands.filter(b=>b.home<=b.reorder),...S.parts.filter(p=>p.qty<=p.reorder)];
+  const out=S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0);
+  const owed=S.sellers.reduce((a,s)=>a+s.month*s.price,0);
+  return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="ico">⌚</div><div class="n">${open}</div><div class="l">Watches in service</div></div>
+    <div class="card stat"><div class="ico">✓</div><div class="n">1</div><div class="l">Ready for pickup</div></div>
+    <div class="card stat"><div class="ico">◎</div><div class="n">${out}</div><div class="l">Bands out with sellers</div></div>
+    <div class="card stat"><div class="ico">$</div><div class="n">${money(owed)}</div><div class="l">Due from sellers this month</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Service queue</h2>${S.tickets.filter(t=>t.stage<7).map(tcard).join("")}</div>
+    <div class="card"><h2>Running low <span class="pill p-bad">${low.length}</span></h2>${low.map(x=>`<div class="tcard"><div class="avatar" style="background:${x.hex||"#c9b98f"};width:36px;height:36px;border-radius:10px"></div><div style="flex:1"><b>${x.name||x.style+", "+x.color+", "+x.w}</b><div class="bar" style="margin-top:6px"><div style="width:${Math.min(100,(x.qty??x.home)/(x.reorder*2)*100)}%;background:var(--bad)"></div></div></div><div style="flex:0;white-space:nowrap" class="muted">${x.qty??x.home} left</div></div>`).join("")}
+    <p style="margin-top:12px"><button class="btn ghost" onclick="nav('inventory')">Open inventory</button></p></div>
+  </div>`},
+
+service:()=>`<div class="row"><div><h1>Service tickets</h1><p class="sub">Every watch in for repair. Clients see the same stages on their phone.</p></div><div class="right" style="flex:0"><button class="btn gold" onclick="nav('newticket')">+ Check in a watch</button></div></div>
+  <div class="tabs"><button class="on">All 5</button><button>Needs my action 2</button><button>Ready for pickup 1</button></div>
+  <div class="grid g2">${S.tickets.map(t=>`<div class="card"><div class="row"><div class="tcard" style="border:none;padding:0;margin:0;flex:1"><div class="w"></div><div><b>${t.watch}</b><br><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div></div><div style="flex:0">${stagePill(t.stage)}</div></div><div class="mini" style="margin:14px 0 10px">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}" style="height:6px"></span>`).join("")}</div><div class="row muted" style="font-size:13px"><div>${t.svc}</div><div class="right">${money(t.est)} · due ${t.promised}</div></div></div>`).join("")}</div>`,
+
+newticket:()=>`<h1>Check in a watch</h1><p class="sub">Saving this creates ticket #1043 and emails the client their login.</p>
+  <div class="grid g2"><div class="card"><h2>Client</h2>
+   <label>Name</label><input placeholder="Full name"><div class="row"><div><label>Email</label><input placeholder="name@email.com"></div><div><label>Phone</label><input></div></div></div>
+  <div class="card"><h2>Watch</h2><div class="row"><div><label>Brand</label><input placeholder="Omega"></div><div><label>Model</label><input placeholder="Seamaster"></div></div>
+   <div class="row"><div><label>Serial number</label><input></div><div><label>Movement</label><select><option>Quartz</option><option>Automatic</option><option>Manual wind</option></select></div></div></div>
+  <div class="card"><h2>Work requested</h2>${["Battery","Full service","Crystal","Strap or band","Polish","Pressure test"].map(s=>`<label style="color:var(--ink)"><input type="checkbox" style="width:auto"> ${s}</label>`).join("")}</div>
+  <div class="card"><h2>Condition and terms</h2><label>Condition notes</label><textarea rows="2" placeholder="Scratches on bezel, crystal chipped at 3 o'clock"></textarea>
+   <label>Left with the watch</label><input placeholder="Box, papers, 2 extra links"><div class="row"><div><label>Diagnostic fee</label><input value="$45"></div><div><label>Warranty</label><input value="6 months from pickup"></div></div>
+   <label>Check-in photos</label><input type="file"></div></div>
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Ticket #1043 created. Client emailed their login.');nav('service')">Create ticket</button></p>`,
+
+inventory:()=>{setTimeout(()=>invTab(window._inv||"bands"));return `<div class="row"><div><h1>Inventory</h1><p class="sub">Only you can see this. Stock is kept at home; bands with sellers are counted separately.</p></div>
+  <div class="right" style="flex:0;white-space:nowrap"><button class="btn ghost" onclick="toast('Spreadsheet import would open here')">Import spreadsheet</button></div></div>
+  <div class="tabs"><button data-inv="bands">Bands</button><button data-inv="parts">Parts</button><button data-inv="watches">Watches</button></div><div id="inv"></div>`},
+
+sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed price per band sold. Sales count as soon as they're reported. Settle up monthly.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="nav('consign')">+ Give bands to a seller</button></div></div>
+  <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100);return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${o} bands on hand · ${s.returned} returned</span></div>${ring(p)}</div><div class="row" style="margin-top:14px;text-align:center"><div><div style="font-family:Georgia,serif;font-size:22px">${s.sold}</div><div class="muted" style="font-size:12px">sold of ${s.given}</div></div><div><div style="font-family:Georgia,serif;font-size:22px">${s.month}</div><div class="muted" style="font-size:12px">sold in Dec</div></div><div><div style="font-family:Georgia,serif;font-size:22px;color:var(--gold)">${money(s.month*s.price)}</div><div class="muted" style="font-size:12px">due Jan 1</div></div></div></div>`}).join("")}</div>
+  <div class="card" style="margin-top:16px"><h2>Recent sales reported</h2><table>
+  <tr><td>Dec 9</td><td>Tasha R.</td><td><span class="swatch" style="background:#6b4226"></span>Italian leather, Brown, 20mm</td><td>Instagram</td><td class="num">$45</td></tr>
+  <tr><td>Dec 9</td><td>Kim L.</td><td><span class="swatch" style="background:#1b1b1b"></span>Italian leather, Black, 20mm</td><td>In person</td><td class="num">$40</td></tr>
+  <tr><td>Dec 8</td><td>Chris M.</td><td><span class="swatch" style="background:#5b6236"></span>Rubber, Olive, 22mm</td><td>Whatnot</td><td class="num">$35</td></tr></table></div>`,
+
+consign:()=>`<h1>Give bands to a seller</h1><p class="sub">These bands move from home stock to the seller's count.</p>
+  <div class="card"><div class="row"><div><label>Seller</label><select>${S.sellers.map(s=>`<option>${s.name}</option>`)}</select></div><div><label>Date</label><input value="Dec 10, 2026"></div></div>
+  <table style="margin-top:16px"><tr><th>Band</th><th class="num">At home</th><th>Quantity to give</th><th>Seller pays per band</th></tr>
+  ${S.bands.slice(0,4).map(b=>`<tr><td><span class="swatch" style="background:${b.hex}"></span>${b.style}, ${b.color}, ${b.w}</td><td class="num">${b.home}</td><td><input style="width:90px" value="${b.home>20?10:0}"></td><td><input style="width:90px" value="$20"></td></tr>`).join("")}</table>
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('20 bands recorded as given to the seller.');nav('sellers')">Record handover</button></p></div>`,
+
+/* ---------- Client ---------- */
+mywatch:()=>{const t=S.tickets[0];return `<div class="hero"><h1>Hi Maria</h1><p class="sub">Here's where your watches are. We'll email you at every step.</p></div>
+  <div class="card"><div class="row"><div><h2 style="margin:0">${t.watch}</h2><span class="muted">Ticket #${t.no} · checked in ${t.recv}</span></div><div class="right">${stagePill(t.stage)}</div></div>
+  ${tracker(t.stage)}
+  <div class="grid g2" style="margin-top:12px">
+   <div class="card" style="background:var(--warn-soft);border-color:#ecd3ae"><h2>Your estimate is ready</h2>
+    <table><tr><td>Full service</td><td class="num">$350</td></tr><tr><td>Pressure test</td><td class="num">$25</td></tr><tr><td>Diagnostic fee (already charged)</td><td class="num">${money(t.fee)}</td></tr><tr><td><b>Total</b></td><td class="num"><b>${money(t.est)}</b></td></tr></table>
+    <p class="muted" style="font-size:13px">Estimated ready by ${t.promised}. Every repair carries a 6-month warranty.</p>
+    <div class="row"><button class="btn" onclick="toast('Thanks! The shop has been told you approved.')">Approve</button><button class="btn ghost" onclick="toast('The shop will contact you about returning the watch.')">Decline</button></div></div>
+   <div class="card"><h2>Messages</h2>
+    <div class="msg shop"><b>The Time Keep</b> <small>Dec 5</small><br>The movement needs a full service; the mainspring is weak. Estimate is above.</div>
+    <div class="msg shop"><b>The Time Keep</b> <small>Dec 3</small><br>Got your Seamaster. Photos at check-in are attached to this ticket.</div>
+    <label>Send a message</label><textarea rows="2"></textarea><p><button class="btn ghost" onclick="toast('Message sent')">Send</button></p></div>
+  </div></div>
+  <div class="card" style="margin-top:16px"><div class="row"><div><h2 style="margin:0">${S.tickets[4].watch}</h2><span class="muted">Ticket #1038 · Battery</span></div><div class="right">${stagePill(7)}</div></div>
+  <p class="muted" style="margin:8px 0 0">Picked up Nov 20, 2026. Under warranty until May 20, 2027.</p></div>
+  <p class="muted" style="font-size:13px;margin-top:16px">You'll also get an email each time your watch moves to a new stage.</p>`},
+
+/* ---------- Seller ---------- */
+sdash:()=>{const s=S.sellers[1];const o=s.given-s.sold-s.returned;return `<div class="hero"><h1>Hi Tasha</h1><p class="sub">Your bands from The Time Keep. Nice month so far: 21 sold.</p></div>
+  <div class="grid g4"><div class="card stat"><div class="n">${o}</div><div class="l">Bands on hand</div></div><div class="card stat"><div class="n">${s.sold}</div><div class="l">Sold all time</div></div>
+  <div class="card stat"><div class="n">${s.month}</div><div class="l">Sold in December</div></div><div class="card stat"><div class="n">${money(s.month*s.price)}</div><div class="l">Due Jan 1 ($${s.price} per band)</div></div></div>
+  <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Bands on hand</h2><div class="right"><button class="btn gold" onclick="nav('report')">Report a sale</button></div></div>
+  <div class="tiles" style="margin-top:14px">${[["Black","Italian leather","#1b1b1b","20mm",12,18,40],["Brown","Italian leather","#6b4226","20mm",13,17,40],["Tan","Italian leather","#c19a6b","22mm",9,11,40],["Olive","Rubber","#5b6236","22mm",14,6,30]].map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.at(2)}"></div></div><div class="body"><div class="t">${b.at(0)} ${b.at(1)}</div><div class="meta">${b.at(3)} · sell for about $${b.at(6)}</div><div class="counts"><div><b>${b.at(4)}</b>on hand</div><div><b>${b.at(5)}</b>sold</div></div></div></div>`).join("")}</div></div>`},
+
+report:()=>`<h1>Report a sale</h1><p class="sub">It counts as soon as you submit it.</p>
+  <div class="card" style="max-width:520px"><label>Band</label><select><option>Italian leather, Black, 20mm (12 on hand)</option><option>Italian leather, Brown, 20mm (13 on hand)</option><option>Italian leather, Tan, 22mm (9 on hand)</option><option>Rubber, Olive, 22mm (14 on hand)</option></select>
+  <div class="row"><div><label>Quantity</label><input value="1"></div><div><label>Sold for</label><input value="$40"></div></div>
+  <div class="row"><div><label>Date</label><input value="Dec 10, 2026"></div><div><label>Where</label><select><option>In person</option><option>Instagram</option><option>Whatnot</option><option>eBay</option><option>Other</option></select></div></div>
+  <label>Buyer name (optional)</label><input>
+  <p style="margin-top:16px"><button class="btn gold" onclick="toast('Sale recorded. You now owe $20 more for December.');nav('sdash')">Submit sale</button></p></div>`,
+
+statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep once a month for the bands you sold.</p>
+  <div class="card" style="max-width:640px"><table><tr><th>Month</th><th class="num">Bands sold</th><th class="num">Amount due</th><th class="num">Paid</th><th>Status</th></tr>
+  <tr><td>December 2026</td><td class="num">21</td><td class="num">$420</td><td class="num">$0</td><td><span class="pill p-gold">Due Jan 1</span></td></tr>
+  <tr><td>November 2026</td><td class="num">19</td><td class="num">$380</td><td class="num">$380</td><td><span class="pill p-good">Paid Dec 1 · Zelle</span></td></tr>
+  <tr><td>October 2026</td><td class="num">12</td><td class="num">$240</td><td class="num">$240</td><td><span class="pill p-good">Paid Nov 2 · Cash</span></td></tr></table>
+  <p style="margin-top:14px"><button class="btn ghost" onclick="toast('A PDF statement would download here')">Download PDF</button></p></div>`,
+};
+
+function invTab(k){window._inv=k;document.querySelectorAll("[data-inv]").forEach(b=>b.classList.toggle("on",b.dataset.inv==k));const e=$("#inv");if(!e)return;
+  const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
+  if(k=="bands")e.innerHTML=`<div class="row" style="margin-bottom:14px"><input placeholder="Search color, width, style" style="max-width:280px"><select style="max-width:160px"><option>All widths</option><option>18mm</option><option>20mm</option><option>22mm</option></select><select style="max-width:180px"><option>All materials</option><option>Italian leather</option><option>Rubber</option><option>NATO</option></select></div>`;
+    e.innerHTML+=`<div class="tiles">${S.bands.map(b=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#f7f1e4,#ece2cc)"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div></div></div>`).join("")}</div>`;
+  if(k=="parts")e.innerHTML=`<div class="card"><table><tr><th>Part</th><th>Type</th><th>Fits</th><th>SKU</th><th class="num">On hand</th><th class="num">Unit cost</th><th></th></tr>${S.parts.map(p=>`<tr><td>${p.name}</td><td>${p.type}</td><td class="muted">${p.fits}</td><td class="muted">${p.sku}</td><td class="num">${p.qty}</td><td class="num">${money(p.cost)}</td><td>${lowP(p.qty,p.reorder)}</td></tr>`).join("")}</table></div>`;
+  if(k=="watches")e.innerHTML=`<div class="card"><table><tr><th>Watch</th><th class="num">Year</th><th>Condition</th><th>Box and papers</th><th class="num">Paid</th><th class="num">Asking</th><th>Status</th></tr>${S.watches.map(w=>`<tr><td>${w.brand} ${w.model}<br><span class="muted">${w.sku}</span></td><td class="num">${w.year}</td><td>${w.cond}</td><td>${w.bp}</td><td class="num">${money(w.cost)}</td><td class="num">${money(w.ask)}</td><td><span class="pill ${w.status=="Sold"?"p-good":w.status=="In repair"?"p-warn":"p-gold"}">${w.status}</span></td></tr>`).join("")}</table></div>`;
+}
+function go(r){role=r;page="";render()}
+function nav(p){page=p;render()}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-inv]");if(!t)return;e.preventDefault();
+  if(t.dataset.role)go(t.dataset.role);else if(t.dataset.roleLink)go(t.dataset.roleLink);else if(t.dataset.page)nav(t.dataset.page);else if(t.dataset.inv)invTab(t.dataset.inv);
+});
+render();
+</script>
+</body>
+</html>

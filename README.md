@@ -8,6 +8,7 @@ One web app with one database for [The Time Keep](https://www.thetimekeep.com/):
 2. **Band seller consignment**: track every band given to each seller, the sales they report, payments and balances.
 3. **Inventory** (owner only): watches, parts and bands by brand, model, color, size and material, with low-stock alerts.
 
+- **Clickable mockup:** https://demynyc.github.io/thetimekeep/
 - Full plan: [docs/PLAN.md](docs/PLAN.md)
 - Draft database: [supabase/schema.sql](supabase/schema.sql)
 - **Questions for the owner (please answer these):** [docs/PLAN.md#questions-for-the-owner](docs/PLAN.md#questions-for-the-owner)
