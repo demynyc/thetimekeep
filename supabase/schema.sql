@@ -110,7 +110,8 @@ create table product_variants (
 
 -- Watches for sale are unique items, tracked one by one
 -- Every watch gets its own record and a readable ID (TK0001, TK0002...),
--- whether it's a client's watch in for service or a watch the shop owns.
+-- For now only client watches in for service are tracked (owner_type = 'client');
+-- shop-owned watches for sale can be added later with owner_type = 'shop'.
 create sequence watch_code_seq start 1;
 create table watches (
   id              uuid primary key default gen_random_uuid(),
@@ -258,6 +259,8 @@ create table ticket_photos (
   storage_path text not null,
   caption     text,
   phase       text check (phase in ('arrival','in_progress','before_shipping')),
+  visible_to_client boolean not null default true,   -- clients see these in their portal
+  uploaded_by uuid references profiles(id),
   created_at  timestamptz not null default now()
 );
 

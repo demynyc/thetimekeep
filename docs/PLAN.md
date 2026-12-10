@@ -36,6 +36,10 @@ Login details:
 - One person can hold two roles (a seller who also brings in a watch).
 - Every change is logged with who did it and when, so disputes about counts can be settled.
 
+## Client portal
+
+When a client logs in they see, each in its own box: client ID, name, email, phone, shipping address, the watches linked to their account and how many, total billed, paid, and balance due. Store credit shows only when they have some. Each watch shows its status, the photos the owner uploads on arrival and during the work, the estimate with Approve and Decline, the service summary, messages with the shop, and tracking once it ships.
+
 ## Client accounts (owner view)
 
 Every client has an account the owner can open from the Clients page. Each item sits in its own box:
@@ -49,7 +53,7 @@ Clients see their own client ID, store credit and balance due when they log in.
 
 ## Watches
 
-Every watch gets its own record and ID, starting at TK0001, whether it's a client's watch in for service or a watch the shop owns (for sale, prepping, sold or traded in). An "All watches" page lists every one, with search and filters.
+Every client watch that comes in for service gets its own record and ID, starting at TK0001. An "All watches" page lists every one, with search and filters. Watches the shop owns or sells are out of scope for now; the database can add them later without changes.
 
 A service watch's page shows, each in its own box: watch ID, date received, client, brand, model, type (automatic, quartz or mechanical), caliber, reference, lug size, serial, promised date and how it came in. Below that:
 
