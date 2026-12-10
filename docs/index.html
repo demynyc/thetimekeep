@@ -107,6 +107,32 @@
   .sec-ico{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#e2c78d;display:grid;place-items:center;font-size:18px;flex:none}
   a.jump{text-decoration:none;color:inherit;cursor:pointer}a.jump:hover{border-color:var(--gold)}
   .wface{width:56px;height:56px;border-radius:50%;margin:0 auto 4px;position:absolute;left:50%;top:15px;margin-left:-28px;background:radial-gradient(circle,#f4ecdc 0 55%,#c9a55c 56% 64%,#3a3127 65%);box-shadow:0 4px 10px #0006}
+  /* ---------- motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
+  @keyframes tick{to{transform:translateX(-50%) rotate(310deg)}}
+  @keyframes tickh{to{transform:translateX(-50%) rotate(400deg)}}
+  @keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+  @keyframes spinface{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+  .brand .dial:after{animation:tick 60s linear infinite}
+  .brand .dial:before{animation:tickh 720s linear infinite}
+  .stage.now i{animation:pulse 1.8s ease-out infinite}
+  .bar>div,.mini span{transition:width 1s cubic-bezier(.2,.7,.2,1),background-color .4s}
+  .mini span.on{animation:rise .4s both}
+  .ring circle:last-of-type{transition:stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1)}
+  .card,.tile,.tcard{transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+  .card:hover,.tcard:hover{transform:translateY(-2px);box-shadow:0 12px 28px -14px #5a462055}
+  .stat .ico{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.stat:hover .ico{transform:scale(1.12) rotate(-6deg)}
+  .btn{transition:transform .12s,filter .2s}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+  nav a{transition:background .25s,color .25s}
+  .hero{background-size:200% 100%;animation:none}
+  .hero:after{animation:spinface 40s linear infinite}
+  .tile .strap{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.tile:hover .strap{transform:rotate(-8deg) scale(1.06)}
+  .wface{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}.tile:hover .wface{transform:rotate(25deg)}
+  .toast{transition:opacity .25s,transform .25s}
+  .toast.show{animation:rise .3s both}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
   @media(max-width:640px){main{padding:16px}header{padding:12px 16px}.who{display:none}}
 </style>
 </head>
@@ -184,7 +210,7 @@ function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0
 function tcard(t){return `<div class="tcard"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${t.watch}</b><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div><div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div></div><div style="flex:0">${stagePill(t.stage)}</div></div>`}
 const $=s=>document.querySelector(s);
 const money=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";e.classList.remove("show");void e.offsetWidth;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600)}
 function stagePill(i){const c=i>=6?"p-good":i==2?"p-warn":"p-gold";return `<span class="pill ${c}">${S.stages[i]}</span>`}
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
 
@@ -198,11 +224,12 @@ const WHO={owner:"Signed in as Owner",client:"Signed in as Maria Lopez (client)"
 function render(){
   document.querySelectorAll(".demo button").forEach(b=>b.classList.toggle("on",b.dataset.role==role));
   const h=$("#hdr");
-  if(role=="login"){h.innerHTML=BRAND;$("#app").innerHTML=V.login();return}
+  if(role=="login"){h.innerHTML=BRAND;$("#app").innerHTML=V.login();animate();return}
   if(!page)page=NAV[role][0][0];
   h.innerHTML=BRAND+`<nav>${NAV[role].map(([k,l])=>`<a href="#" data-page="${k}" class="${k==page?"on":""}">${l}</a>`).join("")}</nav><div class="who">${WHO[role]} · <a href="#" data-role-link="login">Sign out</a></div>`;
   $("#app").innerHTML=V[page]();
   window.scrollTo(0,0);
+  animate();
 }
 
 const V={
@@ -393,6 +420,21 @@ statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep on
   <p style="margin-top:14px"><button class="btn ghost" onclick="toast('A PDF statement would download here')">Download PDF</button></p></div>`,
 };
 
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function animate(){if(RM)return;const app=$("#app");
+  // stagger blocks
+  let i=0;app.querySelectorAll(".hero,.sec-label,.card,.tile,.tcard,.sec,h1,.sub,.login").forEach(el=>{if(el.closest(".anim"))return;el.classList.add("anim");el.style.animationDelay=Math.min(i++*45,900)+"ms"});
+  // count up numbers
+  app.querySelectorAll(".stat .n,.counts b,.boxes b,.kv b").forEach(el=>{const txt=el.textContent;if(!/\d/.test(txt)||/TK-/.test(txt))return;const parts=txt.split(/(\d[\d,]*\.?\d*)/);const nums=parts.map(p=>/^\d/.test(p)?parseFloat(p.replace(/,/g,"")):null);const t0=performance.now(),d=900;
+    const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=parts.map((p,j)=>nums.at(j)==null?p:Math.round(nums.at(j)*e).toLocaleString()).join("");if(k<1)requestAnimationFrame(step);else el.textContent=txt};requestAnimationFrame(step)});
+  // grow bars
+  app.querySelectorAll(".bar>div").forEach(b=>{const w=b.style.width;b.style.width="0";setTimeout(()=>b.style.width=w,250)});
+  // rings
+  app.querySelectorAll(".ring circle:last-of-type").forEach(c=>{const d=c.getAttribute("stroke-dasharray");c.setAttribute("stroke-dasharray","0 999");setTimeout(()=>c.setAttribute("stroke-dasharray",d),300)});
+  // stage segments fill in order
+  app.querySelectorAll(".mini").forEach(m=>m.querySelectorAll("span.on").forEach((sp,j)=>sp.style.animationDelay=(300+j*70)+"ms"));
+  app.querySelectorAll(".stages").forEach(st=>st.querySelectorAll(".stage").forEach((sg,j)=>{sg.classList.add("anim");sg.style.animationDelay=(200+j*80)+"ms"}));
+}
 function go(r){role=r;page="";render()}
 function nav(p){page=p;render()}
 document.addEventListener("click",e=>{
