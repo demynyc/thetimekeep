@@ -384,15 +384,13 @@ function shipReq(i,part){const r=REQS[i];const m=document.createElement("div");m
     ${!part&&r.items.some(x=>{const b=S.bands.find(y=>y.id==x.b);return (b?b.home:0)<x.qty})?`<p style="color:var(--bad);font-size:13px;margin:10px 0 0">You don't have enough of every band at home. Use "Send part" to send what you have.</p>`:""}
     <div class="cost due" style="margin-top:12px"><span>Bands in this shipment</span><b id="qsum">0</b></div>
     <h3 class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px">Shipping</h3>
-    <div class="row"><div><label>Carrier</label><select id="carr"><option>USPS</option><option>UPS</option><option>FedEx</option></select></div><div><label>Service</label><select><option>Ground Advantage</option><option>Priority Mail</option></select></div></div>
-    <label>Tracking number</label><div class="row" style="gap:8px"><input id="trk" placeholder="Paste a tracking number or generate one"><button class="btn ghost" style="flex:0;white-space:nowrap" onclick="genTrk()">Generate label</button></div>
+    <label>Carrier</label><select id="carr"><option>USPS</option><option>UPS</option></select>
+    <label>Tracking number</label><input id="trk" placeholder="Paste the tracking number">
     <p style="margin:16px 0 0;display:flex;gap:8px"><button class="btn gold" onclick="confirmShip(${i},${part})">Mark shipped</button><button class="btn ghost" onclick="document.getElementById('shipm').remove()">Cancel</button></p></div>`;
   m.onclick=()=>m.remove();document.body.appendChild(m);sumQ()}
 function stepQ(j,d,mx){const e=document.getElementById("q"+j);e.value=Math.max(0,Math.min(mx,(+e.value||0)+d));sumQ()}
 function sumQ(){const s=[...document.querySelectorAll("#shipm .qn")].reduce((a,e)=>a+(+e.value||0),0);const el=document.getElementById("qsum");if(el)el.textContent=s}
-function genTrk(){const c=document.getElementById("carr").value;const r=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join("");
-  document.getElementById("trk").value=c=="USPS"?`9400 ${r(4)} ${r(4)} ${r(4)} ${r(4)} ${r(2)}`:c=="UPS"?`1Z${r(3)}E${r(2)}${r(10)}`:r(12);toast("Label created. Print it from the label printer.")}
-function confirmShip(i,part){const r=REQS[i];const t=document.getElementById("trk").value.trim();if(!t){toast("Add a tracking number first, or tap Generate label");return}
+function confirmShip(i,part){const r=REQS[i];const t=document.getElementById("trk").value.trim();if(!t){toast("Paste the tracking number first");return}
   const c=document.getElementById("carr").value;const sent=r.items.map((x,j)=>Math.min(x.qty,+document.getElementById("q"+j).value||0));const n=sent.reduce((a,b)=>a+b,0);if(!n){toast("Pick at least one band to send");return}
   if(!part){const short=r.items.some(x=>{const b=S.bands.find(y=>y.id==x.b);return (b?b.home:0)<x.qty});if(short){toast("Not enough at home for everything. Use Send part.");return}}
   r.orig=r.orig||r.items.reduce((a,x)=>a+x.qty,0);r.items.forEach((x,j)=>{const b=S.bands.find(y=>y.id==x.b);if(b){b.home-=sent[j];b.out+=sent[j]}x.qty-=sent[j]});
