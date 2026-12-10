@@ -1,0 +1,339 @@
+-- The Time Keep portal: draft database schema (PostgreSQL / Supabase)
+-- Status: DRAFT for owner review. Not yet applied to any database.
+
+create extension if not exists "pgcrypto";
+
+-- ---------- Enums ----------
+create type user_role        as enum ('owner','staff','client','seller');
+create type product_kind     as enum ('watch','part','band');
+create type ticket_stage     as enum ('received','diagnosing','estimate_sent','waiting_parts','in_repair',
+                                      'quality_check','ready','shipped','picked_up','declined','on_hold');
+create type event_kind       as enum ('stage_change','note','message','photo');
+create type watch_status     as enum ('in_stock','in_repair','listed','on_hold','sold','consigned');
+create type movement_reason  as enum ('received','used_in_repair','sold','consigned','returned','adjusted','damaged');
+create type sale_status      as enum ('reported','confirmed','disputed');
+create type po_status        as enum ('draft','ordered','partially_received','received','cancelled');
+
+-- ---------- People ----------
+create table profiles (
+  id            uuid primary key references auth.users(id) on delete cascade,
+  full_name     text not null,
+  email         text not null unique,
+  phone         text,
+  roles         user_role[] not null default '{client}',  -- one person can hold two roles
+  address       text,
+  notes         text,
+  active        boolean not null default true,
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+
+create table clients (
+  id                  uuid primary key default gen_random_uuid(),
+  profile_id          uuid references profiles(id),
+  full_name           text not null,
+  email               text,
+  phone               text,
+  preferred_contact   text check (preferred_contact in ('email','text','call')),
+  address             text,
+  shopify_customer_id text,
+  notes               text,
+  created_at          timestamptz not null default now(),
+  updated_at          timestamptz not null default now()
+);
+
+create table sellers (
+  id                     uuid primary key default gen_random_uuid(),
+  profile_id             uuid references profiles(id),
+  display_name           text not null,
+  phone                  text,
+  payout_method          text,          -- cash, Zelle, Venmo...
+  default_commission_pct numeric(5,2),
+  start_date             date default current_date,
+  status                 text not null default 'active' check (status in ('active','paused','ended')),
+  notes                  text,
+  created_at             timestamptz not null default now(),
+  updated_at             timestamptz not null default now()
+);
+
+-- ---------- Inventory ----------
+create table suppliers (
+  id        uuid primary key default gen_random_uuid(),
+  name      text not null,
+  contact   text, email text, phone text, website text, notes text,
+  created_at timestamptz not null default now()
+);
+
+create table locations (
+  id    uuid primary key default gen_random_uuid(),
+  name  text not null unique,            -- shop drawer, safe, bench, home...
+  seller_id uuid references sellers(id)  -- set when the "location" is a seller holding consigned stock
+);
+
+create table products (
+  id                  uuid primary key default gen_random_uuid(),
+  kind                product_kind not null,
+  brand               text,
+  model               text,
+  name                text not null,
+  description         text,
+  part_type           text,       -- battery, crystal, crown, stem, gasket, spring bar, clasp, movement...
+  compatible_with     text[],     -- movements / models, e.g. {'SR920SW','371'}
+  default_cost        numeric(10,2),
+  default_price       numeric(10,2),
+  shopify_product_id  text,
+  created_at          timestamptz not null default now(),
+  updated_at          timestamptz not null default now()
+);
+
+create table product_variants (
+  id             uuid primary key default gen_random_uuid(),
+  product_id     uuid not null references products(id) on delete cascade,
+  sku            text not null unique,
+  barcode        text unique,
+  color          text,
+  size           text,            -- lug width for bands (18mm, 20mm, 22mm), part size, etc.
+  length         text,            -- band length (short / regular / long)
+  material       text,            -- Italian leather, rubber, steel, NATO...
+  buckle_color   text,
+  stitch_color   text,
+  supplier_id    uuid references suppliers(id),
+  supplier_part_number text,
+  unit_cost      numeric(10,2),
+  retail_price   numeric(10,2),
+  reorder_level  integer not null default 0,
+  active         boolean not null default true,
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now()
+);
+
+-- Watches for sale are unique items, tracked one by one
+create table watch_units (
+  id              uuid primary key default gen_random_uuid(),
+  product_id      uuid references products(id),
+  sku             text unique,
+  serial_number   text,
+  reference       text,
+  year            integer,
+  movement        text check (movement in ('quartz','automatic','manual','other')),
+  case_size_mm    numeric(4,1),
+  case_material   text,
+  dial_color      text,
+  strap           text,
+  condition_grade text,           -- e.g. new, excellent, very good, good, fair, parts
+  box_and_papers  text,
+  purchase_price  numeric(10,2),
+  purchased_from  text,
+  purchase_date   date,
+  asking_price    numeric(10,2),
+  status          watch_status not null default 'in_stock',
+  location_id     uuid references locations(id),
+  shopify_product_id text,
+  notes           text,
+  created_at      timestamptz not null default now(),
+  updated_at      timestamptz not null default now()
+);
+
+create table stock_levels (
+  variant_id  uuid not null references product_variants(id) on delete cascade,
+  location_id uuid not null references locations(id),
+  quantity    integer not null default 0,
+  primary key (variant_id, location_id)
+);
+
+create table purchase_orders (
+  id            uuid primary key default gen_random_uuid(),
+  supplier_id   uuid not null references suppliers(id),
+  order_date    date not null default current_date,
+  status        po_status not null default 'draft',
+  expected_date date,
+  received_date date,
+  notes         text,
+  created_at    timestamptz not null default now()
+);
+
+create table po_items (
+  id          uuid primary key default gen_random_uuid(),
+  po_id       uuid not null references purchase_orders(id) on delete cascade,
+  variant_id  uuid not null references product_variants(id),
+  quantity    integer not null check (quantity > 0),
+  unit_cost   numeric(10,2),
+  quantity_received integer not null default 0
+);
+
+-- ---------- Service ----------
+create table client_watches (
+  id             uuid primary key default gen_random_uuid(),
+  client_id      uuid not null references clients(id) on delete cascade,
+  brand          text, model text, reference text, serial_number text,
+  movement       text, case_size_mm numeric(4,1), case_material text,
+  dial           text, year integer, notes text,
+  created_at     timestamptz not null default now()
+);
+
+create sequence ticket_number_seq start 1001;
+
+create table service_tickets (
+  id                 uuid primary key default gen_random_uuid(),
+  ticket_number      integer not null unique default nextval('ticket_number_seq'),
+  client_id          uuid not null references clients(id),
+  client_watch_id    uuid not null references client_watches(id),
+  stage              ticket_stage not null default 'received',
+  services_requested text[],      -- battery, full service, crystal, strap, polish, pressure test...
+  condition_notes    text,
+  accessories_left   text,        -- box, papers, extra links
+  technician_notes   text,        -- internal only
+  labor_hours        numeric(5,2),
+  diagnostic_fee     numeric(10,2),
+  estimate_amount    numeric(10,2),
+  estimate_approved_at timestamptz,
+  approved_amount    numeric(10,2),
+  deposit            numeric(10,2),
+  final_price        numeric(10,2),
+  paid               boolean not null default false,
+  payment_method     text,
+  received_at        timestamptz not null default now(),
+  promised_date      date,
+  completed_at       timestamptz,
+  picked_up_at       timestamptz,
+  warranty_months    integer,
+  shipping_tracking  text,
+  created_at         timestamptz not null default now(),
+  updated_at         timestamptz not null default now()
+);
+
+create table ticket_events (
+  id                uuid primary key default gen_random_uuid(),
+  ticket_id         uuid not null references service_tickets(id) on delete cascade,
+  kind              event_kind not null,
+  from_stage        ticket_stage,
+  to_stage          ticket_stage,
+  body              text,
+  visible_to_client boolean not null default true,
+  author_id         uuid references profiles(id),
+  created_at        timestamptz not null default now()
+);
+
+create table ticket_parts (
+  id            uuid primary key default gen_random_uuid(),
+  ticket_id     uuid not null references service_tickets(id) on delete cascade,
+  variant_id    uuid not null references product_variants(id),
+  quantity      integer not null check (quantity > 0),
+  unit_cost     numeric(10,2),
+  price_charged numeric(10,2)
+);
+
+create table ticket_photos (
+  id          uuid primary key default gen_random_uuid(),
+  ticket_id   uuid not null references service_tickets(id) on delete cascade,
+  storage_path text not null,
+  caption     text,
+  phase       text check (phase in ('check_in','in_progress','completed')),
+  created_at  timestamptz not null default now()
+);
+
+-- ---------- Band sellers (consignment) ----------
+create table consignments (
+  id          uuid primary key default gen_random_uuid(),
+  seller_id   uuid not null references sellers(id),
+  given_on    date not null default current_date,
+  given_by    uuid references profiles(id),
+  status      text not null default 'open' check (status in ('open','closed')),
+  notes       text,
+  created_at  timestamptz not null default now()
+);
+
+create table consignment_items (
+  id                 uuid primary key default gen_random_uuid(),
+  consignment_id     uuid not null references consignments(id) on delete cascade,
+  variant_id         uuid not null references product_variants(id),
+  quantity_given     integer not null check (quantity_given > 0),
+  consignment_price  numeric(10,2),   -- what the seller owes per band
+  suggested_retail   numeric(10,2),
+  commission_pct     numeric(5,2),    -- alternative to a fixed consignment price
+  quantity_sold      integer not null default 0,
+  quantity_returned  integer not null default 0,
+  check (quantity_sold + quantity_returned <= quantity_given)
+);
+
+create table seller_sales (
+  id                  uuid primary key default gen_random_uuid(),
+  seller_id           uuid not null references sellers(id),
+  consignment_item_id uuid not null references consignment_items(id),
+  quantity            integer not null check (quantity > 0),
+  sale_price          numeric(10,2) not null,
+  sale_date           date not null default current_date,
+  channel             text,           -- in person, Instagram, Whatnot, eBay...
+  buyer_name          text,
+  status              sale_status not null default 'reported',
+  created_at          timestamptz not null default now()
+);
+
+create table seller_payments (
+  id         uuid primary key default gen_random_uuid(),
+  seller_id  uuid not null references sellers(id),
+  amount     numeric(10,2) not null,
+  paid_on    date not null default current_date,
+  method     text,
+  reference  text,
+  note       text,
+  created_at timestamptz not null default now()
+);
+
+-- ---------- Stock movements (every count change) ----------
+create table stock_movements (
+  id                  uuid primary key default gen_random_uuid(),
+  variant_id          uuid references product_variants(id),
+  watch_unit_id       uuid references watch_units(id),
+  location_id         uuid references locations(id),
+  quantity_change     integer not null,
+  reason              movement_reason not null,
+  ticket_id           uuid references service_tickets(id),
+  consignment_item_id uuid references consignment_items(id),
+  po_item_id          uuid references po_items(id),
+  note                text,
+  created_by          uuid references profiles(id),
+  created_at          timestamptz not null default now(),
+  check (variant_id is not null or watch_unit_id is not null)
+);
+
+-- ---------- Audit ----------
+create table audit_log (
+  id         bigserial primary key,
+  table_name text not null,
+  row_id     text not null,
+  action     text not null,
+  before     jsonb,
+  after      jsonb,
+  user_id    uuid,
+  created_at timestamptz not null default now()
+);
+
+-- ---------- Handy views ----------
+create view low_stock as
+  select v.id as variant_id, p.kind, p.brand, p.name, v.sku, v.color, v.size,
+         coalesce(sum(s.quantity),0) as on_hand, v.reorder_level
+  from product_variants v
+  join products p on p.id = v.product_id
+  left join stock_levels s on s.variant_id = v.id
+  left join locations l on l.id = s.location_id and l.seller_id is null
+  where v.active
+  group by v.id, p.kind, p.brand, p.name, v.sku, v.color, v.size, v.reorder_level
+  having coalesce(sum(s.quantity),0) <= v.reorder_level;
+
+create view seller_balances as
+  select s.id as seller_id, s.display_name,
+    coalesce((select sum(ci.quantity_given - ci.quantity_sold - ci.quantity_returned)
+              from consignment_items ci join consignments c on c.id = ci.consignment_id
+              where c.seller_id = s.id),0) as bands_out,
+    coalesce((select sum(ss.quantity * coalesce(ci.consignment_price,
+                     ss.sale_price * (1 - coalesce(ci.commission_pct,0)/100)))
+              from seller_sales ss join consignment_items ci on ci.id = ss.consignment_item_id
+              where ss.seller_id = s.id and ss.status <> 'disputed'),0) as owed_total,
+    coalesce((select sum(amount) from seller_payments sp where sp.seller_id = s.id),0) as paid_total
+  from sellers s;
+
+-- Row-level security (summary; full policies written during build):
+--   owner: everything. staff: service + inventory counts, no costs.
+--   client: only clients/client_watches/service_tickets/ticket_events(visible)/ticket_photos tied to their profile.
+--   seller: only their sellers row, consignments, consignment_items, seller_sales, seller_payments.
