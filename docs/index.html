@@ -235,6 +235,13 @@
   .st-line-h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:12px;color:var(--ink)}
   .st-line-h .dot{width:10px;height:10px;border-radius:50%;background:var(--lc)}
   .st-line-h .cnt{background:var(--soft);color:var(--muted);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500}
+    .phw{position:relative}.phw>img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .wimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .tcard .w,.pico{position:relative;overflow:hidden}
+  .sq-body{position:relative}.sq-pic{position:absolute;right:14px;top:14px;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-size:24px}
+  .sq-body .sq-name,.sq-body .sq-client{padding-right:62px}
+  .ptop{height:110px;position:relative;overflow:hidden;background:var(--soft)}.ptop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .photo-credit{font-size:11.5px;color:var(--muted);text-align:center;margin:28px 0 8px}.photo-credit a{color:var(--muted)}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #3b82f666}70%{box-shadow:0 0 0 10px #3b82f600}100%{box-shadow:0 0 0 0 #3b82f600}}
@@ -273,6 +280,7 @@
 </div>
 <header id="hdr"></header>
 <main id="app"></main>
+<p class="photo-credit">Sample watch and part photos from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, used under their free licenses. <a href="https://github.com/demynyc/thetimekeep/blob/main/docs/PHOTO-CREDITS.md" target="_blank" rel="noopener">Photo credits</a>. The real portal will use the shop's own photos.</p>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -401,7 +409,20 @@ const fits=(p,w)=>p.any||p.cal.includes(w.caliber)||p.lug.includes(w.lug);
 const ordersFor=w=>S.orders.filter(o=>o.watch==w.id);
 const paidAll=c=>S.svc.filter(w=>w.client==c.id&&w.paid).reduce((a,w)=>a+totals(w).due,0);
 const PHOTOS={front:"Front on arrival",back:"Case back",move:"Movement",detail:"Close-up"};
-function photoSvg(kind,w,big){const W2=big?640:220,H2=big?480:165,cx=W2/2,cy=H2/2,r=H2*.34;const hue=(w.id.charCodeAt(5)*37)%360;
+/* Sample photos: freely licensed files on Wikimedia Commons, loaded from Commons. Credits in docs/PHOTO-CREDITS.md. The real portal uses the shop's own photos. */
+const CM=(f,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w||640}`;
+const IMG={
+  watch:{TK0005:"Omega_Seamaster_Diving_watch.jpg",TK0004:"Seiko_SKX007.jpg",TK0003:"Bulova-96c23.jpg",TK0002:"Hamilton_Khaki_Field_Mechanical_39.jpg",TK0001:"Casio_G-Shock_DW-5600E_wristwatch.jpg"},
+  back:'Backside_(caseback)_of_an_Omega_Speedmaster_Professional_chronograph_watch_("Moon_watch").jpg',
+  move:"ETA_2801_mechanical_watch_movement.jpg",
+  detail:{TK0002:"Watch_crown_and_one_of_the_chronograph_push-buttons_on_watch_Omega_Seamaster_Diver_chronograph.jpg"},
+  part:{Battery:"Silver_oxide_batteries.jpg",Mainspring:"Watch_automatic_mainspring.jpg",Crown:"Watch_crown_and_one_of_the_chronograph_push-buttons_on_watch_Omega_Seamaster_Diver_chronograph.jpg"},
+};
+function imgFor(kind,w){if(!w||!w.id)return "";if(kind=="front")return IMG.watch[w.id]||"";if(kind=="back")return IMG.back;if(kind=="move")return IMG.move;if(kind=="detail")return (IMG.detail[w.id]||IMG.watch[w.id]||"");return ""}
+const realImg=(f,w,cls)=>f?`<img class="${cls||"real"}" src="${CM(f,w)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+const partImg=(p,cls)=>p&&IMG.part[p.type]?realImg(IMG.part[p.type],240,cls):"";
+function photoSvg(kind,w,big){return `<div class="phw">${photoSvg0(kind,w,big)}${realImg(imgFor(kind,w),big?1000:480)}</div>`}
+function photoSvg0(kind,w,big){const W2=big?640:220,H2=big?480:165,cx=W2/2,cy=H2/2,r=H2*.34;const hue=(w.id.charCodeAt(5)*37)%360;
   let inner="";
   if(kind=="front")inner=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f4ecdc" stroke="#c9a55c" stroke-width="${r*.12}"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<line x1="${cx+Math.sin(a)*r*.8}" y1="${cy-Math.cos(a)*r*.8}" x2="${cx+Math.sin(a)*r*.92}" y2="${cy-Math.cos(a)*r*.92}" stroke="#3a3127" stroke-width="${r*.04}"/>`}).join("")}<line x1="${cx}" y1="${cy}" x2="${cx+r*.35}" y2="${cy-r*.35}" stroke="#1c1a17" stroke-width="${r*.06}" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx-r*.1}" y2="${cy-r*.7}" stroke="#1c1a17" stroke-width="${r*.04}" stroke-linecap="round"/>`;
   if(kind=="back")inner=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#b9b4ab" stroke="#8d877c" stroke-width="${r*.1}"/>${[...Array(6)].map((_,k)=>{const a=k*Math.PI/3;return `<rect x="${cx+Math.sin(a)*r*.86-r*.06}" y="${cy-Math.cos(a)*r*.86-r*.1}" width="${r*.12}" height="${r*.2}" fill="#7a746a" transform="rotate(${k*60} ${cx+Math.sin(a)*r*.86} ${cy-Math.cos(a)*r*.86})"/>`}).join("")}<circle cx="${cx}" cy="${cy}" r="${r*.55}" fill="none" stroke="#9a948a" stroke-width="2"/>`;
@@ -456,7 +477,7 @@ function stagePill(i){const c=i>=6?"p-good":i==5?"p-good":i==4?"p-bad":i==2?"p-w
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
 function mini(st){return `<div class="mini">${S.stages.map((_,i)=>`<span class="${i<=st?"on":""}"></span>`).join("")}</div>`}
 function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" style="stroke:var(--line)" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" style="stroke:var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">${p}%</text></svg>`}
-function wcard(w){const c=C(w.client);return `<a class="tcard f" href="#" data-go="watch:${w.id}"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${w.brand} ${w.model}</b><span class="muted" style="font-size:13px">${w.id} · ${c.name}</span></div>${mini(w.stage)}</div><div style="flex:0">${stagePill(w.stage)}</div></a>`}
+function wcard(w){const c=C(w.client);return `<a class="tcard f" href="#" data-go="watch:${w.id}"><div class="w">${realImg(IMG.watch[w.id],160,"wimg")}</div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${w.brand} ${w.model}</b><span class="muted" style="font-size:13px">${w.id} · ${c.name}</span></div>${mini(w.stage)}</div><div style="flex:0">${stagePill(w.stage)}</div></a>`}
 function qr(seed,size=84){let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))>>>0;const n=21,u=size/n;let r="";
   const fin=(x,y)=>`<rect x="${x*u}" y="${y*u}" width="${7*u}" height="${7*u}" fill="#1c1a17"/><rect x="${(x+1)*u}" y="${(y+1)*u}" width="${5*u}" height="${5*u}" fill="#fff"/><rect x="${(x+2)*u}" y="${(y+2)*u}" width="${3*u}" height="${3*u}" fill="#1c1a17"/>`;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;h=(h*1103515245+12345)>>>0;if(h%7<3)r+=`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#1c1a17"/>`}
@@ -717,7 +738,7 @@ watch:()=>{const w=W(arg)||S.svc.at(0);const avail=S.parts.filter(p=>fits(p,w));
   <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Photos</h2><span class="muted right" style="font-size:13px">The client sees these in their portal</span></div><div style="margin-top:12px">${gallery(w,true)}</div></div>
   <div class="card" style="margin-top:16px"><h2>Service summary</h2><textarea rows="3">${w.summary}</textarea><p class="muted" style="font-size:13px;margin-bottom:0">Work requested: ${w.work}. The client sees this summary with their estimate.</p></div>
   <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Parts used for this watch</h2><span class="muted right" style="font-size:13px">Click a part to see where and when it was bought</span></div>
-    ${(w.parts||[]).length?(w.parts||[]).map(x=>{const l=partLine(x);return l.order?`<a class="tcard" href="#" data-go="order:${l.order}" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${l.order} · ${l.src}</span></div><span class="pill ${l.status=="Received"?"p-good":"p-warn"}">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b><b class="muted">›</b></a>`:`<div class="tcard" style="margin-top:10px"><div class="pico">⚙</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${x.ref} · ${l.src}</span></div><span class="pill p-gold">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b></div>`}).join(""):`<p class="muted">No parts assigned yet.</p>`}
+    ${(w.parts||[]).length?(w.parts||[]).map(x=>{const l=partLine(x);return l.order?`<a class="tcard" href="#" data-go="order:${l.order}" style="margin-top:10px"><div class="pico">⚙${partImg(l.order?P(O(l.order).part):P(x.ref),"wimg")}</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${l.order} · ${l.src}</span></div><span class="pill ${l.status=="Received"?"p-good":"p-warn"}">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b><b class="muted">›</b></a>`:`<div class="tcard" style="margin-top:10px"><div class="pico">⚙${partImg(l.order?P(O(l.order).part):P(x.ref),"wimg")}</div><div style="flex:1"><b>${l.name}</b><br><span class="muted" style="font-size:13px">${x.ref} · ${l.src}</span></div><span class="pill p-gold">${l.status}</span><b style="flex:0;min-width:70px;text-align:right">${money(l.cost)}</b></div>`}).join(""):`<p class="muted">No parts assigned yet.</p>`}
     <div class="cost due" style="margin-top:10px"><span>Parts cost</span><b>${money(t.parts)}</b></div>
     <p style="margin:12px 0 0"><button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="toast('Pick a part from inventory. Its cost is added to this watch.')">+ Add a part used</button></p></div>`},
 
@@ -751,7 +772,7 @@ service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a
   ${ws.length?S.stages.map((stn,si)=>{const rw=ws.filter(w=>w.stage==si);if(!rw.length)return "";return `<div class="st-line" style="--lc:${col[si]}"><div class="st-line-h"><span class="dot"></span>${stn}<span class="cnt">${rw.length}</span></div><div class="sq-grid">${rw.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
     return `<a href="#" class="sq" style="--lc:${col[w.stage]}" data-go="watch:${w.id}">
       <div class="sq-top">${S.stages[w.stage]}</div>
-      <div class="sq-body"><span class="sq-id">${w.id}</span>
+      <div class="sq-body">${IMG.watch[w.id]?`<div class="sq-pic">⌚${realImg(IMG.watch[w.id],200,"wimg")}</div>`:""}<span class="sq-id">${w.id}</span>
         <div class="sq-name">${w.brand} ${w.model}</div>
         <div class="sq-client">${c.name}</div>
         <div class="sq-note">${waiting?`Waiting on ${waiting}`:w.stage==6?`${w.carrier} · shipped`:w.work}</div>
@@ -790,7 +811,7 @@ inventory:()=>{const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
   <div class="tiles">${S.bands.map(b=>`<div class="tile f" data-s="${b.color} ${b.style} ${b.w} ${b.sku}"><div class="top" style="background:linear-gradient(160deg,var(--soft),var(--soft2))"><div class="strap" style="background:${b.hex}"></div>${lowP(b.home,b.reorder)}</div><div class="body"><div class="t">${b.color} ${b.style}</div><div class="meta">${b.w} · ${money(b.price)} retail · ${b.sku}</div><div class="counts"><div><b>${b.home}</b>at home</div><div><b>${b.out}</b>with sellers</div></div><p style="margin:10px 0 0"><a href="#" data-go="bandout:${b.id}" style="font-size:13px">Record sold or used ›</a></p></div></div>`).join("")}</div></section>
 
   <section class="sec">${head("sec-parts","⚙","Parts",`${S.parts.length} items · ${S.parts.filter(p=>p.qty<=p.reorder).length} running low`)}
-  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;const fitsW=[...S.svc,...S.stock].filter(w=>fits(p,w)&&!p.any).map(w=>w.id);return `<div class="tile f" data-s="${p.name} ${p.type} ${p.id} ${p.cal.join(" ")} ${p.lug.join(" ")}"><div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">${p.id} · fits ${p.any?"most watches":[...p.cal,...p.lug.map(l=>l+" lugs")].join(", ")}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div>${fitsW.length?`<div class="chips">${fitsW.map(id=>`<a class="chip" href="#" data-go="watch:${id}">${id}</a>`).join("")}</div>`:""}</div></div>`}).join("")}</div></section>`},
+  <div class="tiles">${S.parts.map(p=>{const pct=Math.min(100,p.qty/(p.reorder*3)*100),low=p.qty<=p.reorder;const fitsW=[...S.svc,...S.stock].filter(w=>fits(p,w)&&!p.any).map(w=>w.id);return `<div class="tile f" data-s="${p.name} ${p.type} ${p.id} ${p.cal.join(" ")} ${p.lug.join(" ")}">${IMG.part[p.type]?`<div class="ptop">${partImg(p,"real")}</div>`:""}<div class="body"><div class="row" style="gap:8px"><span class="pill p-gold" style="flex:0">${p.type}</span><div class="right">${lowP(p.qty,p.reorder)}</div></div><div class="t" style="margin-top:10px">${p.name}</div><div class="meta">${p.id} · fits ${p.any?"most watches":[...p.cal,...p.lug.map(l=>l+" lugs")].join(", ")}</div><div class="row" style="margin-top:12px;align-items:flex-end"><div style="font-family:Georgia,serif;font-size:26px;flex:0">${p.qty}</div><div class="muted" style="font-size:12px">on hand · reorder at ${p.reorder}</div></div><div class="bar" style="margin-top:6px"><div style="width:${pct}%;background:${low?"var(--bad)":"var(--gold)"}"></div></div>${fitsW.length?`<div class="chips">${fitsW.map(id=>`<a class="chip" href="#" data-go="watch:${id}">${id}</a>`).join("")}</div>`:""}</div></div>`}).join("")}</div></section>`},
 
 bandout:()=>{const b=S.bands.find(x=>x.id==arg)||S.bands.at(0);return `<h1>Sold or used a band</h1><p class="sub">Every band that leaves home stock gets recorded here, so the count stays right.</p>
   <div class="grid g2"><div class="card"><label>Band</label><select id="bsel">${S.bands.map(x=>`<option ${x.id==b.id?"selected":""}>${x.color} ${x.style}, ${x.w} (${x.home} at home)</option>`).join("")}</select>
