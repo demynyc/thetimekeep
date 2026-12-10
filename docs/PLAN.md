@@ -36,6 +36,17 @@ Login details:
 - One person can hold two roles (a seller who also brings in a watch).
 - Every change is logged with who did it and when, so disputes about counts can be settled.
 
+## Client accounts (owner view)
+
+Every client has an account the owner can open from the Clients page. Each item sits in its own box:
+
+- Client ID (for example TK-1001), phone, email, and default shipping address.
+- Every watch linked to the account, with its repair stage, plus watches bought from the shop or traded in.
+- Store credit: credit given for a trade-in or as goodwill, used later on a repair or a watch. Each entry shows date, amount, reason and note, and the balance is always visible.
+- Balance: every charge (diagnostic fee, repair, shipping) with paid or due, the outstanding balance, and the total paid all time.
+
+Clients see their own client ID, store credit and balance due when they log in.
+
 ## Client watch service tracking
 
 All service is by mail: clients ship their watch in, and the shop ships it back insured with tracking. Each watch that arrives gets a service ticket with a ticket number, and the client follows it through these stages from their phone:
@@ -80,7 +91,7 @@ How it works day to day:
 
 What the owner sees:
 
-- Per seller: bands out, sold this month, owed, paid, sell-through rate, oldest unsold band.
+- Per seller, each in its own box: bands given, on hand, sold, returned, owed all time, paid all time, balance due (outstanding), sold this month, sell-through rate.
 - Per band model and color: how many sit in stock, how many are out with sellers, which sellers sell it fastest.
 - A printable statement per seller per month.
 
@@ -108,12 +119,14 @@ Common to all stock:
 
 ## Database schema
 
-The database has 23 tables in five groups; every table also carries created and updated timestamps. The full SQL is in [supabase/schema.sql](../supabase/schema.sql).
+The database has 25 tables in five groups; every table also carries created and updated timestamps. The full SQL is in [supabase/schema.sql](../supabase/schema.sql).
 
 | Table | Group | Holds | Key fields |
 | --- | --- | --- | --- |
 | profiles | People | Every login | user id, full name, email, phone, roles (owner, staff, client, seller), address, notes, active |
-| clients | People | Service customers | profile id (optional), name, email, phone, preferred contact, address, Shopify customer id, notes |
+| clients | People | Service customers | client ID (TK-1001), profile id (optional), name, email, phone, preferred contact, shipping address, Shopify customer id, notes |
+| store_credit_entries | People | Store credit given and used | client, amount (+ given, − used), reason (trade-in, goodwill, refund as credit, used), ticket, traded watch, note |
+| client_payments | People | Money from clients | client, ticket, amount, date, method, reference |
 | sellers | People | Band sellers | profile id, display name, phone, payment method, start date, status, notes |
 | client_watches | Service | Watches a client owns | client id, brand, model, reference, serial, movement, case size and material, dial, year |
 | service_tickets | Service | One visit or repair job | ticket number, client, watch, stage, services requested, condition notes, accessories left, estimate, approved amount, deposit, final price, paid, received, promised, completed, shipped and delivered dates, warranty months, return address, inbound and return carrier and tracking, shipping charge |
@@ -136,6 +149,10 @@ The database has 23 tables in five groups; every table also carries created and 
 | audit_log | System | Who changed what | table, row, action, before, after, user, time |
 
 Security rules in the database: clients read only rows tied to their own client record, sellers only their own consignments, sales and payments, and only the owner reads costs, suppliers and the audit log.
+
+## Owner dashboard
+
+The owner's home page shows everything at a glance, each number in its own box: watches in service, estimates waiting on clients, shipped and on the way, delivered this month, repair revenue this month, what clients owe, what sellers owe, store credit owed to clients, stock value, items running low, bands out with sellers, and seller payments all time. Below that: a "needs your attention" list, the service queue, sellers with balances due, clients with balances and credit, and recent activity.
 
 ## Build phases
 

@@ -30,12 +30,13 @@ create table profiles (
 
 create table clients (
   id                  uuid primary key default gen_random_uuid(),
+  client_code         text not null unique,   -- shown to people, e.g. TK-1001
   profile_id          uuid references profiles(id),
   full_name           text not null,
   email               text,
   phone               text,
   preferred_contact   text check (preferred_contact in ('email','text','call')),
-  address             text,
+  shipping_address    text,               -- default return address
   shopify_customer_id text,
   notes               text,
   created_at          timestamptz not null default now(),
@@ -300,6 +301,30 @@ create table seller_payments (
   created_at timestamptz not null default now()
 );
 
+-- ---------- Client money: store credit and payments ----------
+create table store_credit_entries (
+  id            uuid primary key default gen_random_uuid(),
+  client_id     uuid not null references clients(id),
+  amount        numeric(10,2) not null,       -- + credit given, - credit used
+  reason        text not null check (reason in ('trade_in','goodwill','refund_as_credit','used','adjustment')),
+  ticket_id     uuid references service_tickets(id),   -- when credit is used on a repair
+  traded_watch_id uuid references watch_units(id),     -- the watch taken in on a trade
+  note          text,
+  created_by    uuid references profiles(id),
+  created_at    timestamptz not null default now()
+);
+
+create table client_payments (
+  id         uuid primary key default gen_random_uuid(),
+  client_id  uuid not null references clients(id),
+  ticket_id  uuid references service_tickets(id),
+  amount     numeric(10,2) not null,
+  paid_on    date not null default current_date,
+  method     text,              -- card, Zelle, PayPal, store credit...
+  reference  text,
+  created_at timestamptz not null default now()
+);
+
 -- ---------- Stock movements (every count change) ----------
 create table stock_movements (
   id                  uuid primary key default gen_random_uuid(),
@@ -341,6 +366,14 @@ create view low_stock as
   group by v.id, p.kind, p.brand, p.name, v.sku, v.color, v.size, v.reorder_level
   having coalesce(sum(s.quantity),0) <= v.reorder_level;
 
+create view client_balances as
+  select c.id as client_id, c.client_code, c.full_name,
+    coalesce((select sum(amount) from store_credit_entries e where e.client_id = c.id),0) as store_credit,
+    coalesce((select sum(coalesce(t.final_price, t.approved_amount, 0) + coalesce(t.shipping_charge,0) + t.diagnostic_fee)
+              from service_tickets t where t.client_id = c.id and t.stage <> 'declined'),0) as billed_total,
+    coalesce((select sum(amount) from client_payments p where p.client_id = c.id),0) as paid_total
+  from clients c;   -- outstanding = billed_total - paid_total
+
 create view seller_balances as
   select s.id as seller_id, s.display_name,
     coalesce((select sum(ci.quantity_given - ci.quantity_sold - ci.quantity_returned)
@@ -348,9 +381,9 @@ create view seller_balances as
               where c.seller_id = s.id),0) as bands_out,
     coalesce((select sum(ss.quantity * ci.consignment_price)
               from seller_sales ss join consignment_items ci on ci.id = ss.consignment_item_id
-              where ss.seller_id = s.id and ss.status <> 'disputed'),0) as owed_total,
+              where ss.seller_id = s.id and ss.status <> 'disputed'),0) as owed_total,   -- all time
     coalesce((select sum(amount) from seller_payments sp where sp.seller_id = s.id),0) as paid_total
-  from sellers s;
+  from sellers s;   -- balance due = owed_total - paid_total
 
 -- Row-level security (summary; full policies written during build):
 --   owner: everything. staff: service + inventory counts, no costs.

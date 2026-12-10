@@ -94,6 +94,14 @@
   .hero{background:linear-gradient(135deg,#1f1c18,#3a3127);color:#f4ecdc;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
   .hero h1{color:#fff}.hero .sub{color:#d9ccb2;margin:0}
   .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;border:2px solid #e2c78d55;box-shadow:0 0 0 18px #e2c78d14,0 0 0 40px #e2c78d0d}
+  .sec-label{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:22px 0 10px;font-weight:600}
+  .todo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.todo:last-child{border:none}.todo .pill{flex:none;min-width:74px;text-align:center}
+  .feed{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.feed:last-child{border:none}.feed>span{color:var(--muted);font-size:12px;min-width:46px}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:14px}.mini-grid>div{background:var(--bg);border-radius:10px;padding:8px 10px;word-break:break-word}.mini-grid span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{background:var(--gold-soft);border-radius:999px;padding:3px 10px;font-size:12px}
+  .kv{font-size:12px;color:var(--muted)}.kv b{display:block;font-size:18px;color:var(--ink);font-family:Georgia,serif;font-weight:normal}
+  .boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.boxes>div{background:var(--bg);border-radius:10px;padding:8px;text-align:center;font-size:11.5px;color:var(--muted)}.boxes b{display:block;font-family:Georgia,serif;font-size:18px;font-weight:normal;color:var(--ink)}.boxes .hl{background:var(--warn-soft)}.boxes .hl b{color:var(--warn)}
+  a.tcard{text-decoration:none;color:inherit}
   .sec{margin-top:26px;background:rgba(255,255,255,.55);border:1px solid #ece5d8;border-radius:20px;padding:18px;scroll-margin-top:90px}
   .sec-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
   .sec-ico{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#e2c78d;display:grid;place-items:center;font-size:18px;flex:none}
@@ -124,12 +132,12 @@ const S = {
     {no:1038,client:"Maria Lopez",watch:"Casio G-Shock DW5600",svc:"Battery",stage:6,carrier:"USPS",trk:"9400 1118 9922 3344 5566 77",fee:45,est:20,promised:"Nov 20, 2026",recv:"Nov 18, 2026"},
   ],
   bands:[
-    {sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:120,cost:12,price:40,reorder:20},
-    {sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:96,cost:12,price:40,reorder:20},
-    {sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:64,cost:12,price:40,reorder:15},
+    {sku:"BND-IL-20-BLK",style:"Italian leather",color:"Black",hex:"#1b1b1b",w:"20mm",home:42,out:70,cost:12,price:40,reorder:20},
+    {sku:"BND-IL-20-BRN",style:"Italian leather",color:"Brown",hex:"#6b4226",w:"20mm",home:18,out:60,cost:12,price:40,reorder:20},
+    {sku:"BND-IL-22-TAN",style:"Italian leather",color:"Tan",hex:"#c19a6b",w:"22mm",home:35,out:25,cost:12,price:40,reorder:15},
     {sku:"BND-IL-18-NVY",style:"Italian leather",color:"Navy",hex:"#1f2c4d",w:"18mm",home:9,out:40,cost:12,price:40,reorder:15},
-    {sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:48,cost:8,price:30,reorder:10},
-    {sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:32,cost:5,price:22,reorder:10},
+    {sku:"BND-RB-22-OLV",style:"Rubber",color:"Olive",hex:"#5b6236",w:"22mm",home:27,out:26,cost:8,price:30,reorder:10},
+    {sku:"BND-NT-20-GRY",style:"NATO",color:"Grey",hex:"#8b8d90",w:"20mm",home:14,out:18,cost:5,price:22,reorder:10},
   ],
   parts:[
     {sku:"PRT-BAT-371",type:"Battery",name:"Renata 371 (SR920SW)",fits:"Most small quartz",qty:46,reorder:20,cost:.8},
@@ -146,14 +154,31 @@ const S = {
     {sku:"W-0114",brand:"Bulova",model:"Lunar Pilot",year:2019,cond:"Very good",bp:"Box",cost:300,ask:450,status:"Listed on Shopify"},
   ],
   sellers:[
-    {name:"Chris M.",given:100,sold:38,returned:2,price:20,paid:500,month:14},
-    {name:"Tasha R.",given:100,sold:52,returned:0,price:20,paid:760,month:21},
-    {name:"Andre P.",given:100,sold:19,returned:5,price:20,paid:240,month:6},
-    {name:"Kim L.",given:100,sold:44,returned:1,price:20,paid:880,month:17},
+    {name:"Chris M.",given:100,sold:38,returned:2,price:20,paid:480,month:14},
+    {name:"Tasha R.",given:100,sold:52,returned:0,price:20,paid:620,month:21},
+    {name:"Andre P.",given:100,sold:19,returned:5,price:20,paid:260,month:6},
+    {name:"Kim L.",given:100,sold:44,returned:1,price:20,paid:540,month:17},
+  ],
+  clients:[
+    {id:"TK-1001",name:"Maria Lopez",phone:"(718) 555-0142",email:"maria.lopez@example.com",addr:"12 Elm St, Brooklyn, NY 11201",since:"Mar 2025",paid:610,outstanding:375,
+     watches:[{name:"Omega Seamaster 300M",detail:"Automatic · serial 8123xxxx",ticket:1042},{name:"Casio G-Shock DW5600",detail:"Quartz",ticket:1038},{name:"Citizen Eco-Drive",detail:"Traded in Nov 14 for credit",state:"Traded in"}],
+     credits:[{d:"Dec 1",why:"Used on ticket #1038 (battery)",amt:-50},{d:"Nov 14",why:"Trade-in: Citizen Eco-Drive",amt:200}],
+     charges:[{d:"Dec 5",what:"Omega estimate #1042 (approved amount pending)",amt:375,paid:false},{d:"Dec 3",what:"Diagnostic fee #1042",amt:45,paid:true},{d:"Nov 18",what:"Battery + shipping #1038",amt:35,paid:true}]},
+    {id:"TK-1002",name:"James Carter",phone:"(201) 555-0188",email:"jcarter@example.com",addr:"88 River Rd, Hoboken, NJ 07030",since:"Dec 2026",paid:45,outstanding:95,
+     watches:[{name:"Seiko SKX007",detail:"Automatic",ticket:1041}],credits:[],
+     charges:[{d:"Dec 2",what:"Crystal replacement #1041",amt:95,paid:false},{d:"Dec 1",what:"Diagnostic fee #1041",amt:45,paid:true}]},
+    {id:"TK-1003",name:"Ana Ruiz",phone:"(305) 555-0119",email:"ana.ruiz@example.com",addr:"401 Ocean Dr, Miami, FL 33139",since:"Jun 2026",paid:260,outstanding:0,
+     watches:[{name:"Bulova Accutron",detail:"Quartz",ticket:1040},{name:"Bulova Lunar Pilot",detail:"Bought from the shop Jun 2026",state:"Owned"}],credits:[],
+     charges:[{d:"Nov 29",what:"Battery and gasket #1040 + shipping",amt:80,paid:true}]},
+    {id:"TK-1004",name:"David Kim",phone:"(646) 555-0173",email:"dkim@example.com",addr:"230 W 54th St, New York, NY 10019",since:"Nov 2026",paid:45,outstanding:280,
+     watches:[{name:"Hamilton Khaki Field",detail:"Manual wind",ticket:1039},{name:"Tissot PRX",detail:"Traded in Dec 2 for credit",state:"Traded in"}],
+     credits:[{d:"Dec 2",why:"Trade-in: Tissot PRX",amt:300}],
+     charges:[{d:"Nov 28",what:"Full service estimate #1039 (awaiting approval)",amt:280,paid:false},{d:"Nov 25",what:"Diagnostic fee #1039",amt:45,paid:true}]},
   ],
 };
 let role="login", page="";
 const BRAND=`<div class="brand"><i class="dial"></i><div>The Time <span>Keep</span></div></div>`;
+const credit=c=>c.credits.reduce((a,x)=>a+x.amt,0);
 const AV=["#a8833a","#2f7a4b","#6b4226","#1f2c4d"];
 function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#ece5d8" stroke-width="6"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#a8833a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="600" fill="#1c1a17">${p}%</text></svg>`}
 function tcard(t){return `<div class="tcard"><div class="w"></div><div style="flex:1"><div class="row" style="gap:8px"><b style="flex:0;white-space:nowrap">${t.watch}</b><span class="muted" style="font-size:13px">#${t.no} · ${t.client}</span></div><div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div></div><div style="flex:0">${stagePill(t.stage)}</div></div>`}
@@ -164,7 +189,7 @@ function stagePill(i){const c=i>=6?"p-good":i==2?"p-warn":"p-gold";return `<span
 function tracker(cur){return `<div class="stages">${S.stages.map((s,i)=>`<div class="stage ${i<cur?"done":i==cur?"now":""}"><i></i>${s}</div>`).join("")}</div>`}
 
 const NAV={
-  owner:[["dash","Dashboard"],["service","Service tickets"],["inventory","Inventory"],["sellers","Band sellers"]],
+  owner:[["dash","Dashboard"],["clients","Clients"],["service","Service tickets"],["inventory","Inventory"],["sellers","Band sellers"]],
   client:[["mywatch","My watches"]],
   seller:[["sdash","My bands"],["report","Report a sale"],["statement","Monthly statement"]],
 };
@@ -191,21 +216,72 @@ login:()=>`<div class="login card"><h1>Sign in</h1><p class="sub">Clients, band 
 
 /* ---------- Owner ---------- */
 dash:()=>{
-  const open=S.tickets.filter(t=>t.stage<6).length;
+  const inSvc=S.tickets.filter(t=>t.stage<6), shipped=S.tickets.filter(t=>t.stage==6);
   const low=[...S.bands.filter(b=>b.home<=b.reorder),...S.parts.filter(p=>p.qty<=p.reorder)];
   const out=S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0);
-  const owed=S.sellers.reduce((a,s)=>a+s.month*s.price,0);
+  const sDue=S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0), sOwed=S.sellers.reduce((a,s)=>a+s.sold*s.price,0), sPaid=S.sellers.reduce((a,s)=>a+s.paid,0);
+  const cOut=S.clients.reduce((a,c)=>a+c.outstanding,0), cCred=S.clients.reduce((a,c)=>a+credit(c),0);
+  const stock=S.bands.reduce((a,b)=>a+b.home*b.cost,0)+S.parts.reduce((a,p)=>a+p.qty*p.cost,0)+S.watches.filter(w=>w.status!="Sold").reduce((a,w)=>a+w.cost,0);
+  const box=(ico,n,l,go,tone)=>`<a class="card stat jump" href="#" ${go?`data-page="${go}"`:""}><div class="ico" ${tone?`style="background:${tone}"`:""}>${ico}</div><div class="n">${n}</div><div class="l">${l}</div></a>`;
   return `<div class="hero"><h1>Good evening</h1><p class="sub">Here is the shop today, Thursday, December 10.</p></div>
-  <div class="grid g4">
-    <div class="card stat"><div class="ico">⌚</div><div class="n">${open}</div><div class="l">Watches in service</div></div>
-    <div class="card stat"><div class="ico">✈</div><div class="n">2</div><div class="l">Shipped, on the way</div></div>
-    <div class="card stat"><div class="ico">◎</div><div class="n">${out}</div><div class="l">Bands out with sellers</div></div>
-    <div class="card stat"><div class="ico">$</div><div class="n">${money(owed)}</div><div class="l">Due from sellers this month</div></div>
+  <h3 class="sec-label">Service</h3>
+  <div class="grid g4">${box("⌚",inSvc.length,"Watches in service","service")}${box("✉",1,"Estimates waiting on clients","service","var(--warn-soft)")}${box("✈",shipped.length,"Shipped, on the way","service")}${box("✓",3,"Delivered this month","service","var(--good-soft)")}</div>
+  <h3 class="sec-label">Money</h3>
+  <div class="grid g4">${box("$",money(1840),"Repair revenue this month")}${box("◷",money(cOut),"Clients owe you (outstanding)","clients","var(--warn-soft)")}${box("◎",money(sDue),"Sellers owe you (balance due)","sellers","var(--warn-soft)")}${box("★",money(cCred),"Store credit you owe clients","clients")}</div>
+  <h3 class="sec-label">Stock and sellers</h3>
+  <div class="grid g4">${box("▦",money(Math.round(stock)),"Stock value at cost","inventory")}${box("!",low.length,"Items running low","inventory","var(--bad-soft)")}${box("◎",out,"Bands out with "+S.sellers.length+" sellers","sellers")}${box("✓",money(sPaid)+" / "+money(sOwed),"Paid by sellers, all time","sellers")}</div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h2>Needs your attention</h2>
+      <div class="todo"><span class="pill p-warn">Estimate</span><div>David Kim hasn't answered the $280 estimate for his Hamilton (5 days)</div></div>
+      <div class="todo"><span class="pill p-gold">Parts</span><div>Seiko SKX007 #1041 is waiting on a 30mm crystal</div></div>
+      <div class="todo"><span class="pill p-bad">Low stock</span><div>${low.length} items at or below their reorder level</div></div>
+      <div class="todo"><span class="pill p-warn">Sellers</span><div>Seller statements go out Jan 1: ${money(sDue)} due in total</div></div>
+      <div class="todo"><span class="pill p-good">Ship</span><div>Ana Ruiz's Bulova passed quality check; print the return label</div></div></div>
+    <div class="card"><h2>Service queue</h2>${inSvc.map(tcard).join("")}</div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card"><h2>Service queue</h2>${S.tickets.filter(t=>t.stage<6).map(tcard).join("")}</div>
-    <div class="card"><h2>Running low <span class="pill p-bad">${low.length}</span></h2>${low.map(x=>`<div class="tcard"><div class="avatar" style="background:${x.hex||"#c9b98f"};width:36px;height:36px;border-radius:10px"></div><div style="flex:1"><b>${x.name||x.style+", "+x.color+", "+x.w}</b><div class="bar" style="margin-top:6px"><div style="width:${Math.min(100,(x.qty??x.home)/(x.reorder*2)*100)}%;background:var(--bad)"></div></div></div><div style="flex:0;white-space:nowrap" class="muted">${x.qty??x.home} left</div></div>`).join("")}
-    <p style="margin-top:12px"><button class="btn ghost" onclick="nav('inventory')">Open inventory</button></p></div>
+    <div class="card"><div class="row"><h2 style="margin:0">Band sellers</h2><a href="#" data-page="sellers" class="right" style="font-size:13px">See all ›</a></div>
+      ${S.sellers.map((s,i)=>`<div class="tcard"><div class="avatar" style="background:${AV.at(i)};width:36px;height:36px">${s.name.at(0)}</div><div style="flex:1"><b>${s.name}</b><br><span class="muted" style="font-size:13px">${s.given-s.sold-s.returned} bands on hand · ${s.sold} sold</span></div><div class="right" style="flex:0;white-space:nowrap"><b>${money(s.sold*s.price-s.paid)}</b><br><span class="muted" style="font-size:12px">balance due</span></div></div>`).join("")}</div>
+    <div class="card"><div class="row"><h2 style="margin:0">Clients</h2><a href="#" data-page="clients" class="right" style="font-size:13px">See all ›</a></div>
+      ${S.clients.map(c=>`<a class="tcard jump" href="#" data-client="${c.id}"><div class="avatar" style="background:#3a3127;width:36px;height:36px;font-size:12px">${c.name.split(" ").map(x=>x.at(0)).join("")}</div><div style="flex:1"><b>${c.name}</b> <span class="muted" style="font-size:12px">${c.id}</span><br><span class="muted" style="font-size:13px">${c.watches.length} watch${c.watches.length>1?"es":""}</span></div><div class="right" style="flex:0;white-space:nowrap;font-size:13px">${c.outstanding?`<span class="pill p-warn">Owes ${money(c.outstanding)}</span>`:""} ${credit(c)?`<span class="pill p-good">Credit ${money(credit(c))}</span>`:""}</div></a>`).join("")}</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Recent activity</h2>
+    <div class="feed"><span>Dec 9</span>Tasha R. reported a sale: Brown Italian leather, 20mm, $45 on Instagram</div>
+    <div class="feed"><span>Dec 9</span>Ticket #1040 Bulova Accutron shipped by UPS</div>
+    <div class="feed"><span>Dec 8</span>Ticket #1038 Casio G-Shock shipped by USPS to Maria Lopez</div>
+    <div class="feed"><span>Dec 5</span>Estimate of $420 sent to Maria Lopez for her Omega</div>
+    <div class="feed"><span>Dec 2</span>$300 store credit given to David Kim for a Tissot PRX trade-in</div></div>`},
+
+clients:()=>`<div class="row"><div><h1>Clients</h1><p class="sub">Everyone who has sent a watch in. Click a client to open their account.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="toast('New client form would open here')">+ New client</button></div></div>
+  <input placeholder="Search by name, client ID, email or phone" style="margin-bottom:14px">
+  <div class="grid g2x">${S.clients.map(c=>`<a class="card jump" href="#" data-client="${c.id}" style="display:block"><div class="row"><div class="avatar" style="background:#3a3127;flex:0 0 44px">${c.name.split(" ").map(x=>x.at(0)).join("")}</div><div><b>${c.name}</b><br><span class="pill p-gold">${c.id}</span></div></div>
+    <div class="mini-grid"><div><span>Phone</span>${c.phone}</div><div><span>Email</span>${c.email}</div><div style="grid-column:1/-1"><span>Ships to</span>${c.addr}</div></div>
+    <div class="chips">${c.watches.map(w=>`<span class="chip">⌚ ${w.name}</span>`).join("")}</div>
+    <div class="row" style="margin-top:12px;text-align:center"><div class="kv"><b>${money(c.outstanding)}</b>outstanding</div><div class="kv"><b style="color:var(--good)">${money(credit(c))}</b>store credit</div><div class="kv"><b>${money(c.paid)}</b>paid all time</div></div></a>`).join("")}</div>`,
+
+client:()=>{const c=S.clients.find(x=>x.id==window._cid)||S.clients.at(0);return `<p><a href="#" data-page="clients">‹ All clients</a></p>
+  <div class="hero" style="padding:22px 26px"><div class="row"><div><h1 style="margin:0">${c.name}</h1><p class="sub">Client ${c.id} · since ${c.since}</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="toast('Edit form would open here')">Edit client</button></div></div></div>
+  <div class="grid g4">
+    <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(c.outstanding)}</div><div class="l">Outstanding balance</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--good-soft)">★</div><div class="n">${money(credit(c))}</div><div class="l">Store credit available</div></div>
+    <div class="card stat"><div class="ico">$</div><div class="n">${money(c.paid)}</div><div class="l">Paid all time</div></div>
+    <div class="card stat"><div class="ico">⌚</div><div class="n">${c.watches.length}</div><div class="l">Watches on account</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Contact</h2><div class="mini-grid"><div><span>Client ID</span>${c.id}</div><div><span>Phone</span>${c.phone}</div><div style="grid-column:1/-1"><span>Email</span>${c.email}</div></div></div>
+    <div class="card"><h2>Shipping address</h2><p style="margin:0;line-height:1.6">${c.name}<br>${c.addr.split(", ").slice(0,1)}<br>${c.addr.split(", ").slice(1).join(", ")}</p><p class="muted" style="font-size:13px;margin-bottom:0">Return shipments go here unless changed on a ticket.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Watches linked to this account</h2>
+    ${c.watches.map(w=>{const t=S.tickets.find(x=>x.no==w.ticket);return `<div class="tcard"><div class="w"></div><div style="flex:1"><b>${w.name}</b><br><span class="muted" style="font-size:13px">${w.detail}${t?` · ticket #${t.no}`:""}</span>${t?`<div class="mini">${S.stages.map((_,i)=>`<span class="${i<=t.stage?"on":""}"></span>`).join("")}</div>`:""}</div><div style="flex:0">${t?stagePill(t.stage):`<span class="pill">${w.state}</span>`}</div></div>`}).join("")}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Store credit</h2><p class="muted" style="font-size:13px;margin-top:-6px">Credit from trade-ins or goodwill that the client can use on a later repair or watch.</p>
+      ${c.credits.length?c.credits.map(x=>`<div class="feed"><span>${x.d}</span><div style="flex:1">${x.why}</div><b style="color:${x.amt>0?"var(--good)":"var(--bad)"}">${x.amt>0?"+":"−"}${money(Math.abs(x.amt))}</b></div>`).join(""):`<p class="muted">No store credit yet.</p>`}
+      <div class="row" style="margin-top:12px"><div><label>Amount</label><input placeholder="$0"></div><div><label>Reason</label><select><option>Trade-in</option><option>Goodwill</option><option>Refund as credit</option><option>Use credit</option></select></div></div>
+      <label>Note</label><input placeholder="e.g. Traded a Citizen Eco-Drive"><p><button class="btn" onclick="toast('Store credit added to ${c.name}')">Add credit</button></p></div>
+    <div class="card"><h2>Balance</h2>
+      ${c.charges.map(x=>`<div class="feed"><span>${x.d}</span><div style="flex:1">${x.what}</div><b>${money(x.amt)}</b> ${x.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Due</span>`}</div>`).join("")}
+      <div class="row" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div><b>Outstanding</b></div><div class="right"><b>${money(c.outstanding)}</b></div></div>
+      <p><button class="btn ghost" onclick="toast('Payment form would open here')">Record a payment</button></p></div>
   </div>`},
 
 service:()=>`<div class="row"><div><h1>Service tickets</h1><p class="sub">Every watch in for repair. Clients see the same stages on their phone.</p></div><div class="right" style="flex:0"><button class="btn gold" onclick="nav('newticket')">+ Log an arrived watch</button></div></div>
@@ -250,7 +326,14 @@ inventory:()=>{const lowP=(q,r)=>q<=r?`<span class="pill p-bad">Low</span>`:"";
   <div class="tiles">${S.watches.map(w=>`<div class="tile"><div class="top" style="background:linear-gradient(160deg,#2a251f,#4a3f31)"><div class="wface"></div><span class="pill ${sc(w.status)}" style="position:absolute;top:10px;right:10px">${w.status}</span></div><div class="body"><div class="t">${w.brand} ${w.model}</div><div class="meta">${w.year} · ${w.cond} · ${w.bp}</div><div class="counts"><div><b>${money(w.ask)}</b>asking</div><div><b>${money(w.cost)}</b>paid</div></div></div></div>`).join("")}</div></section>`},
 
 sellers:()=>`<div class="row"><div><h1>Band sellers</h1><p class="sub">Fixed price per band sold. Sales count as soon as they're reported. Settle up monthly.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" onclick="nav('consign')">+ Give bands to a seller</button></div></div>
-  <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100);return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${o} bands on hand · ${s.returned} returned</span></div>${ring(p)}</div><div class="row" style="margin-top:14px;text-align:center"><div><div style="font-family:Georgia,serif;font-size:22px">${s.sold}</div><div class="muted" style="font-size:12px">sold of ${s.given}</div></div><div><div style="font-family:Georgia,serif;font-size:22px">${s.month}</div><div class="muted" style="font-size:12px">sold in Dec</div></div><div><div style="font-family:Georgia,serif;font-size:22px;color:var(--gold)">${money(s.month*s.price)}</div><div class="muted" style="font-size:12px">due Jan 1</div></div></div></div>`}).join("")}</div>
+  <div class="grid g4" style="margin-bottom:16px">
+    <div class="card stat"><div class="ico">◎</div><div class="n">${S.sellers.reduce((a,s)=>a+s.given-s.sold-s.returned,0)}</div><div class="l">Bands out with sellers</div></div>
+    <div class="card stat"><div class="ico">$</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price,0))}</div><div class="l">Owed to you, all time</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--good-soft)">✓</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.paid,0))}</div><div class="l">Paid to you, all time</div></div>
+    <div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(S.sellers.reduce((a,s)=>a+s.sold*s.price-s.paid,0))}</div><div class="l">Outstanding balance due</div></div></div>
+  <div class="grid g2x">${S.sellers.map((s,i)=>{const o=s.given-s.sold-s.returned,p=Math.round(s.sold/s.given*100),owed=s.sold*s.price,due=owed-s.paid;return `<div class="card"><div class="row"><div class="avatar" style="background:${AV.at(i)};flex:0 0 44px">${s.name.at(0)}</div><div><b>${s.name}</b><br><span class="muted" style="font-size:13px">${money(s.price)} per band · settles monthly</span></div>${ring(p)}</div>
+    <div class="boxes"><div><b>${s.given}</b>bands given</div><div><b>${o}</b>on hand</div><div><b>${s.sold}</b>sold</div><div><b>${s.returned}</b>returned</div></div>
+    <div class="boxes"><div><b>${money(owed)}</b>owed all time</div><div><b style="color:var(--good)">${money(s.paid)}</b>paid</div><div class="hl"><b>${money(due)}</b>balance due</div><div><b>${s.month}</b>sold in Dec</div></div></div>`}).join("")}</div>
   <div class="card" style="margin-top:16px"><h2>Recent sales reported</h2><table>
   <tr><td>Dec 9</td><td>Tasha R.</td><td><span class="swatch" style="background:#6b4226"></span>Italian leather, Brown, 20mm</td><td>Instagram</td><td class="num">$45</td></tr>
   <tr><td>Dec 9</td><td>Kim L.</td><td><span class="swatch" style="background:#1b1b1b"></span>Italian leather, Black, 20mm</td><td>In person</td><td class="num">$40</td></tr>
@@ -264,6 +347,7 @@ consign:()=>`<h1>Give bands to a seller</h1><p class="sub">These bands move from
 
 /* ---------- Client ---------- */
 mywatch:()=>{const t=S.tickets[0];return `<div class="hero"><h1>Hi Maria</h1><p class="sub">Here's where your watches are. We'll email you at every step.</p></div>
+  <div class="grid g4" style="margin-bottom:16px"><div class="card stat"><div class="ico" style="background:var(--good-soft)">★</div><div class="n">${money(credit(S.clients.at(0)))}</div><div class="l">Store credit to use on your next repair</div></div><div class="card stat"><div class="ico" style="background:var(--warn-soft)">◷</div><div class="n">${money(S.clients.at(0).outstanding)}</div><div class="l">Balance due</div></div><div class="card stat"><div class="ico">#</div><div class="n" style="font-size:22px;padding-top:6px">TK-1001</div><div class="l">Your client ID</div></div></div>
   <div class="card"><div class="row"><div><h2 style="margin:0">${t.watch}</h2><span class="muted">Ticket #${t.no} · arrived ${t.recv}</span></div><div class="right">${stagePill(t.stage)}</div></div>
   ${tracker(t.stage)}
   <div class="grid g2" style="margin-top:12px">
@@ -312,7 +396,7 @@ statement:()=>`<h1>Monthly statement</h1><p class="sub">You pay The Time Keep on
 function go(r){role=r;page="";render()}
 function nav(p){page=p;render()}
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-jump]");if(!t)return;e.preventDefault();if(t.dataset.jump){document.getElementById(t.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});return}
+  const t=e.target.closest("[data-role],[data-page],[data-role-link],[data-jump],[data-client]");if(!t)return;e.preventDefault();if(t.dataset.client){window._cid=t.dataset.client;nav("client");return}if(t.dataset.jump){document.getElementById(t.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"});return}
   if(t.dataset.role)go(t.dataset.role);else if(t.dataset.roleLink)go(t.dataset.roleLink);else if(t.dataset.page)nav(t.dataset.page);
 });
 render();
