@@ -181,6 +181,24 @@
   .hb-v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
   a.hb:hover .hb-f{filter:brightness(1.1)}
   #tip{position:fixed;pointer-events:none;background:#1c1a17;color:#f4ecdc;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .15s;z-index:60;box-shadow:0 8px 20px #0004}
+    .st-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .st-sq{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-radius:16px;background:#fff;border:1px solid #ece5d8;border-top:5px solid var(--lc);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  .st-sq:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .st-sq.on{background:var(--lc);color:#fff;border-color:var(--lc)}
+  .st-sq.zero{opacity:.55}
+  .st-n{font-family:Georgia,serif;font-size:30px;line-height:1}
+  .st-l{font-size:13px}
+  .sq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .sq{display:flex;flex-direction:column;border-radius:18px;background:#fff;border:1px solid #ece5d8;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+  .sq:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .sq-top{background:var(--lc);color:#fff;font-size:13px;font-weight:600;padding:8px 16px;letter-spacing:.02em}
+  .sq-body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .sq-id{font-size:12px;color:var(--muted);letter-spacing:.06em}
+  .sq-name{font-size:18px;font-weight:600;line-height:1.25}
+  .sq-client{font-size:14px}
+  .sq-note{font-size:13px;color:var(--muted);margin-top:6px;flex:1}
+  .sq-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #f0ebe1;font-size:16px}
+  @media(max-width:800px){.st-row{grid-template-columns:repeat(4,1fr)}}
   /* ---------- motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{0%{box-shadow:0 0 0 0 #a8833a66}70%{box-shadow:0 0 0 10px #a8833a00}100%{box-shadow:0 0 0 0 #a8833a00}}
@@ -564,15 +582,24 @@ order:()=>{const o=O(arg)||S.orders.at(0);const p=P(o.part);const w=W(o.watch);r
   ${w?`<div class="card" style="margin-top:16px"><h2>Linked watch</h2>${isSvc(w)?wcard(w):""}</div>`:""}`},
 
 /* ---------- Owner: service ---------- */
-service:()=>{const F={active:{name:"Watches in service",ok:i=>i<6},"2":{name:"Estimates waiting on clients",ok:i=>i==2},"4":{name:"Waiting for parts",ok:i=>i==4},"6":{name:"Shipped this month",ok:i=>i==6}}[arg];const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a4b","#1f6b52"];
-  return `<div class="row"><div><h1>Service</h1><p class="sub">Client watches grouped by status, in the order the work happens. Clients see the same status on their phone.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
-  ${F?`<div class="filterbar"><span>Showing only: <b>${F.name}</b> · ${S.svc.filter(w=>F.ok(w.stage)).length} watch${S.svc.filter(w=>F.ok(w.stage)).length==1?"":"es"}</span><a href="#" data-go="service:">Show all statuses ×</a></div>`:""}
-  <div class="lanes">${S.stages.map((st,i)=>{const ws=S.svc.filter(w=>w.stage==i);if(F&&(!F.ok(i)||(!ws.length&&arg=="active")))return "";return `<section class="lane ${ws.length?"":"empty"}" style="--lc:${col.at(i)}"><div class="lane-h"><span class="lane-n">${i+1}</span><b>${st}</b><span class="lane-c">${ws.length}</span></div>
-    ${ws.length?`<div class="lane-row">${ws.map(w=>{const c=C(w.client),t=totals(w);return `<a class="card lane-card" href="#" data-go="watch:${w.id}"><div class="row" style="gap:10px"><div class="w" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:radial-gradient(circle,#fff 0 46%,var(--gold) 47% 52%,#f3ead7 53%)"></div><div><b>${w.brand} ${w.model}</b><br><span class="muted" style="font-size:12.5px">${w.id} · ${c.name}</span></div></div>
-      <div class="muted" style="font-size:13px;margin-top:10px">${w.work}</div>
-      ${w.trk?`<div class="lane-trk">${w.carrier} · ${w.trk}</div>`:""}
-      ${i==4?`<div class="lane-trk" style="background:var(--bad-soft);color:var(--bad)">Waiting on ${ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", ")||"parts"}</div>`:""}
-      <div class="row" style="margin-top:10px;font-size:13px"><div class="muted">In ${w.recv.replace(/, \d{4}/,"")}</div><div class="right"><b>${money(t.due)}</b> ${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div>`:`<p class="muted lane-none">No watches here right now.</p>`}</section>`}).join("")}</div>`},
+service:()=>{const col=["#8a8378","#6b7fa8","#a86412","#2f5d8a","#a33a2f","#2f7a4b","#1f6b52"];
+  const sel=arg==="active"?"active":(arg!==""&&arg!=null&&!isNaN(+arg)?+arg:null);
+  const ok=i=>sel===null||(sel==="active"?i<6:i==sel);
+  const ws=S.svc.filter(w=>ok(w.stage)).sort((a,b)=>a.stage-b.stage);
+  const inShop=S.svc.filter(w=>w.stage<6).length;
+  const label=sel===null?"All watches":sel==="active"?"In the shop":S.stages[sel];
+  return `<div class="row"><div><h1>Service</h1><p class="sub">${inShop} watch${inShop==1?"":"es"} in the shop right now. Tap a status to see just those watches.</p></div><div class="right" style="flex:0;white-space:nowrap"><button class="btn gold" data-page="newticket">+ Log an arrived watch</button></div></div>
+  <div class="st-row">${S.stages.map((st,i)=>{const n=S.svc.filter(w=>w.stage==i).length;return `<a href="#" class="st-sq ${sel===i?"on":""} ${n?"":"zero"}" style="--lc:${col[i]}" data-go="service:${sel===i?"":i}"><span class="st-n">${n}</span><span class="st-l">${st}</span></a>`}).join("")}</div>
+  <div class="row" style="margin:22px 0 12px"><h2 style="margin:0">${label} <span class="muted" style="font-weight:normal;font-size:15px">· ${ws.length}</span></h2>${sel!==null?`<a class="right" href="#" data-go="service:" style="flex:0;white-space:nowrap">Show all ×</a>`:""}</div>
+  ${ws.length?`<div class="sq-grid">${ws.map(w=>{const c=C(w.client),t=totals(w);const waiting=w.stage==4?ordersFor(w).filter(o=>!o.received).map(o=>P(o.part).name).join(", "):"";
+    return `<a href="#" class="sq" style="--lc:${col[w.stage]}" data-go="watch:${w.id}">
+      <div class="sq-top">${S.stages[w.stage]}</div>
+      <div class="sq-body"><span class="sq-id">${w.id}</span>
+        <div class="sq-name">${w.brand} ${w.model}</div>
+        <div class="sq-client">${c.name}</div>
+        <div class="sq-note">${waiting?`Waiting on ${waiting}`:w.stage==6?`${w.carrier} · shipped`:w.work}</div>
+        <div class="sq-foot"><b>${money(t.due)}</b>${w.paid?`<span class="pill p-good">Paid</span>`:`<span class="pill p-warn">Unpaid</span>`}</div></div></a>`}).join("")}</div>`
+  :`<div class="card" style="text-align:center;padding:36px"><p class="muted" style="margin:0">No watches in ${label.toLowerCase()} right now.</p></div>`}`},
 
 newticket:()=>`<h1>Log an arrived watch</h1><p class="sub">Saving this creates watch TK0006 and emails the client their login.</p>
   <div class="grid g2"><div class="card"><h2>Client</h2>
